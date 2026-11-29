@@ -1,9 +1,9 @@
 # Security Report
 
-Run : 748
+Run : 749
 Branch : main
 Commit : ed67c8b0ffeb55275cd7c454b48a06d286392907
-Date : Sat Nov 28 16:50:37 UTC 2026
+Date : Sat Nov 28 22:46:41 UTC 2026
 
 Fuzzing
 
@@ -37,7 +37,7 @@ THE LAST SIGNAL - RED TEAM FILE INTEGRITY TEST V2
 === RED TEAM CLONE ===
 Repository : https://github.com/The-last-signal-project/The-last-signal-.git
 SHA        : ed67c8b0ffeb55275cd7c454b48a06d286392907
-[CMD] git clone --no-tags --filter=blob:none https://github.com/The-last-signal-project/The-last-signal-.git /tmp/security_red_team_iwcicjop/repository
+[CMD] git clone --no-tags --filter=blob:none https://github.com/The-last-signal-project/The-last-signal-.git /tmp/security_red_team_m2w9gbin/repository
 [CMD] git fetch --depth=1 origin ed67c8b0ffeb55275cd7c454b48a06d286392907
 [CMD] git checkout --detach ed67c8b0ffeb55275cd7c454b48a06d286392907
 [CMD] git rev-parse HEAD
@@ -47276,7 +47276,7 @@ Aucun log disponible.
 
 # Security report
 
-**Run:** 748
+**Run:** 749
 
 ## Tests
 
@@ -47299,8 +47299,8 @@ Aucun log disponible.
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.14.10
-Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
-Run started:2026-11-28 16:51:53.543066+00:00
+Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:01
+Run started:2026-11-28 22:47:47.406942+00:00
 
 Test results:
 >> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
@@ -51717,7 +51717,7 @@ It will be compatible before version 2.0.0.
 
   Using [1mopen-source vulnerability database[0m
 [1m  Found and scanned 145 packages[0m
-  Timestamp [1m2026-11-28 16:52:01[0m
+  Timestamp [1m2026-11-28 22:47:54[0m
 [1m  19[0m[1m vulnerabilities reported[0m
 [1m  0[0m[1m vulnerabilities ignored[0m
 
@@ -52169,9 +52169,9 @@ Ran 297 rules on 115 files: 11 findings.
     ○ ░
     ░    gitleaks
 
-[90m5:51PM[0m [32mINF[0m [1m6226 commits scanned.[0m
-[90m5:51PM[0m [32mINF[0m [1mscanned ~56038148753 bytes (56.04 GB) in 59m40s[0m
-[90m5:51PM[0m [32mINF[0m [1mno leaks found[0m
+[90m12:11AM[0m [32mINF[0m [1m6231 commits scanned.[0m
+[90m12:11AM[0m [32mINF[0m [1mscanned ~56038151610 bytes (56.04 GB) in 1h23m12s[0m
+[90m12:11AM[0m [32mINF[0m [1mno leaks found[0m
 
 ## Python Licenses
  Name                                      Version     License                                            
@@ -52318,7 +52318,7 @@ Ran 297 rules on 115 files: 11 findings.
  zipp                                      4.1.2       MIT                                                
 
 ## Cargo Deny
-2026-11-28 17:51:51 [[33mWARN[0m] unable to find a config path, falling back to default config[0m
+2026-11-29 00:11:19 [[33mWARN[0m] unable to find a config path, falling back to default config[0m
 [0m[1m[38;5;9merror[rejected][0m[1m: failed to satisfy license requirements[0m
    [0m[36m┌─[0m /home/runner/work/The-last-signal-/The-last-signal-/server_rust/vendor/adler2/Cargo.toml:38:12
    [0m[36m│[0m
