@@ -1,9 +1,9 @@
 # Security Report
 
-Run : 751
+Run : 752
 Branch : main
 Commit : ed67c8b0ffeb55275cd7c454b48a06d286392907
-Date : Sun Nov 29 07:16:07 UTC 2026
+Date : Sun Nov 29 16:58:00 UTC 2026
 
 Fuzzing
 
@@ -37,7 +37,7 @@ THE LAST SIGNAL - RED TEAM FILE INTEGRITY TEST V2
 === RED TEAM CLONE ===
 Repository : https://github.com/The-last-signal-project/The-last-signal-.git
 SHA        : ed67c8b0ffeb55275cd7c454b48a06d286392907
-[CMD] git clone --no-tags --filter=blob:none https://github.com/The-last-signal-project/The-last-signal-.git /tmp/security_red_team_1ovedsp1/repository
+[CMD] git clone --no-tags --filter=blob:none https://github.com/The-last-signal-project/The-last-signal-.git /tmp/security_red_team_8zyb1yf9/repository
 [CMD] git fetch --depth=1 origin ed67c8b0ffeb55275cd7c454b48a06d286392907
 [CMD] git checkout --detach ed67c8b0ffeb55275cd7c454b48a06d286392907
 [CMD] git rev-parse HEAD
@@ -47276,7 +47276,7 @@ Aucun log disponible.
 
 # Security report
 
-**Run:** 751
+**Run:** 752
 
 ## Tests
 
@@ -47299,8 +47299,8 @@ Aucun log disponible.
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.14.10
-Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
-Run started:2026-11-29 07:17:05.754582+00:00
+Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:01
+Run started:2026-11-29 16:59:22.599016+00:00
 
 Test results:
 >> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
@@ -51717,7 +51717,7 @@ It will be compatible before version 2.0.0.
 
   Using [1mopen-source vulnerability database[0m
 [1m  Found and scanned 145 packages[0m
-  Timestamp [1m2026-11-29 07:17:12[0m
+  Timestamp [1m2026-11-29 16:59:28[0m
 [1m  19[0m[1m vulnerabilities reported[0m
 [1m  0[0m[1m vulnerabilities ignored[0m
 
@@ -52000,7 +52000,7 @@ It will be compatible before version 2.0.0.
 
 ## cargo-audit
 [0m[0m[1m[32m    Fetching[0m advisory database from `https://github.com/RustSec/advisory-db.git`
-[0m[0m[1m[32m      Loaded[0m 1571 security advisories (from /home/runner/.cargo/advisory-db)
+[0m[0m[1m[32m      Loaded[0m 1589 security advisories (from /home/runner/.cargo/advisory-db)
 [0m[0m[1m[32m    Updating[0m crates.io index
 [0m[0m[1m[32m    Scanning[0m Cargo.lock for vulnerabilities (191 crate dependencies)
 [0m[0m[1m[33mCrate:    [0m chrono
@@ -52169,9 +52169,9 @@ Ran 297 rules on 115 files: 11 findings.
     ○ ░
     ░    gitleaks
 
-[90m8:17AM[0m [32mINF[0m [1m6270 commits scanned.[0m
-[90m8:17AM[0m [32mINF[0m [1mscanned ~56047452092 bytes (56.05 GB) in 1h0m32s[0m
-[90m8:17AM[0m [32mINF[0m [1mno leaks found[0m
+[90m6:52PM[0m [32mINF[0m [1m6275 commits scanned.[0m
+[90m6:52PM[0m [32mINF[0m [1mscanned ~56047459297 bytes (56.05 GB) in 1h53m1s[0m
+[90m6:52PM[0m [32mINF[0m [1mno leaks found[0m
 
 ## Python Licenses
  Name                                      Version     License                                            
@@ -52318,7 +52318,7 @@ Ran 297 rules on 115 files: 11 findings.
  zipp                                      4.1.2       MIT                                                
 
 ## Cargo Deny
-2026-11-29 08:17:56 [[33mWARN[0m] unable to find a config path, falling back to default config[0m
+2026-11-29 18:52:43 [[33mWARN[0m] unable to find a config path, falling back to default config[0m
 [0m[1m[38;5;9merror[rejected][0m[1m: failed to satisfy license requirements[0m
    [0m[36m┌─[0m /home/runner/work/The-last-signal-/The-last-signal-/server_rust/vendor/adler2/Cargo.toml:38:12
    [0m[36m│[0m
