@@ -2,6 +2,7 @@
 use crate::auth::account_manager::AccountManager;
 use crate::auth::password::verify_password;
 use crate::auth::user_manager::UserManager;
+use crate::gameplay::character_stats;
 use crate::gameplay::market_manager::MarketManager;
 use crate::gameplay::objets::NomAffiche;
 use crate::gameplay::stuff_manager::{Inventaire, ObjetInventaire};
@@ -63,6 +64,28 @@ impl PacketHandler {
     // INVENTAIRE ET ARGENT
     // =============================================================
 
+
+    async fn stats_packet(client: &Client, pool: &SqlitePool) -> Packet {
+        let body = match SessionManager::new(pool.clone())
+            .account_of(&client.session_id().to_string())
+            .await
+        {
+            Ok(Some(session)) => match character_stats::snapshot(pool, session.account_id).await {
+                Ok(v) => v,
+                Err(e) => {
+                    error!("Stats illisibles (compte {}) : {}", session.account_id, e);
+                    serde_json::json!({"ok": false, "message": "Erreur serveur"})
+                }
+            },
+            Ok(None) => serde_json::json!({"ok": false, "message": "Session introuvable"}),
+            Err(e) => {
+                error!("Lecture de la session impossible : {}", e);
+                serde_json::json!({"ok": false, "message": "Erreur serveur"})
+            }
+        };
+
+        Packet::new(PacketType::StatsResponse, body.to_string().into_bytes())
+    }
 
     async fn inventory_packet(
         client: &Client,
@@ -164,6 +187,10 @@ impl PacketHandler {
                     // Équipement / arme : enchantements seulement s'il y en a.
 
                     ObjetInventaire::Equipement(equipement) => {
+                        item["niv_objet"] = serde_json::json!(equipement.niv);
+                        item["materiau"] = serde_json::json!(equipement.materiau);
+                        item["durabilite"] = serde_json::json!(equipement.durabilite);
+                        item["durabilite_max"] = serde_json::json!(equipement.durabilite_max);
                         if !equipement.enchantements.is_empty() {
                             item["enchantements"] =
                                 serde_json::json!(equipement.enchantements);
@@ -171,6 +198,10 @@ impl PacketHandler {
                     }
 
                     ObjetInventaire::Arme(arme) => {
+                        item["niv_objet"] = serde_json::json!(arme.equipement.niv);
+                        item["materiau"] = serde_json::json!(arme.equipement.materiau);
+                        item["durabilite"] = serde_json::json!(arme.durabilite);
+                        item["durabilite_max"] = serde_json::json!(arme.durabilite_max);
                         if !arme.equipement.enchantements.is_empty() {
                             item["enchantements"] =
                                 serde_json::json!(arme.equipement.enchantements);
@@ -1051,6 +1082,10 @@ impl PacketHandler {
             // INVENTAIRE
             // =================================================
 
+            PacketType::StatsRequest => {
+                HandlerResult::Response(Self::stats_packet(client, &pool).await)
+            }
+
             PacketType::InventoryRequest => {
                 HandlerResult::Response(
                     Self::inventory_packet(client, &pool).await,
@@ -1082,6 +1117,93 @@ impl PacketHandler {
 
                 HandlerResult::Response(Packet::new(
                     PacketType::MarketResponse,
+                    reponse,
+                ))
+            }
+
+            // =================================================
+            // AMÉLIORATION DES OBJETS (interface client, JSON)
+            // =================================================
+
+            PacketType::UpgradeRequest => {
+                let account_id = match client.account_id() {
+                    Some(id) => id,
+
+                    None => {
+                        return HandlerResult::Response(Packet::new(
+                            PacketType::UpgradeResponse,
+                            br#"{"ok":false,"message":"Compte non selectionne"}"#.to_vec(),
+                        ));
+                    }
+                };
+
+                let reponse = crate::network::amelioration_api::traiter(
+                    pool.clone(),
+                    account_id,
+                    &packet.payload,
+                )
+                .await;
+
+                HandlerResult::Response(Packet::new(
+                    PacketType::UpgradeResponse,
+                    reponse,
+                ))
+            }
+
+            // =================================================
+            // ÉQUIPEMENT DES OBJETS (interface client, JSON)
+            // =================================================
+
+            PacketType::EquipRequest => {
+                let account_id = match client.account_id() {
+                    Some(id) => id,
+
+                    None => {
+                        return HandlerResult::Response(Packet::new(
+                            PacketType::EquipResponse,
+                            br#"{"ok":false,"message":"Compte non selectionne"}"#.to_vec(),
+                        ));
+                    }
+                };
+
+                let reponse = crate::network::equipement_api::traiter(
+                    pool.clone(),
+                    account_id,
+                    &packet.payload,
+                )
+                .await;
+
+                HandlerResult::Response(Packet::new(
+                    PacketType::EquipResponse,
+                    reponse,
+                ))
+            }
+
+            // =================================================
+            // FUSION D'OBJETS (interface client, JSON)
+            // =================================================
+
+            PacketType::FuseRequest => {
+                let account_id = match client.account_id() {
+                    Some(id) => id,
+
+                    None => {
+                        return HandlerResult::Response(Packet::new(
+                            PacketType::FuseResponse,
+                            br#"{"ok":false,"message":"Compte non selectionne"}"#.to_vec(),
+                        ));
+                    }
+                };
+
+                let reponse = crate::network::fusion_api::traiter(
+                    pool.clone(),
+                    account_id,
+                    &packet.payload,
+                )
+                .await;
+
+                HandlerResult::Response(Packet::new(
+                    PacketType::FuseResponse,
                     reponse,
                 ))
             }
@@ -1738,7 +1860,11 @@ impl PacketHandler {
             | PacketType::ZoneState
             | PacketType::TreasureReward
             | PacketType::InventoryResponse
+            | PacketType::StatsResponse
             | PacketType::MarketResponse
+            | PacketType::UpgradeResponse
+            | PacketType::EquipResponse
+            | PacketType::FuseResponse
             | PacketType::Session
             | PacketType::AccountListResponse
             | PacketType::AccountResult => {

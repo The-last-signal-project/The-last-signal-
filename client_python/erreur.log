@@ -333,3 +333,56 @@ Traceback (most recent call last):
     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
 OSError: [Errno 5] Input/output error
 
+[28/11/2026 20:24:42] Python 3.13.9 - linux2
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/media/cyril/External3/The-last-signal-/client_python/game_launcher.py", line 74, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/media/cyril/External3/The-last-signal-/client_python/game_launcher.py", line 61, in main
+    print("Le jeu s'arrête....")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 5] Input/output error
+
+[29/11/2026 12:43:31] Python 3.13.9 - linux2
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/media/cyril/External3/The-last-signal-/client_python/game_launcher.py", line 74, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/media/cyril/External3/The-last-signal-/client_python/game_launcher.py", line 61, in main
+    print("Le jeu s'arrête....")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 5] Input/output error
+
+[29/11/2026 16:55:32] Python 3.13.9 - linux2
+Traceback (most recent call last):
+  File "/media/cyril/External3/Linux/Raspberry_pi_4,5/python-full-3.13.9-linux-aarch64/lib/python3.13/threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/media/cyril/External3/Linux/Raspberry_pi_4,5/python-full-3.13.9-linux-aarch64/lib/python3.13/threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/cyril/External3/The-last-signal-/client_python/game.py", line 312, in network_loop
+    print(
+    ~~~~~^
+        "[GAME] Thread réseau arrêté."
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+OSError: [Errno 5] Input/output error
+
+[29/11/2026 16:55:32] Python 3.13.9 - linux2
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/media/cyril/External3/The-last-signal-/client_python/game_launcher.py", line 74, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/media/cyril/External3/The-last-signal-/client_python/game_launcher.py", line 61, in main
+    print("Le jeu s'arrête....")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 5] Input/output error
+

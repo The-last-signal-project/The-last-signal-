@@ -1,14 +1,15 @@
 use serde::Serialize;
 use sqlx::{Row, SqlitePool};
 
-const STARTING_BALANCE: i64 = 1000;
+const STARTING_BALANCE: i64 = 100;
 const PLAYER_ROLE: &str = "joueur";
 
 /// Liste des 13 classes définies pour le jeu
-pub const AVAILABLE_CLASSES: [&str; 13] = [
+pub const AVAILABLE_CLASSES: [&str; 15] = [
     "Mage", "Nécromancien", "Épéiste", "Chevalier lourd", "Chevalier",
     "Soldat d'infanterie", "Soldat de cavalerie", "Gendarme",
-    "Force spéciale d'intervention", "Voleur", "Assassin", "Sorcier", "Archer"
+    "Force spéciale d'intervention", "Voleur", "Assassin", "Sorcier", "Archer",
+    "Druide", "Prêtre"
 ];
 
 #[derive(Debug, Clone, Serialize)]

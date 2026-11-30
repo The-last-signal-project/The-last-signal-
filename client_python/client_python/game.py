@@ -1,0 +1,1889 @@
+from __future__ import annotations
+
+import json
+import queue
+import struct
+import threading
+import uuid
+
+from PySide6.QtCore import QRectF, Qt, QTimer
+from PySide6.QtGui import QBrush, QColor, QKeyEvent, QPainter, QPen
+from PySide6.QtWidgets import QApplication, QMainWindow
+
+from .client import Client
+from .market_window import MarketDialog
+from .upgrade_window import UpgradeDialog
+from .equip_window import EquipDialog
+from .packet import Packet, PacketType
+from .packets.move import MovePacket
+
+
+class Game(QMainWindow):
+    """
+    Prototype 2D jouable de The Last Signal.
+
+    Le client 2D est une étape intermédiaire avant la transition
+    progressive vers le client 3D.
+
+    Réseau :
+
+        MOVE
+            x : i32
+            y : i32
+            z : i32
+
+        PLAYER_STATE
+            player_id : UUID (16 octets)
+            x         : i32
+            y         : i32
+            z         : i32
+
+        PLAYER_REMOVE
+            player_id : UUID (16 octets)
+
+    Architecture :
+
+        Thread réseau
+              |
+              v
+        network_queue
+              |
+              v
+        Thread Qt / QTimer
+              |
+              v
+        état du jeu
+              |
+              v
+        rendu Qt
+    """
+
+    # =============================================================
+    # CONFIGURATION
+    # =============================================================
+
+    PLAYER_SIZE = 30
+    PLAYER_SPEED = 5
+
+    WORLD_WIDTH = 1000
+    WORLD_HEIGHT = 700
+
+    # --- Zone du trésor (géométrie identique au serveur) ------
+    KEY_SIZE = 20
+    TREASURE_SIZE = 30
+
+    GAME_TIMER_INTERVAL = 16
+    NETWORK_TIMER_INTERVAL = 16
+
+    # =============================================================
+    # INITIALISATION
+    # =============================================================
+
+    def __init__(self, client: Client) -> None:
+        super().__init__()
+
+        self.client = client
+
+        self.setWindowTitle(
+            "The Last Signal - Prototype 2D"
+        )
+
+        self.setFixedSize(
+            self.WORLD_WIDTH,
+            self.WORLD_HEIGHT,
+        )
+
+        # =========================================================
+        # ÉTAT DU JOUEUR LOCAL
+        # =========================================================
+
+        self.player_x = 100
+        self.player_y = 100
+        self.player_z = 0
+
+        # =========================================================
+        # JOUEURS DISTANTS
+        #
+        # UUID -> (x, y, z)
+        # =========================================================
+
+        self.remote_players: dict[
+            uuid.UUID,
+            tuple[int, int, int],
+        ] = {}
+
+        # =========================================================
+        # FILE RÉSEAU
+        #
+        # Le thread réseau ne modifie jamais directement l'état
+        # graphique Qt.
+        #
+        # Il place uniquement les paquets dans cette file.
+        # =========================================================
+
+        self.network_queue: queue.Queue = queue.Queue()
+
+        # =========================================================
+        # ÉTAT DES TOUCHES
+        # =========================================================
+
+        self.keys: set[int] = set()
+
+        self.setFocusPolicy(
+            Qt.StrongFocus
+        )
+
+        self.setFocus()
+
+        # =========================================================
+        # MURS
+        # =========================================================
+
+        self.walls = [
+            # Mur du haut, interrompu par la porte (x 470 -> 530)
+            QRectF(250, 150, 220, 30),
+            QRectF(530, 150, 220, 30),
+            QRectF(
+                250,
+                520,
+                500,
+                30,
+            ),
+            QRectF(
+                250,
+                180,
+                30,
+                340,
+            ),
+            QRectF(
+                720,
+                180,
+                30,
+                340,
+            ),
+        ]
+
+        # =========================================================
+        # ÉTAT DU JEU
+        # =========================================================
+
+        # =========================================================
+        # TRÉSOR, CLÉ ET PORTE
+        # =========================================================
+
+        # Porte dans le mur du haut : bloquante sauf pour le porteur de la clé
+        self.door = QRectF(470, 150, 60, 30)
+
+        # Trésor au centre de l'enceinte (500, 350)
+        self.treasure = QRectF(485, 335, 30, 30)
+
+        # État de la clé et du trésor : décidé par le serveur (ZONE_STATE)
+        self.key_pos: tuple[int, int] | None = None   # clé au sol
+        self.key_holder: uuid.UUID | None = None
+        self.treasure_taker: uuid.UUID | None = None
+        self.treasure_level = 0   # niveau du trésor (1 à 5)
+
+        # Inventaire (touche I) : réponse du serveur, ou None tant qu'elle n'est pas arrivée
+        self.inventory_open = False
+        self.inventory_data: dict | None = None
+
+        # Stats du personnage (HUD en haut a gauche), envoyees par le serveur
+        self.stats_data: dict | None = None
+        self.stats_timer = QTimer(self)
+        self.stats_timer.timeout.connect(self.request_stats)
+        self.stats_timer.start(2000)
+        QTimer.singleShot(500, self.request_stats)
+        self.inventory_scroll = 0
+
+        # Marché (touche S) : fenêtre ouverte, ou None
+        self.market_dialog: MarketDialog | None = None
+
+        # Amélioration des objets (touche U) : fenêtre ouverte, ou None
+        self.upgrade_dialog: UpgradeDialog | None = None
+
+        # Équipement des objets (touche E) : fenêtre ouverte, ou None
+        self.equip_dialog: EquipDialog | None = None
+
+        self.message = ""
+        self.message_frames = 0
+
+        self.running = True
+
+        # =========================================================
+        # THREAD RÉSEAU
+        # =========================================================
+
+        self.network_thread = threading.Thread(
+            target=self.network_loop,
+            name="GameNetworkThread",
+            daemon=True,
+        )
+
+        self.network_thread.start()
+
+        # =========================================================
+        # TIMER RÉSEAU
+        #
+        # Le thread Qt récupère les paquets depuis la queue.
+        #
+        # Cela garantit que les modifications de l'état du jeu
+        # restent dans le thread Qt.
+        # =========================================================
+
+        self.network_timer = QTimer(self)
+
+        self.network_timer.timeout.connect(
+            self.process_network_queue
+        )
+
+        self.network_timer.start(
+            self.NETWORK_TIMER_INTERVAL
+        )
+
+        # =========================================================
+        # TIMER DE JEU
+        # =========================================================
+
+        self.game_timer = QTimer(self)
+
+        self.game_timer.timeout.connect(
+            self.update_game
+        )
+
+        self.game_timer.start(
+            self.GAME_TIMER_INTERVAL
+        )
+
+    # =============================================================
+    # RÉSEAU
+    # =============================================================
+
+    def network_loop(self) -> None:
+        """
+        Attend les paquets envoyés par le serveur.
+
+        IMPORTANT :
+
+        Ce thread ne modifie pas directement l'état du jeu Qt.
+
+        Il place simplement les paquets reçus dans network_queue.
+        """
+
+        print(
+            "[GAME] Thread réseau démarré."
+        )
+
+        while self.running:
+
+            if not self.client.connected:
+                break
+
+            try:
+                packet = self.client.receive_packet()
+
+            except Exception as exc:
+                print(
+                    "[GAME] Erreur réception réseau :",
+                    repr(exc),
+                )
+
+                break
+
+            if packet is None:
+                continue
+
+            try:
+                self.network_queue.put_nowait(
+                    packet
+                )
+
+            except queue.Full:
+                print(
+                    "[GAME] File réseau pleine."
+                )
+
+        print(
+            "[GAME] Thread réseau arrêté."
+        )
+
+    # =============================================================
+    # TRAITEMENT FILE RÉSEAU
+    # =============================================================
+
+    def process_network_queue(self) -> None:
+        """
+        Traite les paquets reçus par le thread réseau.
+
+        Cette méthode est appelée par QTimer et s'exécute donc
+        dans le thread Qt principal.
+
+        Les modifications de l'état du jeu et les appels à update()
+        restent ainsi dans le thread graphique.
+        """
+
+        processed = 0
+
+        while processed < 100:
+
+            try:
+                packet = self.network_queue.get_nowait()
+
+            except queue.Empty:
+                break
+
+            try:
+                self.handle_packet(packet)
+
+            except Exception as exc:
+                print(
+                    "[GAME] Erreur traitement paquet :",
+                    repr(exc),
+                )
+
+            processed += 1
+
+    # =============================================================
+    # TRAITEMENT PAQUETS
+    # =============================================================
+
+    def handle_packet(self, packet) -> None:
+        """
+        Traite un paquet reçu du serveur.
+
+        Cette méthode doit être exécutée uniquement dans le thread
+        Qt principal.
+        """
+
+        packet_type = packet.packet_type
+
+        # ---------------------------------------------------------
+        # ZONE_STATE : clé / trésor (autorité serveur)
+        # ---------------------------------------------------------
+
+        if packet_type == PacketType.ZONE_STATE:
+
+            self.handle_zone_state(packet)
+
+            return
+
+        # ---------------------------------------------------------
+        # TREASURE_REWARD : contenu du coffre gagné (JSON)
+        # ---------------------------------------------------------
+
+        if packet_type == PacketType.TREASURE_REWARD:
+
+            self.handle_treasure_reward(packet.payload)
+
+            return
+
+        # ---------------------------------------------------------
+        # INVENTORY_RESPONSE : inventaire + argent (JSON)
+        # ---------------------------------------------------------
+
+        if packet_type == PacketType.INVENTORY_RESPONSE:
+
+            self.handle_inventory(packet.payload)
+
+            return
+
+        # ---------------------------------------------------------
+        # STATS_RESPONSE : stats du personnage (JSON)
+        # ---------------------------------------------------------
+
+        if packet_type == PacketType.STATS_RESPONSE:
+
+            self.handle_stats(packet.payload)
+
+            return
+
+        # ---------------------------------------------------------
+        # MARKET_RESPONSE : réponse du marché (JSON)
+        # ---------------------------------------------------------
+
+        if packet_type == PacketType.MARKET_RESPONSE:
+
+            self.handle_market_response(packet.payload)
+
+            return
+
+        # ---------------------------------------------------------
+        # UPGRADE_RESPONSE : réponse de l'amélioration (JSON)
+        # ---------------------------------------------------------
+
+        if packet_type == PacketType.UPGRADE_RESPONSE:
+
+            self.handle_upgrade_response(packet.payload)
+
+            return
+
+        # ---------------------------------------------------------
+        # EQUIP_RESPONSE : réponse de l'équipement (JSON)
+        # ---------------------------------------------------------
+
+        if packet_type == PacketType.EQUIP_RESPONSE:
+
+            self.handle_equip_response(packet.payload)
+
+            return
+
+        # ---------------------------------------------------------
+        # PLAYER_STATE
+        # ---------------------------------------------------------
+
+        if packet_type == PacketType.PLAYER_STATE:
+
+            self.handle_player_state(
+                packet.payload
+            )
+
+            return
+
+        # ---------------------------------------------------------
+        # PLAYER_REMOVE
+        # ---------------------------------------------------------
+
+        if packet_type == PacketType.PLAYER_REMOVE:
+
+            self.handle_player_remove(
+                packet.payload
+            )
+
+            return
+
+    # =============================================================
+    # PLAYER STATE
+    # =============================================================
+
+    def handle_player_state(
+        self,
+        payload: bytes,
+    ) -> None:
+        """
+        Traite un PLAYER_STATE.
+
+        Format :
+
+            16 octets : UUID
+             4 octets : x
+             4 octets : y
+             4 octets : z
+
+        Total : 28 octets.
+        """
+
+        if len(payload) != 28:
+
+            print(
+                "[GAME] PLAYER_STATE invalide : "
+                f"{len(payload)} octets "
+                "au lieu de 28."
+            )
+
+            return
+
+        # ---------------------------------------------------------
+        # UUID
+        # ---------------------------------------------------------
+
+        try:
+
+            player_id = uuid.UUID(
+                bytes=payload[:16]
+            )
+
+        except ValueError:
+
+            print(
+                "[GAME] UUID PLAYER_STATE invalide."
+            )
+
+            return
+
+        # ---------------------------------------------------------
+        # POSITION
+        # ---------------------------------------------------------
+
+        try:
+
+            x, y, z = struct.unpack(
+                "!iii",
+                payload[16:28],
+            )
+
+        except struct.error:
+
+            print(
+                "[GAME] Position PLAYER_STATE invalide."
+            )
+
+            return
+
+        # ---------------------------------------------------------
+        # JOUEUR LOCAL
+        # ---------------------------------------------------------
+
+        local_id = self.get_local_player_id()
+
+        if (
+            local_id is not None
+            and player_id == local_id
+        ):
+
+            self.player_x = x
+            self.player_y = y
+            self.player_z = z
+
+            self.update()
+
+            return
+
+        # ---------------------------------------------------------
+        # JOUEUR DISTANT
+        #
+        # L'identité repose exclusivement sur l'UUID.
+        # ---------------------------------------------------------
+
+        self.remote_players[player_id] = (
+            x,
+            y,
+            z,
+        )
+
+        self.update()
+
+    # =============================================================
+    # PLAYER REMOVE
+    # =============================================================
+
+    def handle_player_remove(
+        self,
+        payload: bytes,
+    ) -> None:
+        """
+        Traite un PLAYER_REMOVE.
+
+        Format :
+
+            16 octets : UUID
+        """
+
+        if len(payload) != 16:
+
+            print(
+                "[GAME] PLAYER_REMOVE invalide : "
+                f"{len(payload)} octets "
+                "au lieu de 16."
+            )
+
+            return
+
+        try:
+
+            player_id = uuid.UUID(
+                bytes=payload
+            )
+
+        except ValueError:
+
+            print(
+                "[GAME] UUID PLAYER_REMOVE invalide."
+            )
+
+            return
+
+        self.remote_players.pop(
+            player_id,
+            None,
+        )
+
+        self.update()
+
+    # =============================================================
+    # UUID LOCAL
+    # =============================================================
+
+    def get_local_player_id(
+        self,
+    ) -> uuid.UUID | None:
+        """
+        Retourne l'UUID local si Client.session_id
+        est renseigné.
+        """
+
+        session_id = getattr(
+            self.client,
+            "session_id",
+            None,
+        )
+
+        if session_id is None:
+            return None
+
+        if isinstance(
+            session_id,
+            uuid.UUID,
+        ):
+            return session_id
+
+        try:
+
+            return uuid.UUID(
+                str(session_id)
+            )
+
+        except (
+            ValueError,
+            TypeError,
+            AttributeError,
+        ):
+
+            return None
+
+    # =============================================================
+    # BOUCLE DE JEU
+    # =============================================================
+
+    def update_game(self) -> None:
+        """
+        Met à jour le joueur local.
+
+        Le déplacement reste actuellement client-side pour le
+        prototype.
+
+        Le protocole conserve x/y/z afin de préparer la future
+        transition vers le monde 3D.
+        """
+
+        old_x = self.player_x
+        old_y = self.player_y
+        old_z = self.player_z
+
+        dx = 0
+        dy = 0
+
+        # ---------------------------------------------------------
+        # HAUT
+        # ---------------------------------------------------------
+
+        if (
+            Qt.Key.Key_Z in self.keys
+            or Qt.Key.Key_W in self.keys
+        ):
+
+            dy -= self.PLAYER_SPEED
+
+        # ---------------------------------------------------------
+        # BAS
+        # ---------------------------------------------------------
+
+        
+        if Qt.Key.Key_S in self.keys:
+
+            dy += self.PLAYER_SPEED
+
+        # ---------------------------------------------------------
+        # GAUCHE
+        # ---------------------------------------------------------
+
+        if (
+            Qt.Key.Key_Q in self.keys
+            or Qt.Key.Key_A in self.keys
+        ):
+
+            dx -= self.PLAYER_SPEED
+
+        # ---------------------------------------------------------
+        # DROITE
+        # ---------------------------------------------------------
+
+        if Qt.Key.Key_D in self.keys:
+
+            dx += self.PLAYER_SPEED
+
+        # ---------------------------------------------------------
+        # DÉPLACEMENT
+        # ---------------------------------------------------------
+
+        if dx != 0 or dy != 0:
+
+            self.move_player(
+                dx,
+                dy,
+            )
+
+        # ---------------------------------------------------------
+        # MESSAGE À L'ÉCRAN
+        # ---------------------------------------------------------
+
+        if self.message_frames > 0:
+            self.message_frames -= 1
+
+        # ---------------------------------------------------------
+        # ENVOI AU SERVEUR
+        # ---------------------------------------------------------
+
+        if (
+            self.player_x != old_x
+            or self.player_y != old_y
+            or self.player_z != old_z
+        ):
+
+            self.send_position_to_server()
+
+        # ---------------------------------------------------------
+        # RENDU
+        # ---------------------------------------------------------
+
+        self.update()
+
+    # =============================================================
+    # DÉPLACEMENT LOCAL
+    # =============================================================
+
+    def move_player(
+        self,
+        dx: int,
+        dy: int,
+    ) -> None:
+        """
+        Déplace le joueur local avec limites du monde
+        et collisions avec les murs.
+        """
+
+        new_x = self.player_x + dx
+        new_y = self.player_y + dy
+
+        # ---------------------------------------------------------
+        # LIMITES DU MONDE
+        # ---------------------------------------------------------
+
+        new_x = max(
+            0,
+            min(
+                new_x,
+                self.WORLD_WIDTH - self.PLAYER_SIZE,
+            ),
+        )
+
+        new_y = max(
+            0,
+            min(
+                new_y,
+                self.WORLD_HEIGHT - self.PLAYER_SIZE,
+            ),
+        )
+
+        player_rect = QRectF(
+            new_x,
+            new_y,
+            self.PLAYER_SIZE,
+            self.PLAYER_SIZE,
+        )
+
+        # ---------------------------------------------------------
+        # COLLISIONS
+        # ---------------------------------------------------------
+
+        for wall in self.walls:
+
+            if player_rect.intersects(wall):
+
+                return
+
+        # La porte reste fermée tant qu'on n'a pas la clé
+        if not self.can_pass() and player_rect.intersects(self.door):
+
+            return
+
+        # ---------------------------------------------------------
+        # VALIDATION DU DÉPLACEMENT
+        # ---------------------------------------------------------
+
+        self.player_x = new_x
+        self.player_y = new_y
+
+    # =============================================================
+    # TRÉSOR, CLÉ ET PORTE
+    # =============================================================
+
+    def can_pass(self) -> bool:
+        """
+        Vrai si le joueur local peut franchir la porte : il porte la clé,
+        ou il vient de prendre le trésor (il doit pouvoir ressortir).
+        Prédiction locale : le serveur reste l'autorité.
+        """
+
+        local_id = self.get_local_player_id()
+
+        if local_id is None:
+            return False
+
+        return (
+            self.key_holder == local_id
+            or self.treasure_taker == local_id
+        )
+
+    def show_message(self, text: str, seconds: float = 3.0) -> None:
+
+        self.message = text
+        self.message_frames = int(
+            seconds * 1000 / self.GAME_TIMER_INTERVAL
+        )
+
+    def handle_zone_state(self, packet) -> None:
+        """
+        Applique un ZONE_STATE reçu du serveur (thread Qt uniquement).
+        """
+
+        local_id = self.get_local_player_id()
+
+        previous_holder = self.key_holder
+        previous_taker = self.treasure_taker
+
+        if packet.key_state == packet.KEY_ON_GROUND:
+            self.key_pos = (packet.key_x, packet.key_y)
+        else:
+            self.key_pos = None
+
+        self.key_holder = packet.key_holder
+        self.treasure_taker = packet.treasure_taker
+        self.treasure_level = packet.treasure_level
+
+        if local_id is not None:
+
+            if (
+                self.key_holder == local_id
+                and previous_holder != local_id
+            ):
+                self.show_message(
+                    "Clé récupérée ! La porte est ouverte."
+                )
+
+            elif (
+                self.treasure_taker == local_id
+                and previous_taker != local_id
+            ):
+                self.show_message("Trésor récupéré !", 5.0)
+
+            elif (
+                self.treasure_taker is not None
+                and self.treasure_taker != local_id
+                and previous_taker is None
+            ):
+                self.show_message(
+                    "Un autre joueur a récupéré le trésor.", 4.0
+                )
+
+        self.update()
+
+    # =============================================================
+    # INVENTAIRE (touche I)
+    # =============================================================
+
+    # Lignes d'objets visibles dans le panneau (le reste défile)
+    INVENTORY_VISIBLE_LINES = 20
+
+    def toggle_inventory(self) -> None:
+        """Ouvre ou ferme l'inventaire ; à l'ouverture, demande les données au serveur."""
+
+        self.inventory_open = not self.inventory_open
+
+        if self.inventory_open:
+
+            self.inventory_data = None   # « Chargement... » jusqu'à la réponse
+            self.inventory_scroll = 0
+
+            try:
+                self.client.send_packet(
+                    Packet(PacketType.INVENTORY_REQUEST)
+                )
+            except Exception as exc:
+                print("[GAME] Erreur demande inventaire :", repr(exc))
+
+        self.update()
+
+    def handle_inventory(self, payload: bytes) -> None:
+        """Reçoit l'inventaire et l'argent envoyés par le serveur."""
+
+        try:
+            data = json.loads(payload.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            data = {"ok": False, "message": "Réponse illisible"}
+
+        self.inventory_data = data
+        self.inventory_scroll = 0
+
+        self.update()
+
+    def inventory_body_lines(self) -> list[str]:
+        """
+        Lignes de la liste d'objets. Un livre enchanté est suivi d'une
+        ligne par enchantement.
+        """
+
+        data = self.inventory_data
+
+        if data is None:
+            return ["Chargement..."]
+
+        if not data.get("ok"):
+            return [data.get("message", "Erreur")]
+
+        items = data.get("items") or []
+
+        if not items:
+            return ["(inventaire vide)"]
+
+        lines: list[str] = []
+
+        for item in items:
+
+            line = f"{item.get('nom', '?')} x{item.get('quantite', 1)}"
+
+            rarete = item.get("rarete")
+            rang = item.get("rang")
+
+            if rarete:
+                line += f"  [{rarete}" + (f" - {rang}" if rang else "") + "]"
+
+            # Armes et équipements : niveau, matériau, durabilité
+            if item.get("niv_objet") is not None:
+                line += (
+                    f"  niv {item['niv_objet']}"
+                    f" {item.get('materiau') or ''}"
+                    f" ({item.get('durabilite', '?')}/{item.get('durabilite_max', '?')})"
+                )
+
+            enchantements = item.get("enchantements") or []
+
+            # Seuls les livres ont un « niveau » dans la réponse du serveur
+            est_livre = "niveau" in item
+
+            if est_livre:
+                line += f"  (livre niv. {item.get('niveau', '?')})"
+
+            lines.append(line)
+
+            if est_livre and not enchantements:
+                lines.append("      aucun enchantement")
+
+            for enchantement in enchantements:
+                lines.append(f"      - {enchantement}")
+
+        return lines
+
+    def scroll_inventory(self, step: int) -> None:
+        """Fait défiler la liste d'objets de `step` lignes (borné)."""
+
+        max_scroll = max(
+            0,
+            len(self.inventory_body_lines()) - self.INVENTORY_VISIBLE_LINES,
+        )
+
+        self.inventory_scroll = min(
+            max(0, self.inventory_scroll + step),
+            max_scroll,
+        )
+
+        self.update()
+
+    def wheelEvent(self, event) -> None:
+
+        if self.inventory_open:
+
+            self.scroll_inventory(-3 if event.angleDelta().y() > 0 else 3)
+
+            event.accept()
+
+            return
+
+        super().wheelEvent(event)
+
+    def draw_inventory(self, painter: QPainter) -> None:
+        """Panneau d'inventaire : argent puis objets (avec défilement)."""
+
+        if not self.inventory_open:
+            return
+
+        x, y, w, h = 620, 60, 360, 540
+
+        painter.setBrush(QBrush(QColor(0, 0, 0, 215)))
+        painter.setPen(QPen(Qt.white, 2))
+        painter.drawRect(x, y, w, h)
+
+        data = self.inventory_data
+
+        header = ["Inventaire  (I pour fermer)", ""]
+
+        if data is not None and data.get("ok"):
+
+            balance = data.get("balance")
+
+            header.append(
+                "Argent : "
+                + (str(balance) if balance is not None else "indisponible")
+            )
+
+        header.append("")
+
+        body = self.inventory_body_lines()
+
+        max_scroll = max(0, len(body) - self.INVENTORY_VISIBLE_LINES)
+        self.inventory_scroll = min(self.inventory_scroll, max_scroll)
+
+        start = self.inventory_scroll
+        visible = body[start : start + self.INVENTORY_VISIBLE_LINES]
+
+        painter.setPen(QPen(Qt.white))
+
+        for index, line in enumerate(header + visible):
+            painter.drawText(x + 12, y + 26 + 20 * index, line)
+
+        if max_scroll > 0:
+
+            shown_to = start + len(visible)
+
+            painter.drawText(
+                x + 12,
+                y + h - 12,
+                f"Flèches / molette : défiler   ({start + 1}-{shown_to} / {len(body)})",
+            )
+
+    # =============================================================
+    # STATS DU PERSONNAGE (HUD en haut a gauche)
+    # =============================================================
+
+    def request_stats(self) -> None:
+        """Demande au serveur les stats du personnage (lues dans la base SQL)."""
+
+        try:
+            self.client.send_packet(Packet(PacketType.STATS_REQUEST))
+        except Exception as exc:
+            print("[GAME] Erreur demande stats :", repr(exc))
+
+    def handle_stats(self, payload: bytes) -> None:
+
+        try:
+            data = json.loads(payload.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            return
+
+        self.stats_data = data if data.get("ok") else None
+
+        self.update()
+
+    def _draw_bar(
+        self,
+        painter: QPainter,
+        x: int,
+        y: int,
+        w: int,
+        label: str,
+        value: float,
+        maximum: float,
+        color: QColor,
+    ) -> None:
+
+        ratio = 0.0 if maximum <= 0 else max(0.0, min(1.0, value / maximum))
+
+        painter.setPen(QPen(Qt.white, 1))
+        painter.setBrush(QBrush(QColor(40, 40, 40)))
+        painter.drawRect(x, y, w, 16)
+
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(QBrush(color))
+        painter.drawRect(x + 1, y + 1, int((w - 2) * ratio), 14)
+
+        painter.setPen(QPen(Qt.white))
+        painter.drawText(
+            x + 4, y + 13, f"{label} {value:.0f}/{maximum:.0f}"
+        )
+
+    def draw_stats_hud(self, painter: QPainter) -> None:
+        """Panneau de stats en haut a gauche : barres HP / MP / bouffe puis stats."""
+
+        d = self.stats_data
+
+        x, y, w = 10, 10, 230
+
+        if d is None:
+            return
+
+        lines = [
+            f"FOR {d['FOR']:.0f}   DEX {d['DEX']:.0f}   CON {d['CON']:.0f}",
+            f"INT {d['INT']:.0f}   SAG {d['SAG']:.0f}   CHA {d['CHA']:.0f}",
+            f"DEF {d['DEF']:.0f}   Vitesse {d['vitesse']:.0f}",
+            f"Contact {d['att_contact']:.0f}   Distance {d['att_distance']:.0f}",
+            f"Magie {d['att_magique']:.0f}   Explosif {d['att_explosive']:.0f}",
+            f"Portee {d['portee']}   Precision {d['precision']:.1f}",
+            f"Crit {d['taux_critique']:.1f}%  (+{d['critique']:.0f}% degats)",
+            f"Res elem {d['res_elements']:.1f}   Res poison {d['res_poisons']:.1f}",
+        ]
+
+        if d.get("affixs"):
+            lines.append("Affixs : " + ", ".join(d["affixs"]))
+
+        h = 26 + 3 * 22 + 8 + 18 * len(lines) + 8
+
+        painter.setBrush(QBrush(QColor(0, 0, 0, 190)))
+        painter.setPen(QPen(Qt.white, 1))
+        painter.drawRect(x, y, w, h)
+
+        painter.setPen(QPen(Qt.white))
+        painter.drawText(
+            x + 8, y + 18,
+            f"{d['nom']} - {d['classe']}  niv {d['niv']}",
+        )
+
+        by = y + 26
+        self._draw_bar(painter, x + 8, by, w - 16, "HP", d["hp"], d["hp_max"], QColor(200, 40, 40))
+        self._draw_bar(painter, x + 8, by + 22, w - 16, "MP", d["mp"], d["mp_max"], QColor(50, 90, 220))
+        self._draw_bar(painter, x + 8, by + 44, w - 16, "Faim", d["bouff"], d["bouff_max"], QColor(210, 150, 40))
+
+        painter.setPen(QPen(Qt.white))
+        ty = by + 66 + 18
+        for i, line in enumerate(lines):
+            painter.drawText(x + 8, ty + 18 * i, line)
+
+    def handle_treasure_reward(self, payload: bytes) -> None:
+        """Affiche le contenu du coffre gagné (envoyé par le serveur)."""
+
+        try:
+            data = json.loads(payload.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            return
+
+        level = data.get("niveau", "?")
+
+        if data.get("ok"):
+
+            items = data.get("items") or []
+
+            header = f"Coffre niveau {level}"
+
+            role = data.get("role")
+
+            if role:
+                header += f" (rôle {role}{', admin' if data.get('admin') else ''})"
+
+            lines = [header + " :"]
+            lines += [f"  {item}" for item in items] or ["  (vide)"]
+
+            self.show_message("\n".join(lines), 8.0)
+
+        else:
+
+            self.show_message(
+                f"Coffre niveau {level} : "
+                f"{data.get('message', 'erreur')}",
+                6.0,
+            )
+
+        self.update()
+
+    def draw_treasure_zone(self, painter: QPainter) -> None:
+        """Dessine la porte, la clé, le trésor et les messages."""
+
+        has_access = self.can_pass()
+
+        # Porte
+        if has_access:
+            painter.setBrush(QBrush(Qt.darkGreen))
+        else:
+            painter.setBrush(QBrush(Qt.darkRed))
+
+        painter.setPen(QPen(Qt.gray, 2))
+        painter.drawRect(self.door)
+
+        # Trésor (disparaît quand quelqu'un l'a pris)
+        if self.treasure_taker is None:
+            painter.setBrush(QBrush(Qt.yellow))
+            painter.setPen(QPen(Qt.white, 2))
+            painter.drawRect(self.treasure)
+
+            if self.treasure_level:
+                painter.drawText(
+                    int(self.treasure.x()),
+                    int(self.treasure.y()) - 6,
+                    f"Trésor niv. {self.treasure_level}",
+                )
+
+        # Clé au sol
+        if self.key_pos is not None:
+            painter.setBrush(QBrush(Qt.cyan))
+            painter.setPen(QPen(Qt.white, 2))
+            painter.drawEllipse(
+                QRectF(
+                    self.key_pos[0],
+                    self.key_pos[1],
+                    self.KEY_SIZE,
+                    self.KEY_SIZE,
+                )
+            )
+
+        # Infos
+        local_id = self.get_local_player_id()
+
+        painter.setPen(QPen(Qt.white))
+        painter.drawText(
+            10,
+            100,
+            f"Clé : {'oui' if self.key_holder == local_id and local_id else 'non'}",
+        )
+
+        if self.message_frames > 0:
+            for index, line in enumerate(self.message.split("\n")):
+                painter.drawText(
+                    self.WORLD_WIDTH // 2 - 120,
+                    40 + 18 * index,
+                    line,
+                )
+
+    # =============================================================
+    # MARCHÉ (touche S)
+    # =============================================================
+
+    def open_market(self) -> None:
+        """Ouvre la fenêtre du marché (onglets Acheter / Vendre)."""
+
+        if self.market_dialog is not None:
+            return
+
+        # Évite deux panneaux superposés
+        if self.inventory_open:
+            self.toggle_inventory()
+
+        # La fenêtre prend le clavier : les touches de déplacement
+        # relâchées pendant ce temps ne doivent pas rester « enfoncées ».
+        self.keys.clear()
+
+        dialog = MarketDialog(self.send_market_request, self)
+
+        dialog.finished.connect(self.on_market_closed)
+
+        self.market_dialog = dialog
+
+        dialog.show()
+        dialog.demander_donnees_initiales()
+
+    def on_market_closed(self, _result: int = 0) -> None:
+
+        self.market_dialog = None
+
+        self.keys.clear()
+
+        self.setFocus()
+
+    def send_market_request(self, request: dict) -> None:
+        """Envoie une requête de marché (JSON) au serveur."""
+
+        self.client.send_packet(
+            Packet(
+                PacketType.MARKET_REQUEST,
+                json.dumps(request).encode("utf-8"),
+            )
+        )
+
+    def handle_market_response(self, payload: bytes) -> None:
+        """Remet la réponse du serveur à la fenêtre du marché."""
+
+        if self.market_dialog is None:
+            return
+
+        try:
+            data = json.loads(payload.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            data = {"ok": False, "message": "Réponse illisible"}
+
+        if not isinstance(data, dict):
+            data = {"ok": False, "message": "Réponse illisible"}
+
+        self.market_dialog.handle_response(data)
+
+    # =============================================================
+    # AMÉLIORATION DES OBJETS (touche U)
+    # =============================================================
+
+    def open_upgrade(self) -> None:
+        """Ouvre la fenêtre d'amélioration des armes et équipements."""
+
+        if self.upgrade_dialog is not None:
+            return
+
+        # Évite deux panneaux superposés
+        if self.inventory_open:
+            self.toggle_inventory()
+
+        self.keys.clear()
+
+        dialog = UpgradeDialog(self.send_upgrade_request, self)
+
+        dialog.finished.connect(self.on_upgrade_closed)
+
+        self.upgrade_dialog = dialog
+
+        dialog.show()
+        dialog.demander_donnees_initiales()
+
+    def on_upgrade_closed(self, _result: int = 0) -> None:
+
+        self.upgrade_dialog = None
+
+        self.keys.clear()
+
+        self.setFocus()
+
+    def send_upgrade_request(self, request: dict) -> None:
+        """Envoie une requête d'amélioration (JSON) au serveur."""
+
+        self.client.send_packet(
+            Packet(
+                PacketType.UPGRADE_REQUEST,
+                json.dumps(request).encode("utf-8"),
+            )
+        )
+
+    def handle_upgrade_response(self, payload: bytes) -> None:
+        """Remet la réponse du serveur à la fenêtre d'amélioration."""
+
+        if self.upgrade_dialog is None:
+            return
+
+        try:
+            data = json.loads(payload.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            data = {"ok": False, "message": "Réponse illisible"}
+
+        if not isinstance(data, dict):
+            data = {"ok": False, "message": "Réponse illisible"}
+
+        self.upgrade_dialog.handle_response(data)
+
+    # =============================================================
+    # ÉQUIPEMENT DES OBJETS (touche E)
+    # =============================================================
+
+    def open_equip(self) -> None:
+        """Ouvre la fenêtre d'équipement."""
+
+        if self.equip_dialog is not None:
+            return
+
+        # Évite deux panneaux superposés
+        if self.inventory_open:
+            self.toggle_inventory()
+
+        self.keys.clear()
+
+        dialog = EquipDialog(self.send_equip_request, self)
+
+        dialog.finished.connect(self.on_equip_closed)
+
+        self.equip_dialog = dialog
+
+        dialog.show()
+        dialog.demander_donnees_initiales()
+
+    def on_equip_closed(self, _result: int = 0) -> None:
+
+        self.equip_dialog = None
+
+        self.keys.clear()
+
+        # Les stats du HUD tiennent compte de l'équipement : on les relit.
+        self.request_stats()
+
+        self.setFocus()
+
+    def send_equip_request(self, request: dict) -> None:
+        """Envoie une requête d'équipement (JSON) au serveur."""
+
+        self.client.send_packet(
+            Packet(
+                PacketType.EQUIP_REQUEST,
+                json.dumps(request).encode("utf-8"),
+            )
+        )
+
+    def handle_equip_response(self, payload: bytes) -> None:
+        """Remet la réponse du serveur à la fenêtre d'équipement."""
+
+        if self.equip_dialog is None:
+            return
+
+        try:
+            data = json.loads(payload.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            data = {"ok": False, "message": "Réponse illisible"}
+
+        if not isinstance(data, dict):
+            data = {"ok": False, "message": "Réponse illisible"}
+
+        self.equip_dialog.handle_response(data)
+
+    # =============================================================
+    # ENVOI MOVE
+    # =============================================================
+
+    def send_position_to_server(self) -> None:
+        """
+        Envoie la position actuelle au serveur.
+        """
+
+        if not self.client.connected:
+            return
+
+        packet = MovePacket(
+            int(self.player_x),
+            int(self.player_y),
+            int(self.player_z),
+        )
+
+        try:
+
+            self.client.send_packet(
+                packet
+            )
+
+        except Exception as exc:
+
+            print(
+                "[GAME] Erreur envoi position :",
+                repr(exc),
+            )
+
+    # =============================================================
+    # CLAVIER
+    # =============================================================
+
+    def keyPressEvent(
+        self,
+        event: QKeyEvent,
+    ) -> None:
+        """
+        Enregistre une touche enfoncée.
+        """
+
+        # Inventaire ouvert : flèches / PageUp / PageDown font défiler la liste
+        if self.inventory_open and event.key() in (
+            Qt.Key.Key_Up, Qt.Key.Key_Down, Qt.Key.Key_PageUp, Qt.Key.Key_PageDown,
+        ):
+            step = {
+                Qt.Key.Key_Up: -1,
+                Qt.Key.Key_Down: 1,
+                Qt.Key.Key_PageUp: -self.INVENTORY_VISIBLE_LINES,
+                Qt.Key.Key_PageDown: self.INVENTORY_VISIBLE_LINES,
+            }[event.key()]
+
+            self.scroll_inventory(step)
+
+            return
+
+        if event.isAutoRepeat():
+            return
+
+        # O : ouvre le marché
+        if event.key() == Qt.Key.Key_O:
+            self.open_market()
+            return
+
+        # U : ouvre l'amélioration des objets
+        if event.key() == Qt.Key.Key_U:
+            self.open_upgrade()
+            return
+
+        # E : ouvre l'équipement
+        if event.key() == Qt.Key.Key_E:
+            self.open_equip()
+            return
+
+        # I : ouvre / ferme l'inventaire (Échap le ferme aussi)
+        if event.key() == Qt.Key.Key_I:
+            self.toggle_inventory()
+            return
+
+        if event.key() == Qt.Key.Key_Escape and self.inventory_open:
+            self.toggle_inventory()
+            return
+
+        self.keys.add(
+            event.key()
+        )
+
+    def keyReleaseEvent(
+        self,
+        event: QKeyEvent,
+    ) -> None:
+        """
+        Retire une touche lorsqu'elle est relâchée.
+        """
+
+        if event.isAutoRepeat():
+            return
+
+        self.keys.discard(
+            event.key()
+        )
+
+    # =============================================================
+    # AFFICHAGE
+    # =============================================================
+
+    def paintEvent(self, event) -> None:
+        """
+        Dessine le monde 2D actuel.
+
+        Ce rendu est volontairement simple :
+        la 2D sert de prototype avant la transition vers la 3D.
+        """
+
+        painter = QPainter(self)
+
+        painter.setRenderHint(
+            QPainter.Antialiasing
+        )
+
+        # ---------------------------------------------------------
+        # FOND
+        # ---------------------------------------------------------
+
+        painter.fillRect(
+            self.rect(),
+            QBrush(Qt.black),
+        )
+
+        # ---------------------------------------------------------
+        # MURS
+        # ---------------------------------------------------------
+
+        painter.setBrush(
+            QBrush(Qt.darkGray)
+        )
+
+        painter.setPen(
+            QPen(
+                Qt.gray,
+                2,
+            )
+        )
+
+        for wall in self.walls:
+
+            painter.drawRect(
+                wall
+            )
+
+        # ---------------------------------------------------------
+        # JOUEURS DISTANTS
+        #
+        # Les joueurs distants sont dessinés avant le joueur local.
+        # Cela permet au joueur local de rester clairement visible.
+        # ---------------------------------------------------------
+
+        for player_id, position in list(
+            self.remote_players.items()
+        ):
+
+            x, y, z = position
+
+            self.draw_remote_player(
+                painter,
+                player_id,
+                x,
+                y,
+            )
+
+        # ---------------------------------------------------------
+        # JOUEUR LOCAL
+        # ---------------------------------------------------------
+
+        self.draw_treasure_zone(
+            painter
+        )
+
+        self.draw_inventory(
+            painter
+        )
+
+        self.draw_local_player(
+            painter
+        )
+
+        # ---------------------------------------------------------
+        # INFORMATIONS DEBUG
+        # ---------------------------------------------------------
+
+        self.draw_debug_info(
+            painter
+        )
+
+        self.draw_stats_hud(
+            painter
+        )
+
+        painter.end()
+
+    # =============================================================
+    # INFORMATIONS DEBUG
+    # =============================================================
+
+    def draw_debug_info(
+        self,
+        painter: QPainter,
+    ) -> None:
+        """
+        Affiche les informations utiles pendant le développement.
+        """
+
+        painter.setPen(
+            QPen(Qt.white)
+        )
+
+        painter.drawText(
+            10,
+            20,
+            (
+                "Joueurs distants : "
+                f"{len(self.remote_players)}"
+            ),
+        )
+
+        local_id = self.get_local_player_id()
+
+        if local_id is None:
+
+            painter.drawText(
+                10,
+                40,
+                "UUID local : inconnu",
+            )
+
+        else:
+
+            painter.drawText(
+                10,
+                40,
+                (
+                    "UUID local : "
+                    f"{str(local_id)[:8]}"
+                ),
+            )
+
+        painter.drawText(
+            10,
+            60,
+            (
+                "Position : "
+                f"{self.player_x}, "
+                f"{self.player_y}, "
+                f"{self.player_z}"
+            ),
+        )
+
+
+    # =============================================================
+    # JOUEUR LOCAL
+    # =============================================================
+
+    def draw_local_player(
+        self,
+        painter: QPainter,
+    ) -> None:
+        """
+        Dessine le joueur local.
+        """
+
+        painter.setBrush(
+            QBrush(Qt.green)
+        )
+
+        painter.setPen(
+            QPen(
+                Qt.white,
+                2,
+            )
+        )
+
+        painter.drawRect(
+            QRectF(
+                self.player_x,
+                self.player_y,
+                self.PLAYER_SIZE,
+                self.PLAYER_SIZE,
+            )
+        )
+
+        painter.setPen(
+            QPen(Qt.white)
+        )
+
+        painter.drawText(
+            int(self.player_x),
+            int(self.player_y - 5),
+            "MOI",
+        )
+
+    # =============================================================
+    # JOUEUR DISTANT
+    # =============================================================
+
+    def draw_remote_player(
+        self,
+        painter: QPainter,
+        player_id: uuid.UUID,
+        x: int,
+        y: int,
+    ) -> None:
+        """
+        Dessine un joueur distant.
+        """
+
+        same_position = (
+            abs(x - self.player_x)
+            < self.PLAYER_SIZE
+            and
+            abs(y - self.player_y)
+            < self.PLAYER_SIZE
+        )
+
+        # ---------------------------------------------------------
+        # JOUEUR SUPERPOSÉ AU JOUEUR LOCAL
+        # ---------------------------------------------------------
+
+        if same_position:
+
+            painter.setBrush(
+                QBrush(Qt.red)
+            )
+
+            painter.setPen(
+                QPen(
+                    Qt.yellow,
+                    4,
+                )
+            )
+
+            painter.drawEllipse(
+                QRectF(
+                    x - 8,
+                    y - 8,
+                    self.PLAYER_SIZE + 16,
+                    self.PLAYER_SIZE + 16,
+                )
+            )
+
+        # ---------------------------------------------------------
+        # JOUEUR NORMAL
+        # ---------------------------------------------------------
+
+        else:
+
+            painter.setBrush(
+                QBrush(Qt.red)
+            )
+
+            painter.setPen(
+                QPen(
+                    Qt.white,
+                    2,
+                )
+            )
+
+            painter.drawRect(
+                QRectF(
+                    x,
+                    y,
+                    self.PLAYER_SIZE,
+                    self.PLAYER_SIZE,
+                )
+            )
+
+        # ---------------------------------------------------------
+        # IDENTIFIANT
+        # ---------------------------------------------------------
+
+        painter.setPen(
+            QPen(Qt.white)
+        )
+
+        painter.drawText(
+            int(x),
+            int(y - 5),
+            str(player_id)[:8],
+        )
+
+    # =============================================================
+    # FERMETURE
+    # =============================================================
+
+    def closeEvent(
+        self,
+        event,
+    ) -> None:
+        """
+        Ferme proprement le jeu et arrête les threads/timers.
+        """
+
+        self.running = False
+
+        if self.market_dialog is not None:
+            self.market_dialog.close()
+
+        # ---------------------------------------------------------
+        # ARRÊT DES TIMERS
+        # ---------------------------------------------------------
+
+        self.game_timer.stop()
+        self.network_timer.stop()
+
+        # ---------------------------------------------------------
+        # VIDAGE DES TOUCHES
+        # ---------------------------------------------------------
+
+        self.keys.clear()
+
+        # ---------------------------------------------------------
+        # DÉCONNEXION
+        # ---------------------------------------------------------
+
+        
+
+        # ---------------------------------------------------------
+        # ATTENTE DU THREAD RÉSEAU
+        # ---------------------------------------------------------
+
+        if self.network_thread.is_alive():
+
+            self.network_thread.join(
+                timeout=1.0
+            )
+
+        event.accept()
+
+
+def run_game(
+    client: Client,
+) -> None:
+    """
+    Lance le prototype 2D.
+    """
+
+    app = QApplication.instance()
+
+    owns_app = app is None
+
+    if app is None:
+
+        app = QApplication([])
+
+    window = Game(client)
+
+    window.show()
+
+    window.activateWindow()
+    window.raise_()
+    window.setFocus()
+
+    if owns_app:
+
+        app.exec()

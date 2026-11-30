@@ -1346,15 +1346,28 @@ impl MarketManager {
         Ok(Some(transaction_id))
     }
 
-    /// Facteur de qualité d'un exemplaire (rareté x rang x durabilité).
+    /// Facteur de qualité d'un exemplaire (rareté x rang x matériau x stats x
+    /// durabilité).
     async fn facteur_exemplaire(
         tx: &mut Tx<'_>,
         stuff_id: i64,
     ) -> Result<f64, sqlx::Error> {
-        let ligne: Option<(String, Option<String>, Option<String>, Option<i64>, Option<i64>)> =
+        let ligne: Option<(
+            String,
+            Option<String>,
+            Option<String>,
+            Option<i64>,
+            Option<String>,
+            Option<f64>,
+        )> =
             sqlx::query_as(
                 r#"
-                SELECT o.type, s.rarete, s.rang, e.durability, e.durability_max
+                SELECT o.type, s.rarete, s.rang, e.durability,
+                       e.materiau,
+                       CASE WHEN e.stats_base > 0
+                            THEN (SELECT COALESCE(SUM(valeur), 0) FROM equipment_stats
+                                  WHERE equipment_id = e.equipment_id) * 1.0 / e.stats_base
+                       END
                 FROM stuff s
                 JOIN objets_dispo o ON o.objet_id = s.objet_id
                 LEFT JOIN equipment e ON e.stuff_id = s.stuff_id
@@ -1365,7 +1378,7 @@ impl MarketManager {
             .fetch_optional(&mut **tx)
             .await?;
 
-        let (type_objet, rarete, rang, durabilite, durabilite_max) =
+        let (type_objet, rarete, rang, durabilite, materiau, buffs) =
             ligne.ok_or_else(|| erreur("Exemplaire introuvable"))?;
 
         Ok(prix::facteur_qualite(
@@ -1373,7 +1386,8 @@ impl MarketManager {
             rarete.as_deref(),
             rang.as_deref(),
             durabilite,
-            durabilite_max,
+            materiau.as_deref(),
+            buffs,
         ))
     }
 
@@ -1651,13 +1665,22 @@ impl MarketManager {
             None => (None, None),
         };
 
-        // Exemplaire neuf : aucune durabilité perdue.
+        // Matériau du catalogue (NULL pour un objet de base).
+        let materiau: Option<String> = sqlx::query_scalar(
+            "SELECT materiau FROM objet_equipement WHERE objet_id = ?",
+        )
+        .bind(objet_id)
+        .fetch_optional(&self.pool)
+        .await?;
+
+        // Exemplaire neuf : stats et durabilité de départ.
         Ok(prix::prix_exemplaire(
             &type_objet,
             rarete.as_deref(),
             rang.as_deref(),
             None,
-            None,
+            materiau.as_deref(),
+            Some(1.0),
             prix_base,
             prix_marche,
         ))
@@ -1845,6 +1868,12 @@ SELECT
     vm.book_level        AS niveau_livre,
     e.durability         AS durabilite,
     e.durability_max     AS durabilite_max,
+    e.materiau           AS materiau,
+    e.niveau             AS niveau_equipement,
+    CASE WHEN e.stats_base > 0
+         THEN (SELECT COALESCE(SUM(valeur), 0) FROM equipment_stats
+               WHERE equipment_id = e.equipment_id) * 1.0 / e.stats_base
+    END                  AS buffs,
     p.effect             AS effet,
     p.potency            AS puissance,
     p.duration           AS duree,
@@ -1906,6 +1935,12 @@ SELECT
     eb.book_level    AS niveau_livre,
     eq.durability    AS durabilite,
     eq.durability_max AS durabilite_max,
+    eq.materiau      AS materiau,
+    eq.niveau        AS niveau_equipement,
+    CASE WHEN eq.stats_base > 0
+         THEN (SELECT COALESCE(SUM(valeur), 0) FROM equipment_stats
+               WHERE equipment_id = eq.equipment_id) * 1.0 / eq.stats_base
+    END              AS buffs,
     p.effect         AS effet,
     p.potency        AS puissance,
     p.duration       AS duree,
@@ -2041,6 +2076,11 @@ pub struct VenteListee {
     pub niveau_livre: Option<i64>,
     pub durabilite: Option<i64>,
     pub durabilite_max: Option<i64>,
+    /// Matériau et niveau (armes et équipements uniquement).
+    pub materiau: Option<String>,
+    pub niveau_equipement: Option<i64>,
+    /// Stats actuelles / stats de départ : fait monter le prix.
+    pub buffs: Option<f64>,
     pub effet: Option<String>,
     pub puissance: Option<i64>,
     pub duree: Option<i64>,
@@ -2072,6 +2112,11 @@ pub struct ObjetVendable {
     pub niveau_livre: Option<i64>,
     pub durabilite: Option<i64>,
     pub durabilite_max: Option<i64>,
+    /// Matériau et niveau (armes et équipements uniquement).
+    pub materiau: Option<String>,
+    pub niveau_equipement: Option<i64>,
+    /// Stats actuelles / stats de départ : fait monter le prix.
+    pub buffs: Option<f64>,
     pub effet: Option<String>,
     pub puissance: Option<i64>,
     pub duree: Option<i64>,
@@ -2214,7 +2259,8 @@ impl MarketManager {
                 vente.rarete.as_deref(),
                 vente.rang.as_deref(),
                 vente.durabilite,
-                vente.durabilite_max,
+                vente.materiau.as_deref(),
+                vente.buffs,
                 vente.prix_base,
                 vente.prix_marche,
             );
@@ -2253,7 +2299,8 @@ impl MarketManager {
                 objet.rarete.as_deref(),
                 objet.rang.as_deref(),
                 objet.durabilite,
-                objet.durabilite_max,
+                objet.materiau.as_deref(),
+                objet.buffs,
                 objet.prix_base,
                 objet.prix_marche,
             );

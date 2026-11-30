@@ -2,6 +2,8 @@ use serde::{Deserialize, Serialize};
 use rand::{Rng, RngExt};
 use std::collections::HashMap;
 
+use crate::gameplay::amelioration::{self, Materiau};
+
 // Enum pour les types d'objets
 #[derive(Debug, Serialize, Deserialize, Clone, PartialEq)]
 pub enum TypeObjet {
@@ -175,7 +177,7 @@ impl Rank {
 // ============================================================
 
 /// Stats de base d'une arme ou d'une armure, avant multiplicateurs.
-pub const STAT_BASE: f64 = 10.0;
+pub const STAT_BASE: f64 = 1.0;
 pub const DURABILITE_BASE: f64 = 500.0;
 
 /// Stats calculées à la création d'un exemplaire.
@@ -187,37 +189,32 @@ pub struct StatsEquipement {
 }
 
 impl StatsEquipement {
-    /// Calcule les stats selon le rank ET la rareté :
+    /// Calcule les stats selon le rank, la rareté ET le matériau :
     ///
-    ///   stat       = 10  x mult(rank) x mult(rareté)   (attaque OU défense)
-    ///   durabilité = 100 x mult(rank) x mult(rareté)
+    ///   stat       = 1   x mult(rank) x mult(rareté)   (attaque OU défense,
+    ///                                                    au moins 1)
+    ///   durabilité = 500 x mult(rank) x mult(rareté) x mult(matériau),
+    ///                jamais en dessous de 500
     ///
-    /// Un facteur absent compte pour x1. Sans rank ni rareté, on retrouve
-    /// les anciennes valeurs : 0 / 0 / 500.
+    /// Un facteur absent compte pour x1. Sans rank ni rareté, la stat est
+    /// nulle (ancien comportement). Un objet naît niveau 1 : le niveau
+    /// multiplie ensuite la durabilité (voir `amelioration::durabilite_max`).
     pub fn calculer(
         rarete: Option<Rarete>,
         rank: Option<Rank>,
         est_arme: bool,
+        materiau: Option<Materiau>,
     ) -> Self {
-        if rarete.is_none() && rank.is_none() {
-            return Self {
-                attaque: 0,
-                defense: 0,
-                durabilite: DURABILITE_BASE as i64,
-            };
-        }
-
-        let m = rank.map_or(1.0, Rank::multiplicateur)
-            * rarete.map_or(1.0, Rarete::multiplicateur);
-
-        // Au moins 1 : la base de données impose durability_max > 0.
-        let stat = ((STAT_BASE * m).round() as i64).max(1);
-        let durabilite = ((DURABILITE_BASE * m).round() as i64).max(1);
+        let stat = if rarete.is_none() && rank.is_none() {
+            0
+        } else {
+            amelioration::stat_de_base(rarete, rank)
+        };
 
         Self {
             attaque: if est_arme { stat } else { 0 },
             defense: if est_arme { 0 } else { stat },
-            durabilite,
+            durabilite: amelioration::durabilite_max(rarete, rank, materiau, 1, 0),
         }
     }
 }
@@ -228,19 +225,20 @@ mod tests_stats {
 
     #[test]
     fn sans_marque_on_garde_les_anciennes_valeurs() {
-        let s = StatsEquipement::calculer(None, None, true);
+        let s = StatsEquipement::calculer(None, None, true, None);
         assert_eq!((s.attaque, s.defense, s.durabilite), (0, 0, 500));
     }
 
     #[test]
     fn rank_et_rarete_se_multiplient() {
-        
+        // Légendaire (x2,0) x rank C (x2,0) = x4,0 : la stat part de 1.
         let s = StatsEquipement::calculer(
             Some(Rarete::Legendaire),
             Some(Rank::C),
             true,
+            None,
         );
-        assert_eq!((s.attaque, s.defense, s.durabilite), (40, 0, 400));
+        assert_eq!((s.attaque, s.defense, s.durabilite), (4, 0, 2800)); // 500 + 4 x 200 (rang C) + 5 x 300 (Légendaire)
     }
 
     #[test]
@@ -250,22 +248,33 @@ mod tests_stats {
             Some(Rarete::Rare),
             Some(Rank::E),
             false,
+            None,
         );
-        assert_eq!((s.attaque, s.defense, s.durabilite), (0, 13, 125));
+        assert_eq!((s.attaque, s.defense, s.durabilite), (0, 1, 1500)); // 500 + 2 x 200 (rang E) + 2 x 300 (Rare)
     }
 
     #[test]
     fn la_rarete_change_les_stats_a_rank_egal() {
-        let commun = StatsEquipement::calculer(Some(Rarete::Commun), Some(Rank::B), true);
-        let mythique = StatsEquipement::calculer(Some(Rarete::Mythique), Some(Rank::B), true);
+        let commun = StatsEquipement::calculer(Some(Rarete::Commun), Some(Rank::B), true, None);
+        let mythique = StatsEquipement::calculer(Some(Rarete::Mythique), Some(Rank::B), true, None);
         assert!(mythique.attaque > commun.attaque);
         assert!(mythique.durabilite > commun.durabilite);
     }
 
     #[test]
-    fn jamais_de_durabilite_nulle() {
-        let s = StatsEquipement::calculer(Some(Rarete::Commun), Some(Rank::G), true);
-        assert!(s.durabilite >= 1 && s.attaque >= 1);
+    fn la_durabilite_est_toujours_d_au_moins_500() {
+        // Rank G x Commun = x0,6 : 300 avant le minimum.
+        let s = StatsEquipement::calculer(Some(Rarete::Commun), Some(Rank::G), true, Some(Materiau::Bois));
+        assert!(s.attaque >= 1);
+        assert_eq!(s.durabilite, 500);
+    }
+
+    #[test]
+    fn le_materiau_augmente_la_durabilite_sans_changer_les_stats() {
+        let bois = StatsEquipement::calculer(Some(Rarete::Rare), Some(Rank::C), true, Some(Materiau::Bois));
+        let fer = StatsEquipement::calculer(Some(Rarete::Rare), Some(Rank::C), true, Some(Materiau::Fer));
+        assert_eq!(bois.attaque, fer.attaque);
+        assert!(fer.durabilite > bois.durabilite);
     }
 }
 
@@ -384,6 +393,9 @@ pub struct Equipement {
     pub enchantements: Vec<String>,
     pub durabilite: u32,
     pub durabilite_max: u32,
+    /// Matériau (« Bois », « Fer »...), s'il est connu.
+    #[serde(default)]
+    pub materiau: Option<String>,
 }
 
 impl Equipement {
@@ -404,7 +416,7 @@ impl Equipement {
             bonus,
             enchantements,
             rarety,
-            100,
+            amelioration::DURABILITE_MIN as u32,
         )
     }
 
@@ -437,6 +449,7 @@ impl Equipement {
             enchantements,
             durabilite: durabilite_max,
             durabilite_max,
+            materiau: None,
         }
     }
 

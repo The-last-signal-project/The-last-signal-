@@ -591,6 +591,8 @@ CHARACTER_CLASSES = (
     ("assassin", "Assassin"),
     ("sorcerer", "Sorcier"),
     ("archer", "Archer"),
+    ("druid", "Druide"),
+    ("priest", "Prêtre"),
 )
 
 CLASS_TR = {
@@ -601,7 +603,7 @@ CLASS_TR = {
         "class_infantry": "Soldat d'infanterie", "class_cavalry": "Soldat de cavalerie",
         "class_gendarme": "Gendarme", "class_special_forces": "Force spéciale d'intervention",
         "class_thief": "Voleur", "class_assassin": "Assassin", "class_sorcerer": "Sorcier",
-        "class_archer": "Archer",
+        "class_archer": "Archer", "class_druid": "Druid", "class_priest": "Priest", "class_druid": "Druide", "class_priest": "Prêtre",
     },
     "en": {
         "class_label": "Class", "choose_class": "Choose a class", "err_class": "Please choose a class.",
@@ -619,7 +621,7 @@ CLASS_TR = {
         "class_infantry": "歩兵", "class_cavalry": "騎兵",
         "class_gendarme": "ジャンダルム", "class_special_forces": "特殊介入部隊",
         "class_thief": "盗賊", "class_assassin": "暗殺者", "class_sorcerer": "ソーサラー",
-        "class_archer": "弓兵",
+        "class_archer": "弓兵", "class_druid": "ドルイド", "class_priest": "プリースト",
     },
     "es": {
         "class_label": "Clase", "choose_class": "Elegir una clase", "err_class": "Elige una clase.",
@@ -628,7 +630,7 @@ CLASS_TR = {
         "class_infantry": "Soldado de infantería", "class_cavalry": "Soldado de caballería",
         "class_gendarme": "Gendarme", "class_special_forces": "Fuerza especial de intervención",
         "class_thief": "Ladrón", "class_assassin": "Asesino", "class_sorcerer": "Hechicero",
-        "class_archer": "Arquero",
+        "class_archer": "Arquero", "class_druid": "Druida", "class_priest": "Sacerdote",
     },
 }
 for _lang, _tr in CLASS_TR.items():

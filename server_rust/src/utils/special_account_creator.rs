@@ -4,10 +4,11 @@ use std::future::Future;
 use crate::gameplay::bank_manager::BankManager;
 
 /// Constante répertoriant les 13 classes définies dans le projet
-pub const AVAILABLE_CLASSES: [&str; 13] = [
+pub const AVAILABLE_CLASSES: [&str; 15] = [
     "Mage", "Nécromancien", "Épéiste", "Chevalier lourd", "Chevalier",
     "Soldat d'infanterie", "Soldat de cavalerie", "Gendarme",
-    "Force spéciale d'intervention", "Voleur", "Assassin", "Sorcier", "Archer"
+    "Force spéciale d'intervention", "Voleur", "Assassin", "Sorcier", "Archer",
+    "Druide", "Prêtre"
 ];
 
 pub async fn create_account(

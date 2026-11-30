@@ -709,6 +709,15 @@ let mut niveau_15 = HashMap::new();
             "flèches exotiques",
             "flèches épiques",
             "flèches légendaires",
+            "amélioration pour épée",
+            "amélioration casque",
+            "amélioration plastron",
+            "amélioration jambières",
+            "amélioration bottes",
+            "amélioration pour anneau",
+            "amélioration pour arme à feu",
+            "amélioration pour arme magique",
+            "amélioration pour arme à distance",
         ] {
             quantite_objets.insert(
                 objet.to_string(),
@@ -842,7 +851,15 @@ let mut niveau_15 = HashMap::new();
         sous_loot.insert(
     "améliorations".to_string(),
     HashMap::from([
-        ("améliorations pour épée".to_string(), 50.0),
+        ("amélioration pour épée".to_string(), 50.0),
+        ("amélioration casque".to_string(), 50.0),
+        ("amélioration plastron".to_string(), 50.0),
+        ("amélioration jambières".to_string(), 50.0),
+        ("amélioration bottes".to_string(), 50.0),
+        ("amélioration pour anneau".to_string(), 50.0),
+        ("amélioration pour arme à feu".to_string(), 50.0),
+        ("amélioration pour arme magique".to_string(), 50.0),
+        ("amélioration pour arme à distance".to_string(), 50.0),
         
     ]),
 );
@@ -855,7 +872,7 @@ let mut niveau_15 = HashMap::new();
         ("véhicules".to_string(), 20.0),
         ("batiments".to_string(), 20.0),
         ("combinaisons".to_string(), 3.0),
-        ("améliorations".to_strig(),5.0),
+        ("améliorations".to_string(),5.0),
         
         
         
