@@ -1,6 +1,6 @@
 Documentation Quality Report
 
-**Date :** 2026-11-30 08:17:17
+**Date :** 2026-11-30 10:37:17
 
 # 64/100
 
@@ -981,6 +981,560 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **module :** python
 
+# 📄 /home/runner/work/The-last-signal-/The-last-signal-/client_python/client_python/equip_window.py
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'texte_detail'ligne 72 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'peut_equiper'ligne 97 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'demander_donnees_initiales' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'objet_selectionne'ligne 218 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'objet_selectionne' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'slot_selectionne'ligne 231 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'slot_selectionne' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'equiper'ligne 238 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'equiper' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'retirer'ligne 245 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'retirer' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_response'ligne 256 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_response' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'closeEvent'ligne 354 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'closeEvent' ne possède pas d'annotations de type.
+
+- **module :** python
+
+# 📄 /home/runner/work/The-last-signal-/The-last-signal-/client_python/client_python/game.py
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** Le module ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'network_loop' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'process_network_queue' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_packet' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_packet' dépasse 80 lignes.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_player_state' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_player_state' dépasse 80 lignes.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_player_remove' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'get_local_player_id' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'update_game' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'update_game' dépasse 80 lignes.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'move_player' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'can_pass' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'show_message'ligne 826 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'show_message' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_zone_state' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'toggle_inventory' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_inventory' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'inventory_body_lines' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'scroll_inventory' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'wheelEvent'ligne 990 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'wheelEvent' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'draw_inventory' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'request_stats' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_stats'ligne 1064 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_stats' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'draw_stats_hud' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_treasure_reward' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'draw_treasure_zone' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'open_market' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'on_market_closed'ligne 1269 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'on_market_closed' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'send_market_request' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_market_response' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'open_upgrade' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'on_upgrade_closed'ligne 1328 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'on_upgrade_closed' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'send_upgrade_request' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_upgrade_response' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'open_equip' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'on_equip_closed'ligne 1387 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'on_equip_closed' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'send_equip_request' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_equip_response' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'send_position_to_server' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'keyPressEvent' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'keyReleaseEvent' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'paintEvent' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'paintEvent' dépasse 80 lignes.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'draw_debug_info' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'draw_local_player' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'draw_remote_player' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'draw_remote_player' dépasse 80 lignes.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'closeEvent' ne possède pas d'annotations de type.
+
+- **module :** python
+
+# 📄 /home/runner/work/The-last-signal-/The-last-signal-/client_python/client_python/packet.py
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** Le module ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La classe 'PacketType' ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La classe 'Packet' ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'encode'ligne 56 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'encode' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'decode'ligne 78 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'decode' ne possède pas d'annotations de type.
+
+- **module :** python
+
+# 📄 /home/runner/work/The-last-signal-/The-last-signal-/client_python/client_python/upgrade_window.py
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'format_nombre' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'nom_stat'ligne 72 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'peut_ameliorer_argent'ligne 132 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'peut_monter_niveau'ligne 136 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'demander_donnees_initiales' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'ameliorer_argent'ligne 245 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'ameliorer_argent' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'monter_niveau'ligne 252 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'monter_niveau' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_response'ligne 263 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_response' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'etat_selectionne'ligne 310 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'etat_selectionne' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'closeEvent'ligne 383 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'closeEvent' ne possède pas d'annotations de type.
+
+- **module :** python
+
 # 📄 /home/runner/work/The-last-signal-/The-last-signal-/client_python/crypto.py
 
 ## ⚠️ Warning
@@ -1211,6 +1765,166 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **module :** python
 
+# 📄 /home/runner/work/The-last-signal-/The-last-signal-/client_python/equip_window.py
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'texte_detail'ligne 72 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'peut_equiper'ligne 97 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'demander_donnees_initiales' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'objet_selectionne'ligne 218 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'objet_selectionne' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'slot_selectionne'ligne 231 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'slot_selectionne' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'equiper'ligne 238 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'equiper' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'retirer'ligne 245 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'retirer' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_response'ligne 256 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_response' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'closeEvent'ligne 354 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'closeEvent' ne possède pas d'annotations de type.
+
+- **module :** python
+
+# 📄 /home/runner/work/The-last-signal-/The-last-signal-/client_python/fuse_window.py
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'demander_donnees_initiales' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'base_selectionnee'ligne 262 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'base_selectionnee' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'autre_selectionne'ligne 265 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'autre_selectionne' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'fusionner'ligne 347 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'fusionner' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_response'ligne 368 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_response' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'closeEvent'ligne 427 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'closeEvent' ne possède pas d'annotations de type.
+
+- **module :** python
+
 # 📄 /home/runner/work/The-last-signal-/The-last-signal-/client_python/game.py
 
 ## ⚠️ Warning
@@ -1234,6 +1948,12 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## ⚠️ Warning
 - **Module :** python
 - **Message :** La fonction 'handle_packet' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_packet' dépasse 80 lignes.
 
 - **module :** python
 
@@ -1287,7 +2007,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'show_message'ligne 781 ne possède pas de docstring.
+- **Message :** La fonction 'show_message'ligne 847 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1323,13 +2043,25 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
+- **Message :** La fonction 'toggle_inventory_details' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'mousePressEvent' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
 - **Message :** La fonction 'scroll_inventory' ne possède pas d'annotations de type.
 
 - **module :** python
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'wheelEvent'ligne 937 ne possède pas de docstring.
+- **Message :** La fonction 'wheelEvent'ligne 1043 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1342,6 +2074,60 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## ⚠️ Warning
 - **Module :** python
 - **Message :** La fonction 'draw_inventory' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'refresh_stats_if_changed' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'request_stats' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_stats'ligne 1160 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_stats' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'debug_lines' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'stats_lines' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'draw_stats_hud' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'toggle_stats' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'draw_stats_panel' ne possède pas d'annotations de type.
 
 - **module :** python
 
@@ -1365,7 +2151,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'on_market_closed'ligne 1120 ne possède pas de docstring.
+- **Message :** La fonction 'on_market_closed'ligne 1462 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1384,6 +2170,96 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## ⚠️ Warning
 - **Module :** python
 - **Message :** La fonction 'handle_market_response' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'open_upgrade' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'on_upgrade_closed'ligne 1517 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'on_upgrade_closed' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'send_upgrade_request' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_upgrade_response' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'open_equip' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'on_equip_closed'ligne 1570 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'on_equip_closed' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'send_equip_request' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_equip_response' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'open_fuse' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'on_fuse_closed'ligne 1623 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'on_fuse_closed' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'send_fuse_request' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_fuse_response' ne possède pas d'annotations de type.
 
 - **module :** python
 
@@ -1815,7 +2691,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'translate'ligne 815 ne possède pas de docstring.
+- **Message :** La fonction 'translate'ligne 817 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1827,7 +2703,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'hsv_hex'ligne 820 ne possède pas de docstring.
+- **Message :** La fonction 'hsv_hex'ligne 822 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1839,7 +2715,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'hex_rgb'ligne 825 ne possède pas de docstring.
+- **Message :** La fonction 'hex_rgb'ligne 827 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1851,7 +2727,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'mix'ligne 829 ne possède pas de docstring.
+- **Message :** La fonction 'mix'ligne 831 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1869,7 +2745,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'ease_out_cubic'ligne 839 ne possède pas de docstring.
+- **Message :** La fonction 'ease_out_cubic'ligne 841 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1881,7 +2757,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'ease_out_expo'ligne 843 ne possède pas de docstring.
+- **Message :** La fonction 'ease_out_expo'ligne 845 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1893,7 +2769,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'ease_in_out'ligne 847 ne possède pas de docstring.
+- **Message :** La fonction 'ease_in_out'ligne 849 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1905,7 +2781,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'ease_out_bounce'ligne 851 ne possède pas de docstring.
+- **Message :** La fonction 'ease_out_bounce'ligne 853 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1917,7 +2793,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'extract_palette'ligne 872 ne possède pas de docstring.
+- **Message :** La fonction 'extract_palette'ligne 874 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1941,7 +2817,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'sfx'ligne 989 ne possède pas de docstring.
+- **Message :** La fonction 'sfx'ligne 991 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1953,7 +2829,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'hex_tint'ligne 1107 ne possède pas de docstring.
+- **Message :** La fonction 'hex_tint'ligne 1109 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1977,7 +2853,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'begin'ligne 1086 ne possède pas de docstring.
+- **Message :** La fonction 'begin'ligne 1088 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1989,7 +2865,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'end'ligne 1091 ne possède pas de docstring.
+- **Message :** La fonction 'end'ligne 1093 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2001,7 +2877,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'set_image'ligne 1131 ne possède pas de docstring.
+- **Message :** La fonction 'set_image'ligne 1133 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2013,7 +2889,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'free'ligne 1141 ne possède pas de docstring.
+- **Message :** La fonction 'free'ligne 1143 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2025,7 +2901,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'draw'ligne 1159 ne possède pas de docstring.
+- **Message :** La fonction 'draw'ligne 1161 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2043,7 +2919,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'runs'ligne 1333 ne possède pas de docstring.
+- **Message :** La fonction 'runs'ligne 1335 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2055,7 +2931,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'lh'ligne 1343 ne possède pas de docstring.
+- **Message :** La fonction 'lh'ligne 1345 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2067,7 +2943,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'zero'ligne 1347 ne possède pas de docstring.
+- **Message :** La fonction 'zero'ligne 1349 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2079,7 +2955,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'width'ligne 1350 ne possède pas de docstring.
+- **Message :** La fonction 'width'ligne 1352 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2103,7 +2979,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'btn_size'ligne 1393 ne possède pas de docstring.
+- **Message :** La fonction 'btn_size'ligne 1395 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2121,7 +2997,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'sprites'ligne 1454 ne possède pas de docstring.
+- **Message :** La fonction 'sprites'ligne 1456 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2133,7 +3009,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'set_state'ligne 1457 ne possède pas de docstring.
+- **Message :** La fonction 'set_state'ligne 1459 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2145,7 +3021,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'set_focus'ligne 1462 ne possède pas de docstring.
+- **Message :** La fonction 'set_focus'ligne 1464 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2163,7 +3039,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'size'ligne 1486 ne possède pas de docstring.
+- **Message :** La fonction 'size'ligne 1488 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2175,7 +3051,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'contains'ligne 1489 ne possède pas de docstring.
+- **Message :** La fonction 'contains'ligne 1491 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2187,7 +3063,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'S'ligne 1520 ne possède pas de docstring.
+- **Message :** La fonction 'S'ligne 1522 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2199,7 +3075,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'P'ligne 1523 ne possède pas de docstring.
+- **Message :** La fonction 'P'ligne 1525 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2211,7 +3087,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'title'ligne 1532 ne possède pas de docstring.
+- **Message :** La fonction 'title'ligne 1534 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2223,7 +3099,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'label'ligne 1538 ne possède pas de docstring.
+- **Message :** La fonction 'label'ligne 1540 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2235,7 +3111,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'button'ligne 1546 ne possède pas de docstring.
+- **Message :** La fonction 'button'ligne 1548 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2247,7 +3123,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'combo'ligne 1552 ne possède pas de docstring.
+- **Message :** La fonction 'combo'ligne 1554 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2259,7 +3135,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'slider'ligne 1559 ne possède pas de docstring.
+- **Message :** La fonction 'slider'ligne 1561 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2271,7 +3147,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'entry'ligne 1564 ne possède pas de docstring.
+- **Message :** La fonction 'entry'ligne 1566 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2283,7 +3159,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'listbox'ligne 1570 ne possède pas de docstring.
+- **Message :** La fonction 'listbox'ligne 1572 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2295,7 +3171,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'infobox'ligne 1578 ne possède pas de docstring.
+- **Message :** La fonction 'infobox'ligne 1580 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2307,7 +3183,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'avatar'ligne 1590 ne possède pas de docstring.
+- **Message :** La fonction 'avatar'ligne 1592 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2319,7 +3195,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'tabs'ligne 1594 ne possède pas de docstring.
+- **Message :** La fonction 'tabs'ligne 1596 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2331,7 +3207,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'link'ligne 1601 ne possède pas de docstring.
+- **Message :** La fonction 'link'ligne 1603 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2343,7 +3219,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'sep_or'ligne 1606 ne possède pas de docstring.
+- **Message :** La fonction 'sep_or'ligne 1608 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2355,7 +3231,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'spacer'ligne 1610 ne possède pas de docstring.
+- **Message :** La fonction 'spacer'ligne 1612 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2379,7 +3255,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'finish'ligne 1634 ne possède pas de docstring.
+- **Message :** La fonction 'finish'ligne 1636 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2391,7 +3267,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'find'ligne 1648 ne possède pas de docstring.
+- **Message :** La fonction 'find'ligne 1650 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2409,7 +3285,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'sub'ligne 1661 ne possède pas de docstring.
+- **Message :** La fonction 'sub'ligne 1663 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2421,7 +3297,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'color'ligne 1686 ne possède pas de docstring.
+- **Message :** La fonction 'color'ligne 1688 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2433,7 +3309,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'render'ligne 1689 ne possède pas de docstring.
+- **Message :** La fonction 'render'ligne 1691 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2445,7 +3321,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 't'ligne 2041 ne possède pas de docstring.
+- **Message :** La fonction 't'ligne 2043 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2469,7 +3345,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'menu_x'ligne 2052 ne possède pas de docstring.
+- **Message :** La fonction 'menu_x'ligne 2054 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2481,7 +3357,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'add'ligne 2055 ne possède pas de docstring.
+- **Message :** La fonction 'add'ligne 2057 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2493,7 +3369,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'remove'ligne 2059 ne possède pas de docstring.
+- **Message :** La fonction 'remove'ligne 2061 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2505,7 +3381,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'remove_tag'ligne 2065 ne possède pas de docstring.
+- **Message :** La fonction 'remove_tag'ligne 2067 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2517,7 +3393,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'after'ligne 2069 ne possède pas de docstring.
+- **Message :** La fonction 'after'ligne 2071 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2529,7 +3405,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'after_idle'ligne 2074 ne possède pas de docstring.
+- **Message :** La fonction 'after_idle'ligne 2076 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2541,7 +3417,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'after_cancel'ligne 2077 ne possède pas de docstring.
+- **Message :** La fonction 'after_cancel'ligne 2079 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2565,7 +3441,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'save_settings'ligne 2090 ne possède pas de docstring.
+- **Message :** La fonction 'save_settings'ligne 2092 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2577,7 +3453,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'set_icon'ligne 2094 ne possède pas de docstring.
+- **Message :** La fonction 'set_icon'ligne 2096 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2589,7 +3465,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'run'ligne 2107 ne possède pas de docstring.
+- **Message :** La fonction 'run'ligne 2109 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2601,7 +3477,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'destroy'ligne 2124 ne possède pas de docstring.
+- **Message :** La fonction 'destroy'ligne 2126 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2613,7 +3489,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'tick'ligne 2127 ne possède pas de docstring.
+- **Message :** La fonction 'tick'ligne 2129 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2625,7 +3501,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'on_draw'ligne 2176 ne possède pas de docstring.
+- **Message :** La fonction 'on_draw'ligne 2178 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2643,7 +3519,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'panel_hover_anim'ligne 2234 ne possède pas de docstring.
+- **Message :** La fonction 'panel_hover_anim'ligne 2236 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2655,7 +3531,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'on_resize'ligne 2253 ne possède pas de docstring.
+- **Message :** La fonction 'on_resize'ligne 2255 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2667,7 +3543,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'relayout'ligne 2261 ne possède pas de docstring.
+- **Message :** La fonction 'relayout'ligne 2263 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2679,7 +3555,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'toggle_fullscreen'ligne 2284 ne possède pas de docstring.
+- **Message :** La fonction 'toggle_fullscreen'ligne 2286 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2691,7 +3567,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'on_escape'ligne 2301 ne possède pas de docstring.
+- **Message :** La fonction 'on_escape'ligne 2303 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2709,7 +3585,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'set_bg'ligne 2323 ne possède pas de docstring.
+- **Message :** La fonction 'set_bg'ligne 2325 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2721,7 +3597,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'build_splash'ligne 2329 ne possède pas de docstring.
+- **Message :** La fonction 'build_splash'ligne 2331 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2733,7 +3609,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'splash_draw'ligne 2362 ne possède pas de docstring.
+- **Message :** La fonction 'splash_draw'ligne 2364 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2745,7 +3621,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'poll_splash'ligne 2380 ne possède pas de docstring.
+- **Message :** La fonction 'poll_splash'ligne 2382 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2769,7 +3645,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'monitors_info'ligne 2484 ne possède pas de docstring.
+- **Message :** La fonction 'monitors_info'ligne 2486 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2793,7 +3669,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'set_cursor'ligne 2530 ne possède pas de docstring.
+- **Message :** La fonction 'set_cursor'ligne 2532 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2805,7 +3681,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'panel_origin'ligne 2539 ne possède pas de docstring.
+- **Message :** La fonction 'panel_origin'ligne 2541 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2823,7 +3699,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'on_move'ligne 2562 ne possède pas de docstring.
+- **Message :** La fonction 'on_move'ligne 2564 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2835,7 +3711,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'on_press'ligne 2612 ne possède pas de docstring.
+- **Message :** La fonction 'on_press'ligne 2614 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2847,7 +3723,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'panel_press'ligne 2644 ne possède pas de docstring.
+- **Message :** La fonction 'panel_press'ligne 2646 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2865,7 +3741,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'on_release'ligne 2692 ne possède pas de docstring.
+- **Message :** La fonction 'on_release'ligne 2694 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2877,7 +3753,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'on_scroll'ligne 2718 ne possède pas de docstring.
+- **Message :** La fonction 'on_scroll'ligne 2720 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2889,7 +3765,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'slider_to'ligne 2733 ne possède pas de docstring.
+- **Message :** La fonction 'slider_to'ligne 2735 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2901,7 +3777,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'on_key'ligne 2746 ne possède pas de docstring.
+- **Message :** La fonction 'on_key'ligne 2748 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2913,7 +3789,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'nav_list'ligne 2814 ne possède pas de docstring.
+- **Message :** La fonction 'nav_list'ligne 2816 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2925,7 +3801,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'nav_set'ligne 2817 ne possède pas de docstring.
+- **Message :** La fonction 'nav_set'ligne 2819 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2937,7 +3813,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'menu_key'ligne 2822 ne possède pas de docstring.
+- **Message :** La fonction 'menu_key'ligne 2824 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2949,7 +3825,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'panel_items'ligne 2835 ne possède pas de docstring.
+- **Message :** La fonction 'panel_items'ligne 2837 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2961,7 +3837,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'panel_focus'ligne 2838 ne possède pas de docstring.
+- **Message :** La fonction 'panel_focus'ligne 2840 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2973,7 +3849,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'panel_nav'ligne 2847 ne possède pas de docstring.
+- **Message :** La fonction 'panel_nav'ligne 2849 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2985,7 +3861,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'panel_key'ligne 2858 ne possède pas de docstring.
+- **Message :** La fonction 'panel_key'ligne 2860 ne possède pas de docstring.
 
 - **module :** python
 
@@ -2997,7 +3873,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'entry_key'ligne 2882 ne possède pas de docstring.
+- **Message :** La fonction 'entry_key'ligne 2884 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3009,7 +3885,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'on_char'ligne 2916 ne possède pas de docstring.
+- **Message :** La fonction 'on_char'ligne 2918 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3021,7 +3897,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'poll_gamepad'ligne 2931 ne possède pas de docstring.
+- **Message :** La fonction 'poll_gamepad'ligne 2933 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3033,7 +3909,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'open_dropdown'ligne 2988 ne possède pas de docstring.
+- **Message :** La fonction 'open_dropdown'ligne 2990 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3045,7 +3921,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'dd_draw'ligne 3001 ne possède pas de docstring.
+- **Message :** La fonction 'dd_draw'ligne 3003 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3057,7 +3933,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'close_dropdown'ligne 3016 ne possède pas de docstring.
+- **Message :** La fonction 'close_dropdown'ligne 3018 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3069,7 +3945,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'dd_choose'ligne 3021 ne possède pas de docstring.
+- **Message :** La fonction 'dd_choose'ligne 3023 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3087,7 +3963,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'draw_banner'ligne 3054 ne possède pas de docstring.
+- **Message :** La fonction 'draw_banner'ligne 3056 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3099,7 +3975,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'set_banner_dy'ligne 3096 ne possède pas de docstring.
+- **Message :** La fonction 'set_banner_dy'ligne 3098 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3111,7 +3987,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'drop_banner'ligne 3100 ne possède pas de docstring.
+- **Message :** La fonction 'drop_banner'ligne 3102 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3123,7 +3999,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'pulse'ligne 3103 ne possède pas de docstring.
+- **Message :** La fonction 'pulse'ligne 3105 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3135,7 +4011,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'after_banner'ligne 3114 ne possède pas de docstring.
+- **Message :** La fonction 'after_banner'ligne 3116 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3153,7 +4029,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'start_flow'ligne 3136 ne possède pas de docstring.
+- **Message :** La fonction 'start_flow'ligne 3138 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3171,7 +4047,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'play'ligne 3152 ne possède pas de docstring.
+- **Message :** La fonction 'play'ligne 3154 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3189,7 +4065,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'account_label'ligne 3161 ne possède pas de docstring.
+- **Message :** La fonction 'account_label'ligne 3163 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3201,7 +4077,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'text_sprite'ligne 3167 ne possède pas de docstring.
+- **Message :** La fonction 'text_sprite'ligne 3169 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3213,7 +4089,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'show_menu'ligne 3174 ne possède pas de docstring.
+- **Message :** La fonction 'show_menu'ligne 3176 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3225,7 +4101,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'led_color'ligne 3235 ne possède pas de docstring.
+- **Message :** La fonction 'led_color'ligne 3237 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3237,7 +4113,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'draw_led'ligne 3238 ne possède pas de docstring.
+- **Message :** La fonction 'draw_led'ligne 3240 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3249,7 +4125,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'start_net_monitor'ligne 3254 ne possède pas de docstring.
+- **Message :** La fonction 'start_net_monitor'ligne 3256 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3261,7 +4137,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'set_net'ligne 3271 ne possède pas de docstring.
+- **Message :** La fonction 'set_net'ligne 3273 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3273,7 +4149,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'slide_in'ligne 3277 ne possède pas de docstring.
+- **Message :** La fonction 'slide_in'ligne 3279 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3285,7 +4161,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'go_back'ligne 3286 ne possède pas de docstring.
+- **Message :** La fonction 'go_back'ligne 3288 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3297,7 +4173,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'start_music'ligne 3291 ne possède pas de docstring.
+- **Message :** La fonction 'start_music'ligne 3293 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3309,7 +4185,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'load_sfx'ligne 3295 ne possède pas de docstring.
+- **Message :** La fonction 'load_sfx'ligne 3297 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3321,7 +4197,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'play_sfx'ligne 3306 ne possède pas de docstring.
+- **Message :** La fonction 'play_sfx'ligne 3308 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3339,7 +4215,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'apply_volume'ligne 3418 ne possède pas de docstring.
+- **Message :** La fonction 'apply_volume'ligne 3420 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3357,7 +4233,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'restore_music'ligne 3457 ne possède pas de docstring.
+- **Message :** La fonction 'restore_music'ligne 3459 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3369,7 +4245,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'on_close'ligne 3462 ne possède pas de docstring.
+- **Message :** La fonction 'on_close'ligne 3464 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3381,7 +4257,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'show_panel'ligne 3474 ne possède pas de docstring.
+- **Message :** La fonction 'show_panel'ligne 3476 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3399,7 +4275,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'place_panel'ligne 3513 ne possède pas de docstring.
+- **Message :** La fonction 'place_panel'ligne 3515 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3417,7 +4293,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'refresh_panel'ligne 3544 ne possède pas de docstring.
+- **Message :** La fonction 'refresh_panel'ligne 3546 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3429,7 +4305,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'close_panel'ligne 3549 ne possède pas de docstring.
+- **Message :** La fonction 'close_panel'ligne 3551 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3441,7 +4317,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'cancel_panel'ligne 3559 ne possède pas de docstring.
+- **Message :** La fonction 'cancel_panel'ligne 3561 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3459,7 +4335,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'build_lang_popup'ligne 3576 ne possède pas de docstring.
+- **Message :** La fonction 'build_lang_popup'ligne 3578 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3471,7 +4347,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'confirm_language'ligne 3581 ne possède pas de docstring.
+- **Message :** La fonction 'confirm_language'ligne 3583 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3489,7 +4365,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'open_credits'ligne 3595 ne possède pas de docstring.
+- **Message :** La fonction 'open_credits'ligne 3597 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3501,7 +4377,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'build_credits'ligne 3598 ne possède pas de docstring.
+- **Message :** La fonction 'build_credits'ligne 3600 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3513,7 +4389,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'toggle_settings'ligne 3608 ne possède pas de docstring.
+- **Message :** La fonction 'toggle_settings'ligne 3610 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3525,7 +4401,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'resume_flow_panel'ligne 3620 ne possède pas de docstring.
+- **Message :** La fonction 'resume_flow_panel'ligne 3622 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3537,7 +4413,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'build_settings'ligne 3630 ne possède pas de docstring.
+- **Message :** La fonction 'build_settings'ligne 3632 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3549,7 +4425,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'toggle_crt'ligne 3652 ne possède pas de docstring.
+- **Message :** La fonction 'toggle_crt'ligne 3654 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3561,7 +4437,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'toggle_glitch'ligne 3658 ne possède pas de docstring.
+- **Message :** La fonction 'toggle_glitch'ligne 3660 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3573,7 +4449,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'pick_resolution'ligne 3664 ne possède pas de docstring.
+- **Message :** La fonction 'pick_resolution'ligne 3666 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3585,7 +4461,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'set_volume'ligne 3670 ne possède pas de docstring.
+- **Message :** La fonction 'set_volume'ligne 3672 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3597,7 +4473,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'refresh_all'ligne 3675 ne possède pas de docstring.
+- **Message :** La fonction 'refresh_all'ligne 3677 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3609,7 +4485,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'open_controls'ligne 3680 ne possède pas de docstring.
+- **Message :** La fonction 'open_controls'ligne 3682 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3621,7 +4497,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'build_controls'ligne 3683 ne possède pas de docstring.
+- **Message :** La fonction 'build_controls'ligne 3685 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3639,7 +4515,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'reset_controls'ligne 3714 ne possède pas de docstring.
+- **Message :** La fonction 'reset_controls'ligne 3716 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3651,7 +4527,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'open_saves'ligne 3722 ne possède pas de docstring.
+- **Message :** La fonction 'open_saves'ligne 3724 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3663,7 +4539,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'build_saves'ligne 3725 ne possède pas de docstring.
+- **Message :** La fonction 'build_saves'ligne 3727 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3675,7 +4551,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'do_delete_save'ligne 3775 ne possède pas de docstring.
+- **Message :** La fonction 'do_delete_save'ligne 3777 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3687,7 +4563,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'cancel_delete'ligne 3784 ne possède pas de docstring.
+- **Message :** La fonction 'cancel_delete'ligne 3786 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3699,7 +4575,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'profile_key'ligne 3790 ne possède pas de docstring.
+- **Message :** La fonction 'profile_key'ligne 3792 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3711,7 +4587,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'add_playtime'ligne 3793 ne possède pas de docstring.
+- **Message :** La fonction 'add_playtime'ligne 3795 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3723,7 +4599,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'last_save_info'ligne 3799 ne possède pas de docstring.
+- **Message :** La fonction 'last_save_info'ligne 3801 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3735,7 +4611,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'make_avatar'ligne 3815 ne possède pas de docstring.
+- **Message :** La fonction 'make_avatar'ligne 3817 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3753,7 +4629,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'net_failed'ligne 3867 ne possède pas de docstring.
+- **Message :** La fonction 'net_failed'ligne 3869 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3771,7 +4647,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'set_auth_msg'ligne 3887 ne possède pas de docstring.
+- **Message :** La fonction 'set_auth_msg'ligne 3889 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3783,7 +4659,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'auth_msg_label'ligne 3893 ne possède pas de docstring.
+- **Message :** La fonction 'auth_msg_label'ligne 3895 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3795,7 +4671,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'open_auth'ligne 3905 ne possède pas de docstring.
+- **Message :** La fonction 'open_auth'ligne 3907 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3807,7 +4683,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'build_auth'ligne 3910 ne possède pas de docstring.
+- **Message :** La fonction 'build_auth'ligne 3912 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3819,7 +4695,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'submit_auth'ligne 3931 ne possède pas de docstring.
+- **Message :** La fonction 'submit_auth'ligne 3933 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3831,7 +4707,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'on_session_open'ligne 3966 ne possède pas de docstring.
+- **Message :** La fonction 'on_session_open'ligne 3968 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3843,7 +4719,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'logout'ligne 3974 ne possède pas de docstring.
+- **Message :** La fonction 'logout'ligne 3976 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3855,7 +4731,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'open_accounts'ligne 3983 ne possède pas de docstring.
+- **Message :** La fonction 'open_accounts'ligne 3985 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3867,7 +4743,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'on_accounts'ligne 3988 ne possède pas de docstring.
+- **Message :** La fonction 'on_accounts'ligne 3990 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3879,7 +4755,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'build_accounts'ligne 3993 ne possède pas de docstring.
+- **Message :** La fonction 'build_accounts'ligne 3995 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3891,7 +4767,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'choose_account'ligne 4021 ne possède pas de docstring.
+- **Message :** La fonction 'choose_account'ligne 4023 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3903,7 +4779,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'open_new_account'ligne 4025 ne possède pas de docstring.
+- **Message :** La fonction 'open_new_account'ligne 4027 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3915,7 +4791,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'build_new_account'ligne 4030 ne possède pas de docstring.
+- **Message :** La fonction 'build_new_account'ligne 4032 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3933,7 +4809,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'submit_new_account'ligne 4051 ne possède pas de docstring.
+- **Message :** La fonction 'submit_new_account'ligne 4053 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3945,7 +4821,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'on_account_ready'ligne 4069 ne possède pas de docstring.
+- **Message :** La fonction 'on_account_ready'ligne 4071 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3957,7 +4833,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'change_account'ligne 4076 ne possède pas de docstring.
+- **Message :** La fonction 'change_account'ligne 4078 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3969,7 +4845,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'open_profile'ligne 4082 ne possède pas de docstring.
+- **Message :** La fonction 'open_profile'ligne 4084 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3981,7 +4857,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'build_profile'ligne 4085 ne possède pas de docstring.
+- **Message :** La fonction 'build_profile'ligne 4087 ne possède pas de docstring.
 
 - **module :** python
 
@@ -3993,7 +4869,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'set_muffle'ligne 4102 ne possède pas de docstring.
+- **Message :** La fonction 'set_muffle'ligne 4104 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4005,7 +4881,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'muffle_update'ligne 4105 ne possède pas de docstring.
+- **Message :** La fonction 'muffle_update'ligne 4107 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4017,7 +4893,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'muffle_apply'ligne 4116 ne possède pas de docstring.
+- **Message :** La fonction 'muffle_apply'ligne 4118 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4035,7 +4911,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'muffle_stop'ligne 4171 ne possède pas de docstring.
+- **Message :** La fonction 'muffle_stop'ligne 4173 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4047,7 +4923,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'toast'ligne 4180 ne possède pas de docstring.
+- **Message :** La fonction 'toast'ligne 4182 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4071,7 +4947,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'local_font'ligne 1202 ne possède pas de docstring.
+- **Message :** La fonction 'local_font'ligne 1204 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4083,7 +4959,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'ramp'ligne 2447 ne possède pas de docstring.
+- **Message :** La fonction 'ramp'ligne 2449 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4095,7 +4971,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'step'ligne 2452 ne possède pas de docstring.
+- **Message :** La fonction 'step'ligne 2454 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4107,7 +4983,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'overlap'ligne 2509 ne possède pas de docstring.
+- **Message :** La fonction 'overlap'ligne 2511 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4119,7 +4995,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'step'ligne 3091 ne possède pas de docstring.
+- **Message :** La fonction 'step'ligne 3093 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4131,7 +5007,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'step'ligne 3280 ne possède pas de docstring.
+- **Message :** La fonction 'step'ligne 3282 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4143,7 +5019,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'step'ligne 3535 ne possède pas de docstring.
+- **Message :** La fonction 'step'ligne 3537 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4155,7 +5031,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'selected'ligne 3569 ne possède pas de docstring.
+- **Message :** La fonction 'selected'ligne 3571 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4167,7 +5043,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'done'ligne 3588 ne possède pas de docstring.
+- **Message :** La fonction 'done'ligne 3590 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4179,7 +5055,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'runner'ligne 3849 ne possède pas de docstring.
+- **Message :** La fonction 'runner'ligne 3851 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4191,7 +5067,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'field'ligne 3915 ne possède pas de docstring.
+- **Message :** La fonction 'field'ligne 3917 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4203,7 +5079,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'work'ligne 3949 ne possède pas de docstring.
+- **Message :** La fonction 'work'ligne 3951 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4215,7 +5091,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'work'ligne 4061 ne possède pas de docstring.
+- **Message :** La fonction 'work'ligne 4063 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4227,7 +5103,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'work'ligne 4139 ne possède pas de docstring.
+- **Message :** La fonction 'work'ligne 4141 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4239,7 +5115,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'work'ligne 4277 ne possède pas de docstring.
+- **Message :** La fonction 'work'ligne 4279 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4251,7 +5127,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'done'ligne 4288 ne possède pas de docstring.
+- **Message :** La fonction 'done'ligne 4290 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4263,7 +5139,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'finish'ligne 4317 ne possède pas de docstring.
+- **Message :** La fonction 'finish'ligne 4319 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4275,7 +5151,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'play'ligne 3747 ne possède pas de docstring.
+- **Message :** La fonction 'play'ligne 3749 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4287,7 +5163,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'ask_delete'ligne 3765 ne possède pas de docstring.
+- **Message :** La fonction 'ask_delete'ligne 3767 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4299,7 +5175,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'finish'ligne 3859 ne possède pas de docstring.
+- **Message :** La fonction 'finish'ligne 3861 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4311,7 +5187,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'pick'ligne 4004 ne possède pas de docstring.
+- **Message :** La fonction 'pick'ligne 4006 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4323,7 +5199,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'failed'ligne 4260 ne possède pas de docstring.
+- **Message :** La fonction 'failed'ligne 4262 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4335,7 +5211,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'close_menu'ligne 4303 ne possède pas de docstring.
+- **Message :** La fonction 'close_menu'ligne 4305 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4367,7 +5243,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'encode'ligne 50 ne possède pas de docstring.
+- **Message :** La fonction 'encode'ligne 58 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4379,7 +5255,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'decode'ligne 72 ne possède pas de docstring.
+- **Message :** La fonction 'decode'ligne 80 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4788,6 +5664,98 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## ⚠️ Warning
 - **Module :** python
 - **Message :** La fonction 'vendre_et_acheter' ne possède pas d'annotations de type.
+
+- **module :** python
+
+# 📄 /home/runner/work/The-last-signal-/The-last-signal-/client_python/upgrade_window.py
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'format_nombre' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'nom_stat'ligne 72 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'peut_ameliorer_argent'ligne 132 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'peut_monter_niveau'ligne 136 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'demander_donnees_initiales' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'ameliorer_argent'ligne 245 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'ameliorer_argent' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'monter_niveau'ligne 252 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'monter_niveau' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_response'ligne 263 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'handle_response' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'etat_selectionne'ligne 310 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'etat_selectionne' ne possède pas d'annotations de type.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'closeEvent'ligne 383 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'closeEvent' ne possède pas d'annotations de type.
 
 - **module :** python
 
@@ -5721,7 +6689,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'AccountSummary' sans documentation
 
-- **line :** 15
+- **line :** 16
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -5731,7 +6699,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'AccountManager' sans documentation
 
-- **line :** 23
+- **line :** 24
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -5741,7 +6709,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'AccountManager ' sans documentation
 
-- **line :** 27
+- **line :** 28
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -5751,7 +6719,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'new' sans documentation
 
-- **line :** 28
+- **line :** 29
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -5761,7 +6729,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'is_locked' sans documentation
 
-- **line :** 69
+- **line :** 70
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -5771,7 +6739,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'create_account_tx' sans documentation
 
-- **line :** 113
+- **line :** 114
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -5781,7 +6749,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'find_account' sans documentation
 
-- **line :** 167
+- **line :** 168
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6067,6 +7035,478 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **module :** rust
 
+# 📄 /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'erreur' sans documentation
+
+- **line :** 84
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Enum 'Stat' sans documentation
+
+- **line :** 93
+
+- **suggestion :** Ajoutez /// avant cette enum
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Impl 'Stat ' sans documentation
+
+- **line :** 108
+
+- **suggestion :** Ajoutez /// avant cette impl
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Impl 'Stat ' sans documentation
+
+- **line :** 128
+
+- **suggestion :** Ajoutez /// avant cette impl
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'depuis_label' sans documentation
+
+- **line :** 145
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Enum 'Categorie' sans documentation
+
+- **line :** 155
+
+- **suggestion :** Ajoutez /// avant cette enum
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Impl 'Categorie ' sans documentation
+
+- **line :** 164
+
+- **suggestion :** Ajoutez /// avant cette impl
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'depuis_label' sans documentation
+
+- **line :** 186
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Enum 'Materiau' sans documentation
+
+- **line :** 243
+
+- **suggestion :** Ajoutez /// avant cette enum
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Impl 'Materiau ' sans documentation
+
+- **line :** 253
+
+- **suggestion :** Ajoutez /// avant cette impl
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'multiplicateur_qualite' sans documentation
+
+- **line :** 336
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Struct 'EtatAmelioration' sans documentation
+
+- **line :** 454
+
+- **suggestion :** Ajoutez /// avant cette struct
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Struct 'ResultatAmelioration' sans documentation
+
+- **line :** 482
+
+- **suggestion :** Ajoutez /// avant cette struct
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Struct 'LigneEquipement' sans documentation
+
+- **line :** 502
+
+- **suggestion :** Ajoutez /// avant cette struct
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'construire_etat' sans documentation
+
+- **line :** 570
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'lister_filtre' sans documentation
+
+- **line :** 628
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'gains_en_texte' sans documentation
+
+- **line :** 778
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'charger_ligne_tx' sans documentation
+
+- **line :** 822
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Mod 'tests' sans documentation
+
+- **line :** 1059
+
+- **suggestion :** Ajoutez /// avant cette mod
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'le_cout_commence_a_100_et_monte_de_10_pour_cent' sans documentation
+
+- **line :** 1063
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'le_cout_ne_deborde_jamais' sans documentation
+
+- **line :** 1069
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'la_durabilite_ne_descend_jamais_sous_500' sans documentation
+
+- **line :** 1076
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'la_durabilite_monte_par_paliers_de_materiau_de_rang_et_de_rarete' sans documentation
+
+- **line :** 1085
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'le_materiau_et_le_niveau_augmentent_la_durabilite' sans documentation
+
+- **line :** 1128
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'chaque_amelioration_d_argent_ajoute_10_pour_cent_de_durabilite' sans documentation
+
+- **line :** 1142
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'le_materiau_augmente_le_prix' sans documentation
+
+- **line :** 1150
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_materiaux_se_lisent_sans_tenir_compte_de_la_casse' sans documentation
+
+- **line :** 1160
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_ameliorations_de_type_sont_30_fois_le_niveau' sans documentation
+
+- **line :** 1167
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'dix_ameliorations_par_niveau' sans documentation
+
+- **line :** 1174
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_stats_principales_suivent_la_regle' sans documentation
+
+- **line :** 1183
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'un_gain_augmente_les_principales_et_la_bonus_tiree' sans documentation
+
+- **line :** 1197
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_stats_bonus_viennent_de_toutes_les_stats_du_personnage' sans documentation
+
+- **line :** 1216
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'plus_l_objet_est_rare_plus_il_a_de_stats_bonus' sans documentation
+
+- **line :** 1242
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'le_gain_monte_avec_le_niveau_et_la_qualite' sans documentation
+
+- **line :** 1281
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_categories_se_relisent_depuis_la_base' sans documentation
+
+- **line :** 1293
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Mod 'tests_base' sans documentation
+
+- **line :** 1309
+
+- **suggestion :** Ajoutez /// avant cette mod
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'base_prete' sans documentation
+
+- **line :** 1314
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'donner_epee' sans documentation
+
+- **line :** 1346
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'une_epee_naît_niveau_1_avec_ses_stats_et_500_de_durabilite' sans documentation
+
+- **line :** 1369
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_dix_ameliorations_puis_la_montee_de_niveau' sans documentation
+
+- **line :** 1385
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'argent_insuffisant_et_objet_d_un_autre_compte_sont_refuses' sans documentation
+
+- **line :** 1445
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'la_base_refuse_une_durabilite_sous_500' sans documentation
+
+- **line :** 1462
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_buffs_des_niveaux_font_monter_le_prix' sans documentation
+
+- **line :** 1487
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'donner_armure' sans documentation
+
+- **line :** 1515
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'chaque_piece_d_armure_a_sa_propre_amelioration' sans documentation
+
+- **line :** 1542
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'une_armure_sans_emplacement_connu_est_refusee_a_la_creation' sans documentation
+
+- **line :** 1593
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'le_marche_prix_la_matiere_les_stats_et_la_durabilite' sans documentation
+
+- **line :** 1629
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
 # 📄 /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/bank_manager.rs
 
 ## ⚠️ Warning
@@ -6129,6 +7569,18 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **module :** rust
 
+# 📄 /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/character_stats.rs
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'add_xp' sans documentation
+
+- **line :** 155
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
 # 📄 /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/dice.rs
 
 ## ⚠️ Warning
@@ -6136,6 +7588,500 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Message :** Function 'jet_de_des' sans documentation
 
 - **line :** 3
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+# 📄 /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'erreur' sans documentation
+
+- **line :** 19
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Enum 'Emplacement' sans documentation
+
+- **line :** 24
+
+- **suggestion :** Ajoutez /// avant cette enum
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Impl 'Emplacement ' sans documentation
+
+- **line :** 36
+
+- **suggestion :** Ajoutez /// avant cette impl
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'label' sans documentation
+
+- **line :** 50
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'nom' sans documentation
+
+- **line :** 64
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'depuis_label' sans documentation
+
+- **line :** 78
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Struct 'ObjetEquipable' sans documentation
+
+- **line :** 117
+
+- **suggestion :** Ajoutez /// avant cette struct
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Struct 'EtatEquipement' sans documentation
+
+- **line :** 135
+
+- **suggestion :** Ajoutez /// avant cette struct
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Struct 'SlotEquipe' sans documentation
+
+- **line :** 144
+
+- **suggestion :** Ajoutez /// avant cette struct
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Struct 'LigneObjet' sans documentation
+
+- **line :** 152
+
+- **suggestion :** Ajoutez /// avant cette struct
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Struct 'ObjetPorte' sans documentation
+
+- **line :** 206
+
+- **suggestion :** Ajoutez /// avant cette struct
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'lignes' sans documentation
+
+- **line :** 268
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'vers_objet' sans documentation
+
+- **line :** 280
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Mod 'tests' sans documentation
+
+- **line :** 415
+
+- **suggestion :** Ajoutez /// avant cette mod
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'base_prete' sans documentation
+
+- **line :** 422
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'donner' sans documentation
+
+- **line :** 447
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_emplacements_se_deduisent_de_la_categorie_ou_du_nom' sans documentation
+
+- **line :** 466
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'equiper_remplace_l_objet_du_meme_emplacement_et_donne_les_stats' sans documentation
+
+- **line :** 488
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'un_objet_casse_ou_vendu_ne_donne_rien' sans documentation
+
+- **line :** 514
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'on_ne_peut_pas_equiper_l_objet_d_un_autre_compte' sans documentation
+
+- **line :** 540
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_stats_du_personnage_incluent_l_equipement' sans documentation
+
+- **line :** 547
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_stats_du_personnage_donnent_la_durabilite_des_objets_portes' sans documentation
+
+- **line :** 568
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+# 📄 /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'erreur' sans documentation
+
+- **line :** 27
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Struct 'ObjetFusion' sans documentation
+
+- **line :** 43
+
+- **suggestion :** Ajoutez /// avant cette struct
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Struct 'PlanFusion' sans documentation
+
+- **line :** 57
+
+- **suggestion :** Ajoutez /// avant cette struct
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Struct 'LigneFusion' sans documentation
+
+- **line :** 154
+
+- **suggestion :** Ajoutez /// avant cette struct
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'charger' sans documentation
+
+- **line :** 165
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Struct 'ApercuFusion' sans documentation
+
+- **line :** 223
+
+- **suggestion :** Ajoutez /// avant cette struct
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'apercu_depuis' sans documentation
+
+- **line :** 235
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Struct 'ResultatFusion' sans documentation
+
+- **line :** 256
+
+- **suggestion :** Ajoutez /// avant cette struct
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Mod 'tests' sans documentation
+
+- **line :** 413
+
+- **suggestion :** Ajoutez /// avant cette mod
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'objet' sans documentation
+
+- **line :** 416
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'le_rang_monte_d_un_cran_jusqu_a_sss' sans documentation
+
+- **line :** 431
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_buffs_des_deux_objets_sont_conserves' sans documentation
+
+- **line :** 439
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_stats_bonus_des_deux_objets_sont_gardees' sans documentation
+
+- **line :** 462
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'un_objet_jamais_ameliore_ne_donne_aucun_buff' sans documentation
+
+- **line :** 477
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_conditions_de_fusion_sont_verifiees' sans documentation
+
+- **line :** 488
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Mod 'tests_base' sans documentation
+
+- **line :** 522
+
+- **suggestion :** Ajoutez /// avant cette mod
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'base_prete' sans documentation
+
+- **line :** 529
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'donner' sans documentation
+
+- **line :** 554
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'niveau_2' sans documentation
+
+- **line :** 569
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'la_fusion_donne_un_objet_de_rang_superieur_avec_les_buffs' sans documentation
+
+- **line :** 579
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'l_objet_sacrifie_equipe_est_retire_de_l_equipement' sans documentation
+
+- **line :** 630
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'on_peut_enchainer_les_fusions_de_rang_en_rang' sans documentation
+
+- **line :** 644
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'attendu_precedent' sans documentation
+
+- **line :** 656
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_fusions_invalides_sont_refusees_sans_rien_modifier' sans documentation
+
+- **line :** 665
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'la_rarete_donne_des_stats_bonus_differentes' sans documentation
+
+- **line :** 695
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_stats_bonus_sont_tirees_parmi_toutes_les_stats_du_perso' sans documentation
+
+- **line :** 725
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'on_ne_fusionne_que_des_objets_de_meme_matiere' sans documentation
+
+- **line :** 744
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6357,7 +8303,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'creer_ordre_achat' sans documentation
 
-- **line :** 1681
+- **line :** 1704
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6367,7 +8313,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'creer_ordre_vente' sans documentation
 
-- **line :** 1728
+- **line :** 1751
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6377,7 +8323,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'type_objet' sans documentation
 
-- **line :** 1808
+- **line :** 1831
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6387,7 +8333,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'FiltreRecherche' sans documentation
 
-- **line :** 1972
+- **line :** 2007
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -6397,7 +8343,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'vide_en_none' sans documentation
 
-- **line :** 1994
+- **line :** 2029
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6407,7 +8353,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'FiltreRecherche ' sans documentation
 
-- **line :** 2000
+- **line :** 2035
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -6417,7 +8363,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'VenteListee' sans documentation
 
-- **line :** 2029
+- **line :** 2064
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -6427,7 +8373,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'ObjetVendable' sans documentation
 
-- **line :** 2063
+- **line :** 2103
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -6437,7 +8383,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'ResultatAchat' sans documentation
 
-- **line :** 2092
+- **line :** 2137
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -6447,7 +8393,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'LigneAAcheter' sans documentation
 
-- **line :** 2100
+- **line :** 2145
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -6457,7 +8403,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'grouper_enchantements' sans documentation
 
-- **line :** 2113
+- **line :** 2158
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6467,7 +8413,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'MarketManager ' sans documentation
 
-- **line :** 2128
+- **line :** 2173
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -6477,7 +8423,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'lister_ventes' sans documentation
 
-- **line :** 2147
+- **line :** 2192
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6487,7 +8433,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Mod 'tests' sans documentation
 
-- **line :** 2400
+- **line :** 2447
 
 - **suggestion :** Ajoutez /// avant cette mod
 
@@ -6497,7 +8443,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'une_ligne_d_achat_invalide_est_refusee' sans documentation
 
-- **line :** 2404
+- **line :** 2451
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6507,7 +8453,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'le_montant_reserve_est_prix_fois_quantite' sans documentation
 
-- **line :** 2429
+- **line :** 2476
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6517,7 +8463,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Mod 'dice' sans documentation
+- **Message :** Mod 'character_stats' sans documentation
 
 - **line :** 1
 
@@ -6527,7 +8473,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Mod 'objets' sans documentation
+- **Message :** Mod 'dice' sans documentation
 
 - **line :** 2
 
@@ -6537,7 +8483,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Mod 'tresor' sans documentation
+- **Message :** Mod 'amelioration' sans documentation
 
 - **line :** 3
 
@@ -6547,7 +8493,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Mod 'stuff_manager' sans documentation
+- **Message :** Mod 'equipement' sans documentation
 
 - **line :** 4
 
@@ -6557,7 +8503,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Mod 'wallet_manager' sans documentation
+- **Message :** Mod 'fusion' sans documentation
 
 - **line :** 5
 
@@ -6567,7 +8513,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Mod 'market_manager' sans documentation
+- **Message :** Mod 'objets' sans documentation
 
 - **line :** 6
 
@@ -6577,7 +8523,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Mod 'bank_manager' sans documentation
+- **Message :** Mod 'tresor' sans documentation
 
 - **line :** 7
 
@@ -6587,7 +8533,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Mod 'variantes' sans documentation
+- **Message :** Mod 'stuff_manager' sans documentation
 
 - **line :** 8
 
@@ -6597,9 +8543,49 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Mod 'prix' sans documentation
+- **Message :** Mod 'wallet_manager' sans documentation
 
 - **line :** 9
+
+- **suggestion :** Ajoutez /// avant cette mod
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Mod 'market_manager' sans documentation
+
+- **line :** 10
+
+- **suggestion :** Ajoutez /// avant cette mod
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Mod 'bank_manager' sans documentation
+
+- **line :** 11
+
+- **suggestion :** Ajoutez /// avant cette mod
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Mod 'variantes' sans documentation
+
+- **line :** 12
+
+- **suggestion :** Ajoutez /// avant cette mod
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Mod 'prix' sans documentation
+
+- **line :** 13
 
 - **suggestion :** Ajoutez /// avant cette mod
 
@@ -6611,7 +8597,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Enum 'TypeObjet' sans documentation
 
-- **line :** 7
+- **line :** 9
 
 - **suggestion :** Ajoutez /// avant cette enum
 
@@ -6621,7 +8607,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Enum 'Rarete' sans documentation
 
-- **line :** 21
+- **line :** 23
 
 - **suggestion :** Ajoutez /// avant cette enum
 
@@ -6631,7 +8617,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'Rarete ' sans documentation
 
-- **line :** 31
+- **line :** 33
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -6641,7 +8627,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'label' sans documentation
 
-- **line :** 32
+- **line :** 34
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6651,7 +8637,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'depuis_label' sans documentation
 
-- **line :** 58
+- **line :** 60
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6661,7 +8647,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Enum 'Rank' sans documentation
 
-- **line :** 75
+- **line :** 77
 
 - **suggestion :** Ajoutez /// avant cette enum
 
@@ -6671,7 +8657,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'Rank ' sans documentation
 
-- **line :** 88
+- **line :** 90
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -6681,7 +8667,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'label' sans documentation
 
-- **line :** 102
+- **line :** 104
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6691,7 +8677,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'depuis_label' sans documentation
 
-- **line :** 117
+- **line :** 119
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6701,7 +8687,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'StatsEquipement' sans documentation
 
-- **line :** 183
+- **line :** 185
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -6711,7 +8697,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'StatsEquipement ' sans documentation
 
-- **line :** 189
+- **line :** 191
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -6721,7 +8707,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Mod 'tests_stats' sans documentation
 
-- **line :** 226
+- **line :** 223
 
 - **suggestion :** Ajoutez /// avant cette mod
 
@@ -6731,7 +8717,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'sans_marque_on_garde_les_anciennes_valeurs' sans documentation
 
-- **line :** 230
+- **line :** 227
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6741,7 +8727,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'rank_et_rarete_se_multiplient' sans documentation
 
-- **line :** 236
+- **line :** 233
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6751,7 +8737,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'une_armure_donne_de_la_defense' sans documentation
 
-- **line :** 247
+- **line :** 245
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6761,7 +8747,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'la_rarete_change_les_stats_a_rank_egal' sans documentation
 
-- **line :** 258
+- **line :** 257
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6769,9 +8755,19 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Function 'jamais_de_durabilite_nulle' sans documentation
+- **Message :** Function 'la_durabilite_est_toujours_d_au_moins_500' sans documentation
 
-- **line :** 266
+- **line :** 265
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'le_materiau_augmente_la_durabilite_sans_changer_les_stats' sans documentation
+
+- **line :** 273
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6781,7 +8777,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Trait 'NomAffiche' sans documentation
 
-- **line :** 273
+- **line :** 282
 
 - **suggestion :** Ajoutez /// avant cette trait
 
@@ -6791,7 +8787,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'nom_affiche' sans documentation
 
-- **line :** 274
+- **line :** 283
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6801,7 +8797,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Trait 'AjouterRetirer' sans documentation
 
-- **line :** 278
+- **line :** 287
 
 - **suggestion :** Ajoutez /// avant cette trait
 
@@ -6811,7 +8807,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'ajouter' sans documentation
 
-- **line :** 279
+- **line :** 288
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6821,7 +8817,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'retirer' sans documentation
 
-- **line :** 280
+- **line :** 289
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6831,7 +8827,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'Objet' sans documentation
 
-- **line :** 285
+- **line :** 294
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -6841,7 +8837,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'Objet ' sans documentation
 
-- **line :** 297
+- **line :** 306
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -6851,7 +8847,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'new' sans documentation
 
-- **line :** 298
+- **line :** 307
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6861,7 +8857,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'set_attribut' sans documentation
 
-- **line :** 316
+- **line :** 325
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6871,7 +8867,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'attribut_superieur_a_un' sans documentation
 
-- **line :** 320
+- **line :** 329
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6881,7 +8877,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'NomAffiche for Objet ' sans documentation
 
-- **line :** 335
+- **line :** 344
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -6891,7 +8887,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'nom_affiche' sans documentation
 
-- **line :** 336
+- **line :** 345
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6901,7 +8897,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'AjouterRetirer for Objet ' sans documentation
 
-- **line :** 361
+- **line :** 370
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -6911,7 +8907,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'ajouter' sans documentation
 
-- **line :** 362
+- **line :** 371
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6921,7 +8917,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'retirer' sans documentation
 
-- **line :** 366
+- **line :** 375
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6931,7 +8927,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'std' sans documentation
 
-- **line :** 371
+- **line :** 380
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -6941,7 +8937,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'fmt' sans documentation
 
-- **line :** 372
+- **line :** 381
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6951,7 +8947,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'Equipement' sans documentation
 
-- **line :** 379
+- **line :** 388
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -6961,7 +8957,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'Equipement ' sans documentation
 
-- **line :** 389
+- **line :** 401
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -6971,7 +8967,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'new' sans documentation
 
-- **line :** 390
+- **line :** 402
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6981,7 +8977,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'new_avec_durabilite' sans documentation
 
-- **line :** 411
+- **line :** 423
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6991,7 +8987,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'enchanter' sans documentation
 
-- **line :** 443
+- **line :** 456
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7001,7 +8997,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'NomAffiche for Equipement ' sans documentation
 
-- **line :** 448
+- **line :** 461
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7011,7 +9007,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'nom_affiche' sans documentation
 
-- **line :** 449
+- **line :** 462
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7021,7 +9017,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'AjouterRetirer for Equipement ' sans documentation
 
-- **line :** 467
+- **line :** 480
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7031,7 +9027,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'ajouter' sans documentation
 
-- **line :** 468
+- **line :** 481
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7041,7 +9037,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'retirer' sans documentation
 
-- **line :** 472
+- **line :** 485
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7051,7 +9047,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'std' sans documentation
 
-- **line :** 477
+- **line :** 490
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7061,7 +9057,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'fmt' sans documentation
 
-- **line :** 478
+- **line :** 491
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7071,7 +9067,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'Arme' sans documentation
 
-- **line :** 492
+- **line :** 505
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7081,7 +9077,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'Arme ' sans documentation
 
-- **line :** 498
+- **line :** 511
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7091,7 +9087,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'new' sans documentation
 
-- **line :** 499
+- **line :** 512
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7101,7 +9097,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'taux_de_critique' sans documentation
 
-- **line :** 526
+- **line :** 539
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7111,7 +9107,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'enchanter' sans documentation
 
-- **line :** 530
+- **line :** 543
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7121,7 +9117,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'NomAffiche for Arme ' sans documentation
 
-- **line :** 535
+- **line :** 548
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7131,7 +9127,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'nom_affiche' sans documentation
 
-- **line :** 536
+- **line :** 549
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7141,7 +9137,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'AjouterRetirer for Arme ' sans documentation
 
-- **line :** 541
+- **line :** 554
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7151,7 +9147,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'ajouter' sans documentation
 
-- **line :** 542
+- **line :** 555
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7161,7 +9157,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'retirer' sans documentation
 
-- **line :** 546
+- **line :** 559
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7171,7 +9167,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'std' sans documentation
 
-- **line :** 551
+- **line :** 564
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7181,7 +9177,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'fmt' sans documentation
 
-- **line :** 552
+- **line :** 565
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7191,7 +9187,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'Potion' sans documentation
 
-- **line :** 568
+- **line :** 581
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7201,7 +9197,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'Potion ' sans documentation
 
-- **line :** 573
+- **line :** 586
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7211,7 +9207,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'new' sans documentation
 
-- **line :** 574
+- **line :** 587
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7221,7 +9217,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'appliquer_effet' sans documentation
 
-- **line :** 595
+- **line :** 608
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7231,7 +9227,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'NomAffiche for Potion ' sans documentation
 
-- **line :** 600
+- **line :** 613
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7241,7 +9237,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'nom_affiche' sans documentation
 
-- **line :** 601
+- **line :** 614
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7251,7 +9247,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'AjouterRetirer for Potion ' sans documentation
 
-- **line :** 606
+- **line :** 619
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7261,7 +9257,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'ajouter' sans documentation
 
-- **line :** 607
+- **line :** 620
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7271,7 +9267,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'retirer' sans documentation
 
-- **line :** 611
+- **line :** 624
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7281,7 +9277,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'Livre' sans documentation
 
-- **line :** 618
+- **line :** 631
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7291,7 +9287,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'Livre ' sans documentation
 
-- **line :** 625
+- **line :** 638
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7301,7 +9297,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'new' sans documentation
 
-- **line :** 626
+- **line :** 639
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7311,7 +9307,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'niv_to_roman' sans documentation
 
-- **line :** 651
+- **line :** 664
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7321,7 +9317,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'ajouter_enchantement' sans documentation
 
-- **line :** 663
+- **line :** 676
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7331,7 +9327,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'NomAffiche for Livre ' sans documentation
 
-- **line :** 689
+- **line :** 702
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7341,7 +9337,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'nom_affiche' sans documentation
 
-- **line :** 690
+- **line :** 703
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7351,7 +9347,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'AjouterRetirer for Livre ' sans documentation
 
-- **line :** 695
+- **line :** 708
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7361,7 +9357,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'ajouter' sans documentation
 
-- **line :** 696
+- **line :** 709
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7371,7 +9367,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'retirer' sans documentation
 
-- **line :** 700
+- **line :** 713
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7381,7 +9377,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'std' sans documentation
 
-- **line :** 705
+- **line :** 718
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7391,7 +9387,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'fmt' sans documentation
 
-- **line :** 706
+- **line :** 719
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7403,7 +9399,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'prix_exemplaire' sans documentation
 
-- **line :** 97
+- **line :** 132
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7413,7 +9409,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Mod 'tests' sans documentation
 
-- **line :** 138
+- **line :** 181
 
 - **suggestion :** Ajoutez /// avant cette mod
 
@@ -7423,7 +9419,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'proche' sans documentation
 
-- **line :** 141
+- **line :** 185
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7433,7 +9429,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'un_exemplaire_standard_vaut_le_prix_de_reference' sans documentation
 
-- **line :** 146
+- **line :** 193
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7443,7 +9439,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'la_rarete_et_le_rang_multiplient_le_prix' sans documentation
 
-- **line :** 153
+- **line :** 205
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7453,7 +9449,17 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'la_perte_de_durabilite_baisse_le_prix' sans documentation
 
-- **line :** 172
+- **line :** 225
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'plus_de_durabilite_augmente_le_prix' sans documentation
+
+- **line :** 238
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7463,7 +9469,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'le_prix_initial_applique_deja_rarete_rang_et_durabilite' sans documentation
 
-- **line :** 187
+- **line :** 250
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7471,9 +9477,39 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Function 'un_exemplaire_casse_ne_vaut_jamais_zero' sans documentation
+- **Message :** Function 'le_materiau_augmente_le_prix' sans documentation
 
-- **line :** 210
+- **line :** 273
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_stats_augmentent_le_prix' sans documentation
+
+- **line :** 293
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'matiere_stats_et_durabilite_se_cumulent_avec_le_rang_et_la_rarete' sans documentation
+
+- **line :** 317
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'le_prix_ne_tombe_jamais_a_zero' sans documentation
+
+- **line :** 327
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7483,7 +9519,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'les_autres_objets_n_ont_pas_de_qualite' sans documentation
 
-- **line :** 218
+- **line :** 333
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7493,7 +9529,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'rarete_ou_rang_inconnus_valent_un' sans documentation
 
-- **line :** 227
+- **line :** 342
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7503,7 +9539,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'la_durabilite_inconnue_ne_penalise_pas' sans documentation
 
-- **line :** 233
+- **line :** 349
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7513,7 +9549,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'les_ventes_passees_sont_ramenees_au_prix_de_reference' sans documentation
 
-- **line :** 241
+- **line :** 357
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7525,7 +9561,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Enum 'ObjetInventaire' sans documentation
 
-- **line :** 38
+- **line :** 40
 
 - **suggestion :** Ajoutez /// avant cette enum
 
@@ -7535,7 +9571,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'ObjetInventaire ' sans documentation
 
-- **line :** 46
+- **line :** 48
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7545,7 +9581,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'objet_mut' sans documentation
 
-- **line :** 58
+- **line :** 60
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7555,7 +9591,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'NomAffiche for ObjetInventaire ' sans documentation
 
-- **line :** 79
+- **line :** 81
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7565,7 +9601,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'nom_affiche' sans documentation
 
-- **line :** 80
+- **line :** 82
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7575,7 +9611,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'AjouterRetirer for ObjetInventaire ' sans documentation
 
-- **line :** 91
+- **line :** 93
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7585,7 +9621,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'ajouter' sans documentation
 
-- **line :** 92
+- **line :** 94
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7595,7 +9631,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'retirer' sans documentation
 
-- **line :** 96
+- **line :** 98
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7605,7 +9641,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'Marque' sans documentation
 
-- **line :** 110
+- **line :** 112
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7615,7 +9651,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'Marque ' sans documentation
 
-- **line :** 115
+- **line :** 117
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7625,7 +9661,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'depuis' sans documentation
 
-- **line :** 116
+- **line :** 118
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7635,7 +9671,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Enum 'Ecriture' sans documentation
 
-- **line :** 146
+- **line :** 148
 
 - **suggestion :** Ajoutez /// avant cette enum
 
@@ -7645,7 +9681,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'StuffRow' sans documentation
 
-- **line :** 199
+- **line :** 203
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7655,7 +9691,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'EquipmentRow' sans documentation
 
-- **line :** 210
+- **line :** 214
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7665,7 +9701,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'EquipmentEnchantRow' sans documentation
 
-- **line :** 221
+- **line :** 227
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7675,7 +9711,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'PotionRow' sans documentation
 
-- **line :** 228
+- **line :** 234
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7685,7 +9721,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'BookRow' sans documentation
 
-- **line :** 234
+- **line :** 240
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7695,7 +9731,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'EnchantRow' sans documentation
 
-- **line :** 241
+- **line :** 247
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7705,7 +9741,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'GeneratedEnchant' sans documentation
 
-- **line :** 248
+- **line :** 254
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7715,7 +9751,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'Inventaire ' sans documentation
 
-- **line :** 257
+- **line :** 263
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7725,7 +9761,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'new' sans documentation
 
-- **line :** 262
+- **line :** 268
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7735,7 +9771,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'charger_objets' sans documentation
 
-- **line :** 284
+- **line :** 290
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7745,7 +9781,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'construire_objet' sans documentation
 
-- **line :** 448
+- **line :** 456
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7755,7 +9791,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'ajouter_objet' sans documentation
 
-- **line :** 615
+- **line :** 636
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7765,7 +9801,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'ajouter_artefact' sans documentation
 
-- **line :** 638
+- **line :** 659
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7775,7 +9811,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'ajouter_resultat' sans documentation
 
-- **line :** 664
+- **line :** 685
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7785,7 +9821,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'ouvrir_coffre' sans documentation
 
-- **line :** 707
+- **line :** 728
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7795,7 +9831,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'ajouter_lot' sans documentation
 
-- **line :** 735
+- **line :** 756
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7805,7 +9841,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'charger_catalogue' sans documentation
 
-- **line :** 772
+- **line :** 793
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7815,7 +9851,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'preparer' sans documentation
 
-- **line :** 791
+- **line :** 812
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7825,7 +9861,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'executer' sans documentation
 
-- **line :** 898
+- **line :** 950
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7835,7 +9871,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'effet_potion' sans documentation
 
-- **line :** 1270
+- **line :** 1359
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7845,7 +9881,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'preparer_livre' sans documentation
 
-- **line :** 1297
+- **line :** 1386
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7855,7 +9891,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'niveau_livre' sans documentation
 
-- **line :** 1472
+- **line :** 1561
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7865,7 +9901,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'definir_enchantements_equipement' sans documentation
 
-- **line :** 1508
+- **line :** 1597
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7875,7 +9911,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'retirer_objet' sans documentation
 
-- **line :** 1627
+- **line :** 1716
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7885,7 +9921,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'retirer_tx' sans documentation
 
-- **line :** 1761
+- **line :** 1850
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7895,7 +9931,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'ajouter_tx' sans documentation
 
-- **line :** 1841
+- **line :** 1930
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7905,7 +9941,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'get_quantity' sans documentation
 
-- **line :** 1911
+- **line :** 2000
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7915,7 +9951,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'quantite_sqlite' sans documentation
 
-- **line :** 1945
+- **line :** 2034
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7925,7 +9961,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'objets' sans documentation
 
-- **line :** 1961
+- **line :** 2050
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7935,7 +9971,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'objets_mut' sans documentation
 
-- **line :** 1965
+- **line :** 2054
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7945,7 +9981,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'recharger' sans documentation
 
-- **line :** 1973
+- **line :** 2062
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7955,7 +9991,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'account_id' sans documentation
 
-- **line :** 1987
+- **line :** 2076
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8127,7 +10163,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Mod 'tests' sans documentation
 
-- **line :** 1505
+- **line :** 1522
 
 - **suggestion :** Ajoutez /// avant cette mod
 
@@ -8137,7 +10173,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'index' sans documentation
 
-- **line :** 1510
+- **line :** 1527
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8147,7 +10183,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'moyenne' sans documentation
 
-- **line :** 1514
+- **line :** 1531
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8157,7 +10193,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'part' sans documentation
 
-- **line :** 1524
+- **line :** 1541
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8167,7 +10203,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'rarity_goes_up_with_the_chest_level' sans documentation
 
-- **line :** 1535
+- **line :** 1552
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8177,7 +10213,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'low_levels_are_mostly_common_and_high_levels_mostly_mythic' sans documentation
 
-- **line :** 1551
+- **line :** 1568
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8187,7 +10223,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'every_rarity_stays_possible_at_a_mid_level' sans documentation
 
-- **line :** 1558
+- **line :** 1575
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8197,7 +10233,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'out_of_range_levels_do_not_panic' sans documentation
 
-- **line :** 1570
+- **line :** 1587
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8461,6 +10497,78 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **module :** rust
 
+# 📄 /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/amelioration_api.rs
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Enum 'Requete' sans documentation
+
+- **line :** 25
+
+- **suggestion :** Ajoutez /// avant cette enum
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'executer' sans documentation
+
+- **line :** 45
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'solde' sans documentation
+
+- **line :** 89
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'echec' sans documentation
+
+- **line :** 96
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Mod 'tests' sans documentation
+
+- **line :** 119
+
+- **suggestion :** Ajoutez /// avant cette mod
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_requetes_sont_reconnues' sans documentation
+
+- **line :** 123
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'une_action_inconnue_est_refusee' sans documentation
+
+- **line :** 139
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
 # 📄 /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/client.rs
 
 ## ⚠️ Warning
@@ -8633,13 +10741,137 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **module :** rust
 
+# 📄 /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/equipement_api.rs
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Enum 'Requete' sans documentation
+
+- **line :** 24
+
+- **suggestion :** Ajoutez /// avant cette enum
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'executer' sans documentation
+
+- **line :** 44
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'echec' sans documentation
+
+- **line :** 75
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Mod 'tests' sans documentation
+
+- **line :** 98
+
+- **suggestion :** Ajoutez /// avant cette mod
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_requetes_sont_reconnues' sans documentation
+
+- **line :** 102
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'une_requete_invalide_est_refusee' sans documentation
+
+- **line :** 118
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+# 📄 /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/fusion_api.rs
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Enum 'Requete' sans documentation
+
+- **line :** 26
+
+- **suggestion :** Ajoutez /// avant cette enum
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'executer' sans documentation
+
+- **line :** 46
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'echec' sans documentation
+
+- **line :** 85
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Mod 'tests' sans documentation
+
+- **line :** 108
+
+- **suggestion :** Ajoutez /// avant cette mod
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_requetes_sont_reconnues' sans documentation
+
+- **line :** 112
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'une_requete_invalide_est_refusee' sans documentation
+
+- **line :** 128
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
 # 📄 /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/handler.rs
 
 ## ⚠️ Warning
 - **Module :** rust
 - **Message :** Struct 'User' sans documentation
 
-- **line :** 27
+- **line :** 28
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -8649,7 +10881,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'LoginData' sans documentation
 
-- **line :** 33
+- **line :** 34
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -8659,7 +10891,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'AccountCreatePayload' sans documentation
 
-- **line :** 43
+- **line :** 44
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -8669,7 +10901,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Enum 'HandlerResult' sans documentation
 
-- **line :** 49
+- **line :** 50
 
 - **suggestion :** Ajoutez /// avant cette enum
 
@@ -8679,7 +10911,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'PacketHandler' sans documentation
 
-- **line :** 55
+- **line :** 56
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -8689,7 +10921,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'PacketHandler ' sans documentation
 
-- **line :** 61
+- **line :** 62
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -8697,9 +10929,19 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
+- **Message :** Function 'stats_packet' sans documentation
+
+- **line :** 68
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
 - **Message :** Function 'inventory_packet' sans documentation
 
-- **line :** 67
+- **line :** 90
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8709,7 +10951,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'open_treasure' sans documentation
 
-- **line :** 220
+- **line :** 251
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8719,7 +10961,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'read_i64' sans documentation
 
-- **line :** 338
+- **line :** 369
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8729,7 +10971,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'read_u64' sans documentation
 
-- **line :** 344
+- **line :** 375
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8739,7 +10981,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'handle' sans documentation
 
-- **line :** 354
+- **line :** 385
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8889,6 +11131,36 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **module :** rust
 
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Mod 'amelioration_api' sans documentation
+
+- **line :** 7
+
+- **suggestion :** Ajoutez /// avant cette mod
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Mod 'equipement_api' sans documentation
+
+- **line :** 8
+
+- **suggestion :** Ajoutez /// avant cette mod
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Mod 'fusion_api' sans documentation
+
+- **line :** 9
+
+- **suggestion :** Ajoutez /// avant cette mod
+
+- **module :** rust
+
 # 📄 /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs
 
 ## ⚠️ Warning
@@ -8905,7 +11177,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Enum 'BanType' sans documentation
 
-- **line :** 55
+- **line :** 78
 
 - **suggestion :** Ajoutez /// avant cette enum
 
@@ -8915,7 +11187,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'BanInfo' sans documentation
 
-- **line :** 59
+- **line :** 82
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -8925,7 +11197,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Enum 'LogLevel' sans documentation
 
-- **line :** 66
+- **line :** 89
 
 - **suggestion :** Ajoutez /// avant cette enum
 
@@ -8935,7 +11207,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'ClientLog' sans documentation
 
-- **line :** 75
+- **line :** 98
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -8945,7 +11217,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'PacketType ' sans documentation
 
-- **line :** 82
+- **line :** 105
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -8955,7 +11227,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'from_u16' sans documentation
 
-- **line :** 83
+- **line :** 106
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8965,7 +11237,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'Packet' sans documentation
 
-- **line :** 123
+- **line :** 154
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -8975,7 +11247,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'Packet ' sans documentation
 
-- **line :** 128
+- **line :** 159
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -8985,7 +11257,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'new' sans documentation
 
-- **line :** 129
+- **line :** 160
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8995,7 +11267,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'encode_ban' sans documentation
 
-- **line :** 160
+- **line :** 191
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9005,7 +11277,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Mod 'tests' sans documentation
 
-- **line :** 234
+- **line :** 265
 
 - **suggestion :** Ajoutez /// avant cette mod
 
@@ -9015,7 +11287,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'create_tcp_pair' sans documentation
 
-- **line :** 240
+- **line :** 271
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9025,7 +11297,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_packet_type_from_u16_all_valid' sans documentation
 
-- **line :** 257
+- **line :** 288
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9035,7 +11307,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_packet_type_from_u16_invalid_values' sans documentation
 
-- **line :** 290
+- **line :** 321
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9045,7 +11317,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_encode_ban_temporary' sans documentation
 
-- **line :** 299
+- **line :** 338
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9055,7 +11327,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_encode_ban_permanent' sans documentation
 
-- **line :** 309
+- **line :** 348
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9065,7 +11337,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_receive_packet_size_zero_fails' sans documentation
 
-- **line :** 315
+- **line :** 354
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9075,7 +11347,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_receive_packet_size_one_fails' sans documentation
 
-- **line :** 331
+- **line :** 370
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9085,7 +11357,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_receive_packet_exceeds_max_size' sans documentation
 
-- **line :** 347
+- **line :** 386
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9095,7 +11367,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_receive_packet_unknown_packet_type' sans documentation
 
-- **line :** 363
+- **line :** 402
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9105,7 +11377,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_receive_packet_truncated_header' sans documentation
 
-- **line :** 381
+- **line :** 420
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9115,7 +11387,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_receive_packet_truncated_payload' sans documentation
 
-- **line :** 397
+- **line :** 436
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9125,7 +11397,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_send_packet_exceeds_max_size' sans documentation
 
-- **line :** 417
+- **line :** 456
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9135,7 +11407,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_send_and_receive_roundtrip' sans documentation
 
-- **line :** 431
+- **line :** 470
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9145,7 +11417,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_packet_parse_body_too_short' sans documentation
 
-- **line :** 450
+- **line :** 489
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9155,7 +11427,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_packet_parse_body_unknown_type' sans documentation
 
-- **line :** 461
+- **line :** 500
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9165,7 +11437,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_packet_parse_body_empty_payload' sans documentation
 
-- **line :** 468
+- **line :** 507
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9175,7 +11447,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_packet_parse_body_with_payload' sans documentation
 
-- **line :** 477
+- **line :** 516
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9185,7 +11457,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_packet_new_empty_payload' sans documentation
 
-- **line :** 486
+- **line :** 525
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9195,7 +11467,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_packet_new_non_empty_payload' sans documentation
 
-- **line :** 496
+- **line :** 535
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9205,7 +11477,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_packet_clone' sans documentation
 
-- **line :** 504
+- **line :** 543
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9215,7 +11487,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_parse_body_all_supported_packet_types_protocol_lock' sans documentation
 
-- **line :** 516
+- **line :** 555
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9225,7 +11497,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_parse_body_unknown_type_boundary_cases' sans documentation
 
-- **line :** 567
+- **line :** 614
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9235,7 +11507,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_parse_body_realistic_move_payload' sans documentation
 
-- **line :** 584
+- **line :** 631
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9245,7 +11517,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_parse_body_realistic_session_payload' sans documentation
 
-- **line :** 602
+- **line :** 649
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9255,7 +11527,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_parse_body_realistic_player_state_payload' sans documentation
 
-- **line :** 614
+- **line :** 661
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9265,7 +11537,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_send_packet_wire_format_inspection' sans documentation
 
-- **line :** 630
+- **line :** 677
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9275,7 +11547,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_send_and_receive_empty_payload_roundtrip' sans documentation
 
-- **line :** 676
+- **line :** 723
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9285,7 +11557,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_send_and_receive_exact_max_allowed_boundary' sans documentation
 
-- **line :** 694
+- **line :** 741
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9295,7 +11567,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_receive_packet_oversized_header_rejected_without_waiting' sans documentation
 
-- **line :** 725
+- **line :** 772
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9305,7 +11577,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_encode_ban_none_vs_empty_expiration' sans documentation
 
-- **line :** 747
+- **line :** 794
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9315,7 +11587,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_encode_ban_empty_reason' sans documentation
 
-- **line :** 758
+- **line :** 805
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9325,7 +11597,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_encode_ban_multibyte_utf8' sans documentation
 
-- **line :** 764
+- **line :** 811
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -9335,7 +11607,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'test_encode_ban_reason_with_nul_documents_delimiter_collision' sans documentation
 
-- **line :** 771
+- **line :** 818
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -10797,7 +13069,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'create_account' sans documentation
 
-- **line :** 13
+- **line :** 14
 
 - **suggestion :** Ajoutez /// avant cette function
 
