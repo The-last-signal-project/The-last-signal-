@@ -1,9 +1,9 @@
 # Security Report
 
-Run : 752
+Run : 753
 Branch : main
 Commit : ed67c8b0ffeb55275cd7c454b48a06d286392907
-Date : Sun Nov 29 16:58:00 UTC 2026
+Date : Sun Nov 29 23:08:50 UTC 2026
 
 Fuzzing
 
@@ -37,7 +37,7 @@ THE LAST SIGNAL - RED TEAM FILE INTEGRITY TEST V2
 === RED TEAM CLONE ===
 Repository : https://github.com/The-last-signal-project/The-last-signal-.git
 SHA        : ed67c8b0ffeb55275cd7c454b48a06d286392907
-[CMD] git clone --no-tags --filter=blob:none https://github.com/The-last-signal-project/The-last-signal-.git /tmp/security_red_team_8zyb1yf9/repository
+[CMD] git clone --no-tags --filter=blob:none https://github.com/The-last-signal-project/The-last-signal-.git /tmp/security_red_team_fmxa3eft/repository
 [CMD] git fetch --depth=1 origin ed67c8b0ffeb55275cd7c454b48a06d286392907
 [CMD] git checkout --detach ed67c8b0ffeb55275cd7c454b48a06d286392907
 [CMD] git rev-parse HEAD
@@ -47276,7 +47276,7 @@ Aucun log disponible.
 
 # Security report
 
-**Run:** 752
+**Run:** 753
 
 ## Tests
 
@@ -47300,7 +47300,7 @@ Aucun log disponible.
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.14.10
 Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:01
-Run started:2026-11-29 16:59:22.599016+00:00
+Run started:2026-11-29 23:10:10.023092+00:00
 
 Test results:
 >> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
@@ -51717,7 +51717,7 @@ It will be compatible before version 2.0.0.
 
   Using [1mopen-source vulnerability database[0m
 [1m  Found and scanned 145 packages[0m
-  Timestamp [1m2026-11-29 16:59:28[0m
+  Timestamp [1m2026-11-29 23:10:17[0m
 [1m  19[0m[1m vulnerabilities reported[0m
 [1m  0[0m[1m vulnerabilities ignored[0m
 
@@ -52000,7 +52000,7 @@ It will be compatible before version 2.0.0.
 
 ## cargo-audit
 [0m[0m[1m[32m    Fetching[0m advisory database from `https://github.com/RustSec/advisory-db.git`
-[0m[0m[1m[32m      Loaded[0m 1589 security advisories (from /home/runner/.cargo/advisory-db)
+[0m[0m[1m[32m      Loaded[0m 1590 security advisories (from /home/runner/.cargo/advisory-db)
 [0m[0m[1m[32m    Updating[0m crates.io index
 [0m[0m[1m[32m    Scanning[0m Cargo.lock for vulnerabilities (191 crate dependencies)
 [0m[0m[1m[33mCrate:    [0m chrono
@@ -52169,9 +52169,9 @@ Ran 297 rules on 115 files: 11 findings.
     ○ ░
     ░    gitleaks
 
-[90m6:52PM[0m [32mINF[0m [1m6275 commits scanned.[0m
-[90m6:52PM[0m [32mINF[0m [1mscanned ~56047459297 bytes (56.05 GB) in 1h53m1s[0m
-[90m6:52PM[0m [32mINF[0m [1mno leaks found[0m
+[90m12:33AM[0m [32mINF[0m [1m6280 commits scanned.[0m
+[90m12:33AM[0m [32mINF[0m [1mscanned ~56047460946 bytes (56.05 GB) in 1h23m3s[0m
+[90m12:33AM[0m [32mINF[0m [1mno leaks found[0m
 
 ## Python Licenses
  Name                                      Version     License                                            
@@ -52205,7 +52205,7 @@ Ran 297 rules on 115 files: 11 findings.
  click-option-group                        0.5.10      BSD-3-Clause                                       
  cloudpickle                               3.1.3       BSD-3-Clause                                       
  colorama                                  0.4.6       BSD License                                        
- coverage                                  7.17.5      Apache-2.0                                         
+ coverage                                  7.18.0      Apache-2.0                                         
  cryptography                              50.0.2      Apache-2.0 OR BSD-3-Clause                         
  cyclonedx-python-lib                      11.13.0     Apache Software License                            
  defusedxml                                0.7.1       Python Software Foundation License                 
@@ -52318,7 +52318,7 @@ Ran 297 rules on 115 files: 11 findings.
  zipp                                      4.1.2       MIT                                                
 
 ## Cargo Deny
-2026-11-29 18:52:43 [[33mWARN[0m] unable to find a config path, falling back to default config[0m
+2026-11-30 00:33:34 [[33mWARN[0m] unable to find a config path, falling back to default config[0m
 [0m[1m[38;5;9merror[rejected][0m[1m: failed to satisfy license requirements[0m
    [0m[36m┌─[0m /home/runner/work/The-last-signal-/The-last-signal-/server_rust/vendor/adler2/Cargo.toml:38:12
    [0m[36m│[0m
@@ -57838,6 +57838,7 @@ opentelemetry-proto                      1.37.0  1.45.2 wheel
 opentelemetry-sdk                        1.37.0  1.45.2 wheel
 peewee                                   3.19.0  4.5.3  wheel
 protobuf                                 6.33.6  7.36.2 wheel
+pylint                                   4.1.4   4.1.5  wheel
 safety-schemas                           0.0.16  0.0.22 wheel
 tomli                                    2.4.1   2.5.0  wheel
 typer                                    0.25.1  0.29.3 wheel
