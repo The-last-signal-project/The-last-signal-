@@ -84,7 +84,7 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
 name = "sha2"
-version = "0.11.2"
+version = "0.11.3"
 dependencies = [
  "cfg-if",
  "cpufeatures",
