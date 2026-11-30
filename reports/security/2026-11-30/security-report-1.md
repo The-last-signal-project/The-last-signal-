@@ -1,9 +1,9 @@
 # Security Report
 
-Run : 753
-Branch : main
-Commit : ed67c8b0ffeb55275cd7c454b48a06d286392907
-Date : Sun Nov 29 23:08:50 UTC 2026
+Run : 754
+Branch : 211/merge
+Commit : cb86552178daeb35dd3072a2efacaf76dcb1a6ff
+Date : Mon Nov 30 01:12:51 UTC 2026
 
 Fuzzing
 
@@ -36,12 +36,12 @@ THE LAST SIGNAL - RED TEAM FILE INTEGRITY TEST V2
 
 === RED TEAM CLONE ===
 Repository : https://github.com/The-last-signal-project/The-last-signal-.git
-SHA        : ed67c8b0ffeb55275cd7c454b48a06d286392907
-[CMD] git clone --no-tags --filter=blob:none https://github.com/The-last-signal-project/The-last-signal-.git /tmp/security_red_team_fmxa3eft/repository
-[CMD] git fetch --depth=1 origin ed67c8b0ffeb55275cd7c454b48a06d286392907
-[CMD] git checkout --detach ed67c8b0ffeb55275cd7c454b48a06d286392907
+SHA        : cb86552178daeb35dd3072a2efacaf76dcb1a6ff
+[CMD] git clone --no-tags --filter=blob:none https://github.com/The-last-signal-project/The-last-signal-.git /tmp/security_red_team_g2i110lz/repository
+[CMD] git fetch --depth=1 origin cb86552178daeb35dd3072a2efacaf76dcb1a6ff
+[CMD] git checkout --detach cb86552178daeb35dd3072a2efacaf76dcb1a6ff
 [CMD] git rev-parse HEAD
-[PASS] Exact commit verified: ed67c8b0ffeb55275cd7c454b48a06d286392907
+[PASS] Exact commit verified: cb86552178daeb35dd3072a2efacaf76dcb1a6ff
 
 === CREATING SECURITY LAB ===
 [PASS] Laboratory created.
@@ -158,7 +158,7 @@ Files/objects inspected: 12384
 [INFO] Working tree contains changes.
 [FAIL] Sensitive file tracked by Git: server_rust/vendor/sqlx/tests/.env
 [INFO] core.filemode=true
-[INFO] HEAD=ed67c8b0ffeb55275cd7c454b48a06d286392907
+[INFO] HEAD=cb86552178daeb35dd3072a2efacaf76dcb1a6ff
 [INFO] Scanning Git history for obvious secrets...
 [FAIL] Potential secret detected in Git history.
 [FAIL] 2 Git security issue(s) detected.
@@ -47276,7 +47276,7 @@ Aucun log disponible.
 
 # Security report
 
-**Run:** 753
+**Run:** 754
 
 ## Tests
 
@@ -47300,7 +47300,7 @@ Aucun log disponible.
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.14.10
 Working... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:01
-Run started:2026-11-29 23:10:10.023092+00:00
+Run started:2026-11-30 01:14:09.425675+00:00
 
 Test results:
 >> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
@@ -51717,7 +51717,7 @@ It will be compatible before version 2.0.0.
 
   Using [1mopen-source vulnerability database[0m
 [1m  Found and scanned 145 packages[0m
-  Timestamp [1m2026-11-29 23:10:17[0m
+  Timestamp [1m2026-11-30 01:14:16[0m
 [1m  19[0m[1m vulnerabilities reported[0m
 [1m  0[0m[1m vulnerabilities ignored[0m
 
@@ -52169,16 +52169,16 @@ Ran 297 rules on 115 files: 11 findings.
     ○ ░
     ░    gitleaks
 
-[90m12:33AM[0m [32mINF[0m [1m6280 commits scanned.[0m
-[90m12:33AM[0m [32mINF[0m [1mscanned ~56047460946 bytes (56.05 GB) in 1h23m3s[0m
-[90m12:33AM[0m [32mINF[0m [1mno leaks found[0m
+[90m3:12AM[0m [32mINF[0m [1m6286 commits scanned.[0m
+[90m3:12AM[0m [32mINF[0m [1mscanned ~56047463093 bytes (56.05 GB) in 1h58m26s[0m
+[90m3:12AM[0m [32mINF[0m [1mno leaks found[0m
 
 ## Python Licenses
  Name                                      Version     License                                            
  Authlib                                   1.9.10      BSD License                                        
  CacheControl                              0.15.0      Apache-2.0                                         
  Jinja2                                    3.1.6       BSD License                                        
- Markdown                                  3.11.3      BSD-3-Clause                                       
+ Markdown                                  3.11.4      BSD-3-Clause                                       
  MarkupSafe                                3.0.4       BSD-3-Clause                                       
  PyJWT                                     2.15.1      MIT                                                
  PySide6                                   6.12.0      LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only      
@@ -52318,7 +52318,7 @@ Ran 297 rules on 115 files: 11 findings.
  zipp                                      4.1.2       MIT                                                
 
 ## Cargo Deny
-2026-11-30 00:33:34 [[33mWARN[0m] unable to find a config path, falling back to default config[0m
+2026-11-30 03:12:57 [[33mWARN[0m] unable to find a config path, falling back to default config[0m
 [0m[1m[38;5;9merror[rejected][0m[1m: failed to satisfy license requirements[0m
    [0m[36m┌─[0m /home/runner/work/The-last-signal-/The-last-signal-/server_rust/vendor/adler2/Cargo.toml:38:12
    [0m[36m│[0m
@@ -57829,7 +57829,6 @@ filelock                                 3.32.7  4.3.2  wheel
 importlib_metadata                       8.7.1   10.2.0 wheel
 jsonschema                               4.25.1  4.26.0 wheel
 mando                                    0.7.1   0.8.2  wheel
-Markdown                                 3.11.3  3.11.4 wheel
 mcp                                      1.29.0  2.3.0  wheel
 opentelemetry-api                        1.37.0  1.45.2 wheel
 opentelemetry-exporter-otlp-proto-common 1.37.0  1.45.2 wheel
