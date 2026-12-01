@@ -654,7 +654,7 @@ class MarketDialog(QDialog):
                 _cellule(
                     format_nombre(vente.get("prix_unitaire", 0)), droite=True
                 ),
-                # Prix du marché de CET exemplaire (rareté, rang, durabilité)
+                # Prix du marché de CET exemplaire (rareté, rang, matériau, stats, durabilité)
                 _cellule(
                     format_nombre(vente["valeur_estimee"])
                     if vente.get("valeur_estimee") is not None

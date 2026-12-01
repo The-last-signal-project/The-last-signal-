@@ -1,4 +1,8 @@
+pub mod character_stats;
 pub mod dice;
+pub mod amelioration;
+pub mod equipement;
+pub mod fusion;
 pub mod objets;
 pub mod tresor;
 pub mod stuff_manager;

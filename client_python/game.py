@@ -12,6 +12,9 @@ from PySide6.QtWidgets import QApplication, QMainWindow
 
 from .client import Client
 from .market_window import MarketDialog
+from .upgrade_window import UpgradeDialog
+from .equip_window import EquipDialog
+from .fuse_window import FuseDialog
 from .packet import Packet, PacketType
 from .packets.move import MovePacket
 
@@ -184,10 +187,33 @@ class Game(QMainWindow):
         # Inventaire (touche I) : réponse du serveur, ou None tant qu'elle n'est pas arrivée
         self.inventory_open = False
         self.inventory_data: dict | None = None
+
+        # Stats du personnage (HUD en haut a gauche), envoyees par le serveur
+        self.stats_data: dict | None = None
+        # Les stats ne sont plus relues en boucle : une première demande au
+        # démarrage, puis seulement après une action qui peut les modifier
+        # (voir ACTIONS_QUI_CHANGENT_LES_STATS).
+        QTimer.singleShot(500, self.request_stats)
         self.inventory_scroll = 0
+
+        # Inventaire : liste simple par défaut, détails via le bouton
+        self.inventory_details = False
+        self.inventory_details_rect = QRectF()
+
+        # Stats complètes (touche P) : le HUD ne montre que vie / mana / faim
+        self.stats_open = False
 
         # Marché (touche S) : fenêtre ouverte, ou None
         self.market_dialog: MarketDialog | None = None
+
+        # Amélioration des objets (touche U) : fenêtre ouverte, ou None
+        self.upgrade_dialog: UpgradeDialog | None = None
+
+        # Équipement des objets (touche E) : fenêtre ouverte, ou None
+        self.equip_dialog: EquipDialog | None = None
+
+        # Fusion d'objets (touche F) : fenêtre ouverte, ou None
+        self.fuse_dialog: FuseDialog | None = None
 
         self.message = ""
         self.message_frames = 0
@@ -372,12 +398,52 @@ class Game(QMainWindow):
             return
 
         # ---------------------------------------------------------
+        # STATS_RESPONSE : stats du personnage (JSON)
+        # ---------------------------------------------------------
+
+        if packet_type == PacketType.STATS_RESPONSE:
+
+            self.handle_stats(packet.payload)
+
+            return
+
+        # ---------------------------------------------------------
         # MARKET_RESPONSE : réponse du marché (JSON)
         # ---------------------------------------------------------
 
         if packet_type == PacketType.MARKET_RESPONSE:
 
             self.handle_market_response(packet.payload)
+
+            return
+
+        # ---------------------------------------------------------
+        # UPGRADE_RESPONSE : réponse de l'amélioration (JSON)
+        # ---------------------------------------------------------
+
+        if packet_type == PacketType.UPGRADE_RESPONSE:
+
+            self.handle_upgrade_response(packet.payload)
+
+            return
+
+        # ---------------------------------------------------------
+        # EQUIP_RESPONSE : réponse de l'équipement (JSON)
+        # ---------------------------------------------------------
+
+        if packet_type == PacketType.EQUIP_RESPONSE:
+
+            self.handle_equip_response(packet.payload)
+
+            return
+
+        # ---------------------------------------------------------
+        # FUSE_RESPONSE : réponse de la fusion (JSON)
+        # ---------------------------------------------------------
+
+        if packet_type == PacketType.FUSE_RESPONSE:
+
+            self.handle_fuse_response(packet.payload)
 
             return
 
@@ -847,6 +913,7 @@ class Game(QMainWindow):
 
             self.inventory_data = None   # « Chargement... » jusqu'à la réponse
             self.inventory_scroll = 0
+            self.inventory_details = False
 
             try:
                 self.client.send_packet(
@@ -891,6 +958,13 @@ class Game(QMainWindow):
 
         lines: list[str] = []
 
+        # Liste simple : un objet par ligne, sans détails
+        if not self.inventory_details:
+            return [
+                f"{item.get('nom', '?')} x{item.get('quantite', 1)}"
+                for item in items
+            ]
+
         for item in items:
 
             line = f"{item.get('nom', '?')} x{item.get('quantite', 1)}"
@@ -900,6 +974,14 @@ class Game(QMainWindow):
 
             if rarete:
                 line += f"  [{rarete}" + (f" - {rang}" if rang else "") + "]"
+
+            # Armes et équipements : niveau, matériau, durabilité
+            if item.get("niv_objet") is not None:
+                line += (
+                    f"  niv {item['niv_objet']}"
+                    f" {item.get('materiau') or ''}"
+                    f" ({item.get('durabilite', '?')}/{item.get('durabilite_max', '?')})"
+                )
 
             enchantements = item.get("enchantements") or []
 
@@ -918,6 +1000,30 @@ class Game(QMainWindow):
                 lines.append(f"      - {enchantement}")
 
         return lines
+
+    def toggle_inventory_details(self) -> None:
+        """Passe de la liste simple à la liste détaillée (et inversement)."""
+
+        self.inventory_details = not self.inventory_details
+        self.inventory_scroll = 0
+
+        self.update()
+
+    def mousePressEvent(self, event) -> None:
+        """Clic sur le bouton « Voir les détails » de l'inventaire."""
+
+        if (
+            self.inventory_open
+            and event.button() == Qt.MouseButton.LeftButton
+            and self.inventory_details_rect.contains(event.position())
+        ):
+            self.toggle_inventory_details()
+
+            event.accept()
+
+            return
+
+        super().mousePressEvent(event)
 
     def scroll_inventory(self, step: int) -> None:
         """Fait défiler la liste d'objets de `step` lignes (borné)."""
@@ -947,9 +1053,13 @@ class Game(QMainWindow):
         super().wheelEvent(event)
 
     def draw_inventory(self, painter: QPainter) -> None:
-        """Panneau d'inventaire : argent puis objets (avec défilement)."""
+        """Panneau d'inventaire : argent puis objets (avec défilement).
+
+        Liste simple (nom et quantité) ; le bouton « Voir les détails »
+        ajoute rareté, niveau, matériau, durabilité et enchantements."""
 
         if not self.inventory_open:
+            self.inventory_details_rect = QRectF()
             return
 
         x, y, w, h = 620, 60, 360, 540
@@ -961,6 +1071,18 @@ class Game(QMainWindow):
         data = self.inventory_data
 
         header = ["Inventaire  (I pour fermer)", ""]
+
+        # Bouton « Voir les détails » en haut à droite du panneau
+        self.inventory_details_rect = QRectF(x + w - 156, y + 8, 144, 22)
+
+        painter.setBrush(QBrush(QColor(60, 60, 60)))
+        painter.setPen(QPen(Qt.white, 1))
+        painter.drawRect(self.inventory_details_rect)
+        painter.drawText(
+            self.inventory_details_rect,
+            Qt.AlignCenter,
+            "Masquer les détails" if self.inventory_details else "Voir les détails",
+        )
 
         if data is not None and data.get("ok"):
 
@@ -995,6 +1117,234 @@ class Game(QMainWindow):
                 y + h - 12,
                 f"Flèches / molette : défiler   ({start + 1}-{shown_to} / {len(body)})",
             )
+
+    # =============================================================
+    # STATS DU PERSONNAGE (HUD en haut a gauche)
+    # =============================================================
+
+    # Actions réussies (par type de réponse) qui peuvent changer les stats :
+    # équiper / retirer un objet, améliorer (argent ou niveau), et vendre,
+    # retirer de la vente ou acheter (un objet équipé quitte l'équipement).
+    ACTIONS_QUI_CHANGENT_LES_STATS = {
+        "equip": {"equip", "unequip"},
+        "upgrade": {"money", "level"},
+        "market": {"sell", "cancel_sale", "buy"},
+        "fuse": {"fuse"},
+    }
+
+    @staticmethod
+    def decode_json(payload: bytes) -> dict:
+        """Décode une réponse JSON du serveur ; {} si elle est illisible."""
+
+        try:
+            data = json.loads(payload.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            return {}
+
+        return data if isinstance(data, dict) else {}
+
+    def refresh_stats_if_changed(self, source: str, data: dict) -> None:
+        """Relit les stats seulement si l'action réussie les a modifiées."""
+
+        if data.get("ok") and data.get("action") in self.ACTIONS_QUI_CHANGENT_LES_STATS[source]:
+            self.request_stats()
+
+    def request_stats(self) -> None:
+        """Demande au serveur les stats du personnage (lues dans la base SQL)."""
+
+        try:
+            self.client.send_packet(Packet(PacketType.STATS_REQUEST))
+        except Exception as exc:
+            print("[GAME] Erreur demande stats :", repr(exc))
+
+    def handle_stats(self, payload: bytes) -> None:
+
+        try:
+            data = json.loads(payload.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            return
+
+        nouvelles = data if data.get("ok") else None
+
+        # Rien n'a changé : pas de mise à jour ni de redessin.
+        if nouvelles == self.stats_data:
+            return
+
+        self.stats_data = nouvelles
+
+        self.update()
+
+    def _draw_bar(
+        self,
+        painter: QPainter,
+        x: int,
+        y: int,
+        w: int,
+        label: str,
+        value: float,
+        maximum: float,
+        color: QColor,
+    ) -> None:
+
+        ratio = 0.0 if maximum <= 0 else max(0.0, min(1.0, value / maximum))
+
+        painter.setPen(QPen(Qt.white, 1))
+        painter.setBrush(QBrush(QColor(40, 40, 40)))
+        painter.drawRect(x, y, w, 16)
+
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(QBrush(color))
+        painter.drawRect(x + 1, y + 1, int((w - 2) * ratio), 14)
+
+        painter.setPen(QPen(Qt.white))
+        painter.drawText(
+            x + 4, y + 13, f"{label} {value:.0f}/{maximum:.0f}"
+        )
+
+    def debug_lines(self) -> list[str]:
+        """Informations de développement (panneau de la touche P)."""
+
+        local_id = self.get_local_player_id()
+
+        return [
+            f"Joueurs distants : {len(self.remote_players)}",
+            "UUID local : " + ("inconnu" if local_id is None else str(local_id)[:8]),
+            f"Position : {self.player_x}, {self.player_y}, {self.player_z}",
+        ]
+
+    def stats_lines(self) -> list[str]:
+        """Toutes les stats du personnage (panneau de la touche P)."""
+
+        d = self.stats_data
+
+        if d is None:
+            return ["Chargement..."]
+
+        lines = [
+            f"FOR {d['FOR']:.0f}   DEX {d['DEX']:.0f}   CON {d['CON']:.0f}",
+            f"INT {d['INT']:.0f}   SAG {d['SAG']:.0f}   CHA {d['CHA']:.0f}",
+            f"DEF {d['DEF']:.0f}   Vitesse {d['vitesse']:.0f}",
+            f"Contact {d['att_contact']:.0f}   Distance {d['att_distance']:.0f}",
+            f"Magie {d['att_magique']:.0f}   Explosif {d['att_explosive']:.0f}",
+            f"Portee {d['portee']:.0f}   Precision {d['precision']:.1f}",
+            f"Crit {d['taux_critique']:.1f}%  (+{d['critique']:.0f}% degats)",
+            f"Res elem {d['res_elements']:.1f}   Res poison {d['res_poisons']:.1f}",
+        ]
+
+        if d.get("affixs"):
+            lines.append("Affixs : " + ", ".join(d["affixs"]))
+
+        return lines
+
+    def draw_stats_hud(self, painter: QPainter) -> None:
+        """Panneau en haut a gauche : nom, vie, mana et faim (les autres
+        stats s'affichent avec la touche P)."""
+
+        d = self.stats_data
+
+        x, y, w = 10, 10, 230
+
+        if d is None:
+            return
+
+        h = 26 + 3 * 22 + 8
+
+        painter.setBrush(QBrush(QColor(0, 0, 0, 190)))
+        painter.setPen(QPen(Qt.white, 1))
+        painter.drawRect(x, y, w, h)
+
+        painter.setPen(QPen(Qt.white))
+        painter.drawText(
+            x + 8, y + 18,
+            f"{d['nom']} - {d['classe']}  niv {d['niv']}",
+        )
+
+        by = y + 26
+        self._draw_bar(painter, x + 8, by, w - 16, "HP", d["hp"], d["hp_max"], QColor(200, 40, 40))
+        self._draw_bar(painter, x + 8, by + 22, w - 16, "MP", d["mp"], d["mp_max"], QColor(50, 90, 220))
+        self._draw_bar(painter, x + 8, by + 44, w - 16, "Faim", d["bouff"], d["bouff_max"], QColor(210, 150, 40))
+
+    def toggle_stats(self) -> None:
+        """Affiche ou masque toutes les stats (touche P)."""
+
+        self.stats_open = not self.stats_open
+
+        self.update()
+
+    def draw_stats_panel(self, painter: QPainter) -> None:
+        """Panneau des stats complètes, sous le HUD (touche P)."""
+
+        if not self.stats_open:
+            return
+
+        lines = self.stats_lines()
+        debug = self.debug_lines()
+        portes = (self.stats_data or {}).get("equipement") or []
+
+        x, y, w = 10, 120, 340
+
+        # Hauteur : titre, stats, objets portés (une barre chacun), debug.
+        h = 30 + 18 * len(lines) + 8
+        if portes:
+            h += 12 + 22 + 22 * len(portes)
+        h += 12 + 18 * len(debug)
+
+        painter.setBrush(QBrush(QColor(0, 0, 0, 215)))
+        painter.setPen(QPen(Qt.white, 1))
+        painter.drawRect(x, y, w, h)
+
+        painter.setPen(QPen(Qt.white))
+        painter.drawText(x + 8, y + 20, "Stats  (P pour fermer)")
+
+        cursor = y + 42
+
+        for line in lines:
+            painter.drawText(x + 8, cursor, line)
+            cursor += 18
+
+        # Durabilité de chaque objet porté, sous forme de barre.
+        if portes:
+            cursor += 12
+            painter.setPen(QPen(Qt.white))
+            painter.drawText(x + 8, cursor, "Équipement porté (durabilité) :")
+            cursor += 8
+
+            for objet in portes:
+                self._draw_bar(
+                    painter,
+                    x + 8,
+                    cursor,
+                    w - 16,
+                    f"{objet.get('emplacement_nom', '?')} - {objet.get('nom', '?')}",
+                    objet.get("durabilite", 0),
+                    objet.get("durabilite_max", 0),
+                    self.couleur_durabilite(
+                        objet.get("durabilite", 0), objet.get("durabilite_max", 0)
+                    ),
+                )
+                cursor += 22
+
+        cursor += 12
+        painter.setPen(QPen(Qt.white))
+
+        for line in debug:
+            painter.drawText(x + 8, cursor, line)
+            cursor += 18
+
+    @staticmethod
+    def couleur_durabilite(durabilite: float, maximum: float) -> QColor:
+        """Vert tant que l'objet est en bon état, orange puis rouge quand il
+        s'use."""
+
+        ratio = 0.0 if maximum <= 0 else durabilite / maximum
+
+        if ratio > 0.5:
+            return QColor(60, 170, 70)
+
+        if ratio > 0.25:
+            return QColor(210, 150, 40)
+
+        return QColor(200, 40, 40)
 
     def handle_treasure_reward(self, payload: bytes) -> None:
         """Affiche le contenu du coffre gagné (envoyé par le serveur)."""
@@ -1072,15 +1422,7 @@ class Game(QMainWindow):
                 )
             )
 
-        # Infos
-        local_id = self.get_local_player_id()
-
         painter.setPen(QPen(Qt.white))
-        painter.drawText(
-            10,
-            100,
-            f"Clé : {'oui' if self.key_holder == local_id and local_id else 'non'}",
-        )
 
         if self.message_frames > 0:
             for index, line in enumerate(self.message.split("\n")):
@@ -1141,15 +1483,170 @@ class Game(QMainWindow):
         if self.market_dialog is None:
             return
 
-        try:
-            data = json.loads(payload.decode("utf-8"))
-        except (ValueError, UnicodeDecodeError):
-            data = {"ok": False, "message": "Réponse illisible"}
+        data = self.decode_json(payload) or {"ok": False, "message": "Réponse illisible"}
 
-        if not isinstance(data, dict):
-            data = {"ok": False, "message": "Réponse illisible"}
+        self.refresh_stats_if_changed("market", data)
 
         self.market_dialog.handle_response(data)
+
+    # =============================================================
+    # AMÉLIORATION DES OBJETS (touche U)
+    # =============================================================
+
+    def open_upgrade(self) -> None:
+        """Ouvre la fenêtre d'amélioration des armes et équipements."""
+
+        if self.upgrade_dialog is not None:
+            return
+
+        # Évite deux panneaux superposés
+        if self.inventory_open:
+            self.toggle_inventory()
+
+        self.keys.clear()
+
+        dialog = UpgradeDialog(self.send_upgrade_request, self)
+
+        dialog.finished.connect(self.on_upgrade_closed)
+
+        self.upgrade_dialog = dialog
+
+        dialog.show()
+        dialog.demander_donnees_initiales()
+
+    def on_upgrade_closed(self, _result: int = 0) -> None:
+
+        self.upgrade_dialog = None
+
+        self.keys.clear()
+
+        self.setFocus()
+
+    def send_upgrade_request(self, request: dict) -> None:
+        """Envoie une requête d'amélioration (JSON) au serveur."""
+
+        self.client.send_packet(
+            Packet(
+                PacketType.UPGRADE_REQUEST,
+                json.dumps(request).encode("utf-8"),
+            )
+        )
+
+    def handle_upgrade_response(self, payload: bytes) -> None:
+        """Remet la réponse du serveur à la fenêtre d'amélioration."""
+
+        data = self.decode_json(payload) or {"ok": False, "message": "Réponse illisible"}
+
+        self.refresh_stats_if_changed("upgrade", data)
+
+        if self.upgrade_dialog is not None:
+            self.upgrade_dialog.handle_response(data)
+
+    # =============================================================
+    # ÉQUIPEMENT DES OBJETS (touche E)
+    # =============================================================
+
+    def open_equip(self) -> None:
+        """Ouvre la fenêtre d'équipement."""
+
+        if self.equip_dialog is not None:
+            return
+
+        # Évite deux panneaux superposés
+        if self.inventory_open:
+            self.toggle_inventory()
+
+        self.keys.clear()
+
+        dialog = EquipDialog(self.send_equip_request, self)
+
+        dialog.finished.connect(self.on_equip_closed)
+
+        self.equip_dialog = dialog
+
+        dialog.show()
+        dialog.demander_donnees_initiales()
+
+    def on_equip_closed(self, _result: int = 0) -> None:
+
+        self.equip_dialog = None
+
+        self.keys.clear()
+
+        self.setFocus()
+
+    def send_equip_request(self, request: dict) -> None:
+        """Envoie une requête d'équipement (JSON) au serveur."""
+
+        self.client.send_packet(
+            Packet(
+                PacketType.EQUIP_REQUEST,
+                json.dumps(request).encode("utf-8"),
+            )
+        )
+
+    def handle_equip_response(self, payload: bytes) -> None:
+        """Remet la réponse du serveur à la fenêtre d'équipement."""
+
+        data = self.decode_json(payload) or {"ok": False, "message": "Réponse illisible"}
+
+        self.refresh_stats_if_changed("equip", data)
+
+        if self.equip_dialog is not None:
+            self.equip_dialog.handle_response(data)
+
+    # =============================================================
+    # FUSION D'OBJETS (touche F)
+    # =============================================================
+
+    def open_fuse(self) -> None:
+        """Ouvre la fenêtre de fusion de deux armes ou équipements."""
+
+        if self.fuse_dialog is not None:
+            return
+
+        # Évite deux panneaux superposés
+        if self.inventory_open:
+            self.toggle_inventory()
+
+        self.keys.clear()
+
+        dialog = FuseDialog(self.send_fuse_request, self)
+
+        dialog.finished.connect(self.on_fuse_closed)
+
+        self.fuse_dialog = dialog
+
+        dialog.show()
+        dialog.demander_donnees_initiales()
+
+    def on_fuse_closed(self, _result: int = 0) -> None:
+
+        self.fuse_dialog = None
+
+        self.keys.clear()
+
+        self.setFocus()
+
+    def send_fuse_request(self, request: dict) -> None:
+        """Envoie une requête de fusion (JSON) au serveur."""
+
+        self.client.send_packet(
+            Packet(
+                PacketType.FUSE_REQUEST,
+                json.dumps(request).encode("utf-8"),
+            )
+        )
+
+    def handle_fuse_response(self, payload: bytes) -> None:
+        """Remet la réponse du serveur à la fenêtre de fusion."""
+
+        data = self.decode_json(payload) or {"ok": False, "message": "Réponse illisible"}
+
+        self.refresh_stats_if_changed("fuse", data)
+
+        if self.fuse_dialog is not None:
+            self.fuse_dialog.handle_response(data)
 
     # =============================================================
     # ENVOI MOVE
@@ -1217,13 +1714,37 @@ class Game(QMainWindow):
             self.open_market()
             return
 
+        # U : ouvre l'amélioration des objets
+        if event.key() == Qt.Key.Key_U:
+            self.open_upgrade()
+            return
+
+        # E : ouvre l'équipement
+        if event.key() == Qt.Key.Key_E:
+            self.open_equip()
+            return
+
+        # F : ouvre la fusion d'objets
+        if event.key() == Qt.Key.Key_F:
+            self.open_fuse()
+            return
+
         # I : ouvre / ferme l'inventaire (Échap le ferme aussi)
         if event.key() == Qt.Key.Key_I:
             self.toggle_inventory()
             return
 
+        # P : affiche / masque toutes les stats
+        if event.key() == Qt.Key.Key_P:
+            self.toggle_stats()
+            return
+
         if event.key() == Qt.Key.Key_Escape and self.inventory_open:
             self.toggle_inventory()
+            return
+
+        if event.key() == Qt.Key.Key_Escape and self.stats_open:
+            self.toggle_stats()
             return
 
         self.keys.add(
@@ -1329,11 +1850,13 @@ class Game(QMainWindow):
             painter
         )
 
-        # ---------------------------------------------------------
-        # INFORMATIONS DEBUG
-        # ---------------------------------------------------------
+        # Seuls la vie, le mana et la faim restent affichés en permanence ;
+        # le reste (stats, position...) est dans le panneau de la touche P.
+        self.draw_stats_hud(
+            painter
+        )
 
-        self.draw_debug_info(
+        self.draw_stats_panel(
             painter
         )
 
@@ -1396,14 +1919,6 @@ class Game(QMainWindow):
             ),
         )
 
-        painter.drawText(
-            10,
-            80,
-            (
-                "Contrôles : "
-                "ZQSD / WASD, I = inventaire"
-            ),
-        )
 
     # =============================================================
     # JOUEUR LOCAL

@@ -4,6 +4,8 @@ use sqlx::SqlitePool;
 use std::collections::HashMap;
 use uuid::Uuid;
 
+use crate::gameplay::amelioration::{self, Categorie, Materiau};
+use crate::gameplay::equipement::Emplacement;
 use crate::gameplay::objets::{
     AjouterRetirer,
     Arme,
@@ -159,7 +161,9 @@ enum Ecriture {
     },
     Unique {
         objet_id: i64,
-        equipment_type: &'static str,
+        categorie: Categorie,
+        emplacement: Emplacement,
+        materiau: Materiau,
         marque: Marque,
         /// Crée la variante de marché à l'obtention (armes et équipements).
         variante: bool,
@@ -215,6 +219,8 @@ struct EquipmentRow {
     defense: i64,
     durability: i64,
     durability_max: i64,
+    niveau: i64,
+    materiau: String,
 }
 
 #[derive(sqlx::FromRow)]
@@ -317,7 +323,9 @@ impl Inventaire {
                     eq.attack,
                     eq.defense,
                     eq.durability,
-                    eq.durability_max
+                    eq.durability_max,
+                    eq.niveau,
+                    eq.materiau
                 FROM equipment eq
                 JOIN stuff s ON s.stuff_id = eq.stuff_id
                 WHERE s.account_id = ?
@@ -482,17 +490,29 @@ impl Inventaire {
                     .get(&row.stuff_id)
                     .ok_or_else(|| manquant("Équipement"))?;
 
+                let niveau = u32::try_from(eq.niveau).unwrap_or(1);
+
                 if eq.equipment_type == "weapon" {
-                    ObjetInventaire::Arme(Arme::new(
+                    let mut arme = Arme::new(
                         &row.nom,
                         image,
                         quantite,
-                        1,
+                        niveau,
                         u32::try_from(eq.durability).unwrap_or(0),
                         i32::try_from(eq.attack).unwrap_or(0),
                         Vec::new(),
                         rarete,
-                    ))
+                    );
+
+                    // `Arme::new` prend la durabilité courante pour le
+                    // maximum : on remet le vrai maximum.
+                    let maximum = u32::try_from(eq.durability_max).unwrap_or(0);
+                    arme.durabilite_max = maximum;
+                    arme.equipement.durabilite_max = maximum;
+                    arme.equipement.durabilite = arme.durabilite;
+                    arme.equipement.materiau = Some(eq.materiau.clone());
+
+                    ObjetInventaire::Arme(arme)
                 } else {
                     let enchantements = equipment_enchants
                         .get(&eq.equipment_id)
@@ -522,13 +542,14 @@ impl Inventaire {
                         &row.nom,
                         image,
                         quantite,
-                        1,
+                        niveau,
                         i32::try_from(eq.defense).unwrap_or(0),
                         enchantements,
                         rarete,
                         durability_max,
                     );
                     equipement.durabilite = durability;
+                    equipement.materiau = Some(eq.materiau.clone());
                     ObjetInventaire::Equipement(equipement)
                 }
             }
@@ -817,12 +838,41 @@ impl Inventaire {
             // ÉQUIPEMENT / ARME : 1 ligne par exemplaire
             // ------------------------------------------------
             "equipment" | "armes" => {
-                let equipment_type = if type_objet == "armes" {
-                    "weapon"
-                } else {
-                    // Valeur utilisée par enchantment_types dans les migrations.
-                    "armure"
+                // Catégorie et matériau du catalogue (`objet_equipement`) ;
+                // à défaut : arme de contact / équipement en bois.
+                let definition: Option<(String, String, Option<String>)> = sqlx::query_as(
+                    "SELECT categorie, materiau, emplacement FROM objet_equipement WHERE objet_id = ?",
+                )
+                .bind(objet_id)
+                .fetch_optional(&self.pool)
+                .await?;
+
+                let (categorie, materiau, emplacement_catalogue) = match definition {
+                    Some((categorie, materiau, emplacement)) => (
+                        Categorie::depuis_label(&categorie)
+                            .unwrap_or_else(|| Categorie::par_defaut(&type_objet)),
+                        Materiau::depuis_label(&materiau).unwrap_or(Materiau::Bois),
+                        emplacement,
+                    ),
+                    None => (Categorie::par_defaut(&type_objet), Materiau::Bois, None),
                 };
+
+                // Casque, plastron, jambières, bottes, anneau ou arme : il
+                // décide de l'objet « amélioration » à consommer.
+                let emplacement = Emplacement::pour(
+                    categorie,
+                    emplacement_catalogue.as_deref(),
+                    nom,
+                )
+                .ok_or_else(|| {
+                    sqlx::Error::Protocol(
+                        format!(
+                            "Emplacement inconnu pour « {nom} » : renseigner \
+                             objet_equipement.emplacement (casque, plastron, jambieres, bottes)"
+                        )
+                        .into(),
+                    )
+                })?;
 
                 // Armes et équipements ont une variante (rareté + rang).
                 let variante = variantes::type_a_variante(&type_objet);
@@ -830,7 +880,9 @@ impl Inventaire {
                 Ok((0..quantite)
                     .map(|_| Ecriture::Unique {
                         objet_id,
-                        equipment_type,
+                        categorie,
+                        emplacement,
+                        materiau,
                         marque: marque.clone(),
                         variante,
                     })
@@ -1048,20 +1100,25 @@ impl Inventaire {
             // ------------------------------------------------
             Ecriture::Unique {
                 objet_id,
-                equipment_type,
+                categorie,
+                emplacement,
+                materiau,
                 marque,
                 variante,
             } => {
+                let equipment_type = categorie.equipment_type();
+
                 let stack_key = format!("unique:{}", Uuid::new_v4());
 
                 // Stats selon le rank ET la rareté :
                 // 10 x mult(rank) x mult(rareté) (attaque pour une arme,
-                // défense pour une armure), 100 x les mêmes multiplicateurs
-                // pour la durabilité. Sans rank ni rareté : 0 / 0 / 100.
+                // défense pour une armure). Durabilité : 500 x rank x rareté
+                // x matériau, jamais en dessous de 500. Niveau 1.
                 let stats = StatsEquipement::calculer(
                     marque.rarete.as_deref().and_then(Rarete::depuis_label),
                     marque.rang.as_deref().and_then(Rank::depuis_label),
-                    *equipment_type == "weapon",
+                    categorie.est_arme(),
+                    Some(*materiau),
                 );
                 let (attack, defense, durability) =
                     (stats.attaque, stats.defense, stats.durabilite);
@@ -1088,7 +1145,14 @@ impl Inventaire {
                 .fetch_one(&mut **tx)
                 .await?;
 
-                sqlx::query(
+                // Plus l'objet est rare, plus il porte de stats bonus
+                // différentes (aucune pour un objet Commun).
+                let bonus = amelioration::tirer_stats_bonus(
+                    *categorie,
+                    marque.rarete.as_deref().and_then(Rarete::depuis_label),
+                );
+
+                let equipment_id: i64 = sqlx::query_scalar(
                     r#"
                     INSERT INTO equipment (
                         stuff_id,
@@ -1096,9 +1160,15 @@ impl Inventaire {
                         attack,
                         defense,
                         durability,
-                        durability_max
+                        durability_max,
+                        categorie,
+                        materiau,
+                        niveau,
+                        emplacement,
+                        stats_base
                     )
-                    VALUES (?, ?, ?, ?, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
+                    RETURNING equipment_id
                     "#,
                 )
                 .bind(stuff_id)
@@ -1107,7 +1177,26 @@ impl Inventaire {
                 .bind(defense)
                 .bind(durability)
                 .bind(durability)
-                .execute(&mut **tx)
+                .bind(categorie.label())
+                .bind(materiau.label())
+                .bind(emplacement.label())
+                .bind(amelioration::stats_base_total(
+                    *categorie,
+                    if categorie.est_arme() { attack } else { defense },
+                    bonus.len(),
+                ))
+                .fetch_one(&mut **tx)
+                .await?;
+
+                // Stats de départ : chaque stat principale de la catégorie
+                // démarre à la stat de base de l'exemplaire (rank x rareté).
+                amelioration::initialiser_stats_tx(
+                    tx,
+                    equipment_id,
+                    *categorie,
+                    if categorie.est_arme() { attack } else { defense },
+                    &bonus,
+                )
                 .await?;
 
                 // Variante de marché créée à l'obtention (arme ou équipement

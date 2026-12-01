@@ -50,6 +50,29 @@ pub enum PacketType {
     /// Réponse du marché (serveur -> client), JSON UTF-8.
     MarketResponse = 29,
 
+    /// Demande des stats du personnage (client -> serveur, vide).
+    StatsRequest = 30,
+    /// Stats du personnage (serveur -> client), JSON UTF-8.
+    StatsResponse = 31,
+
+    /// Requête d'amélioration d'un objet (client -> serveur), JSON UTF-8.
+    /// Voir `network/amelioration_api.rs` pour les actions.
+    UpgradeRequest = 32,
+    /// Réponse d'amélioration (serveur -> client), JSON UTF-8.
+    UpgradeResponse = 33,
+
+    /// Requête d'équipement d'un objet (client -> serveur), JSON UTF-8.
+    /// Voir `network/equipement_api.rs` pour les actions.
+    EquipRequest = 34,
+    /// Réponse d'équipement (serveur -> client), JSON UTF-8.
+    EquipResponse = 35,
+
+    /// Requête de fusion de deux objets (client -> serveur), JSON UTF-8.
+    /// Voir `network/fusion_api.rs` pour les actions.
+    FuseRequest = 36,
+    /// Réponse de fusion (serveur -> client), JSON UTF-8.
+    FuseResponse = 37,
+
 }
 #[derive(Debug, Clone, Copy)]
 pub enum BanType {
@@ -111,6 +134,14 @@ impl PacketType {
             27 => Some(PacketType::InventoryResponse),
             28 => Some(PacketType::MarketRequest),
             29 => Some(PacketType::MarketResponse),
+            30 => Some(PacketType::StatsRequest),
+            31 => Some(PacketType::StatsResponse),
+            32 => Some(PacketType::UpgradeRequest),
+            33 => Some(PacketType::UpgradeResponse),
+            34 => Some(PacketType::EquipRequest),
+            35 => Some(PacketType::EquipResponse),
+            36 => Some(PacketType::FuseRequest),
+            37 => Some(PacketType::FuseResponse),
 
 
             _ => None,
@@ -289,7 +320,15 @@ mod tests {
     #[test]
     fn test_packet_type_from_u16_invalid_values() {
         assert_eq!(PacketType::from_u16(0), None);
-        assert_eq!(PacketType::from_u16(30), None);
+        assert_eq!(PacketType::from_u16(30), Some(PacketType::StatsRequest));
+        assert_eq!(PacketType::from_u16(31), Some(PacketType::StatsResponse));
+        assert_eq!(PacketType::from_u16(32), Some(PacketType::UpgradeRequest));
+        assert_eq!(PacketType::from_u16(33), Some(PacketType::UpgradeResponse));
+        assert_eq!(PacketType::from_u16(34), Some(PacketType::EquipRequest));
+        assert_eq!(PacketType::from_u16(35), Some(PacketType::EquipResponse));
+        assert_eq!(PacketType::from_u16(36), Some(PacketType::FuseRequest));
+        assert_eq!(PacketType::from_u16(37), Some(PacketType::FuseResponse));
+        assert_eq!(PacketType::from_u16(38), None);
         assert_eq!(PacketType::from_u16(100), None);
         assert_eq!(PacketType::from_u16(999), None);
         assert_eq!(PacketType::from_u16(u16::MAX), None);
@@ -544,6 +583,14 @@ mod tests {
             (27u16, PacketType::InventoryResponse),
             (28u16, PacketType::MarketRequest),
             (29u16, PacketType::MarketResponse),
+            (30u16, PacketType::StatsRequest),
+            (31u16, PacketType::StatsResponse),
+            (32u16, PacketType::UpgradeRequest),
+            (33u16, PacketType::UpgradeResponse),
+            (34u16, PacketType::EquipRequest),
+            (35u16, PacketType::EquipResponse),
+            (36u16, PacketType::FuseRequest),
+            (37u16, PacketType::FuseResponse),
 
 
         ];
@@ -565,7 +612,7 @@ mod tests {
 
     #[test]
 fn test_parse_body_unknown_type_boundary_cases() {
-    let unknown_ids = [0u16, 30u16, 999u16, u16::MAX];
+    let unknown_ids = [0u16, 38u16, 999u16, u16::MAX];
 
     for unknown_id in unknown_ids {
         let body = unknown_id.to_be_bytes();
