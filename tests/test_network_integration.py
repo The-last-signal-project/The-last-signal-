@@ -1,9 +1,7 @@
 import socket
 import struct
 import threading
-import time
 import uuid
-import pytest
 
 from client_python.client import Client
 from client_python.packet import Packet, PacketType
@@ -30,6 +28,8 @@ class MockRustServer:
         self.client_sock = None
         self.session_uuid = uuid.uuid4()
         self.received_packets = []
+        self.ping_received = threading.Event()
+        self.deco_received = threading.Event()
 
     def start(self):
         self.running = True
@@ -50,7 +50,7 @@ class MockRustServer:
             self.server_sock.settimeout(3.0)
             client_sock, _ = self.server_sock.accept()
             self.client_sock = client_sock
-            client_sock.settimeout(3.0)
+            client_sock.settimeout(15.0)
 
             # 1. Server sends initial SESSION packet (16 bytes UUID)
             session_pkt = SessionPacket(self.session_uuid)
@@ -71,6 +71,7 @@ class MockRustServer:
                 self.received_packets.append((ptype, payload))
 
                 if ptype == PacketType.PING:
+                    self.ping_received.set()
                     # Rust server responds with PING and payload "PONG"
                     pong_pkt = Packet(PacketType.PING, b"PONG")
                     client_sock.sendall(pong_pkt.encode())
@@ -81,6 +82,7 @@ class MockRustServer:
                     client_sock.sendall(chat_response.encode())
 
                 elif ptype == PacketType.DECO:
+                    self.deco_received.set()
                     break
 
         except (socket.timeout, OSError):
@@ -117,7 +119,8 @@ class TestClientServerNetworkIntegration:
             assert client.connected is True
             assert client.session_id == server.session_uuid
 
-            client.socket.close()
+            if client.socket:
+                client.socket.close()
             client.connected = False
         finally:
             server.stop()
@@ -133,16 +136,18 @@ class TestClientServerNetworkIntegration:
             ping = PingPacket()
             client.send_packet(ping)
 
-            # Server receives PING
-            time.sleep(0.05)
+            # Wait for server to receive PING
+            assert server.ping_received.wait(timeout=2.0)
             assert any(p[0] == PacketType.PING for p in server.received_packets)
 
-            # Client receives PING packet response
+            # Client receives PING packet with PONG payload
             response = client.receive_packet()
             assert response is not None
             assert response.packet_type == PacketType.PING
+            assert response.payload == b"PONG"
 
-            client.socket.close()
+            if client.socket:
+                client.socket.close()
             client.connected = False
         finally:
             server.stop()
@@ -163,7 +168,8 @@ class TestClientServerNetworkIntegration:
             assert response.packet_type == PacketType.CHAT
             assert response.message == msg
 
-            client.socket.close()
+            if client.socket:
+                client.socket.close()
             client.connected = False
         finally:
             server.stop()
@@ -176,9 +182,9 @@ class TestClientServerNetworkIntegration:
             client.connect()
             assert client.connected is True
 
-            # Closing socket and verifying clean state
-            client.socket.close()
-            client.connected = False
+            # Exercise the client's actual disconnect flow (sends DECO and closes socket)
+            client.disconnect("test complete")
+            assert server.deco_received.wait(timeout=2.0)
             assert client.connected is False
         finally:
             server.stop()
