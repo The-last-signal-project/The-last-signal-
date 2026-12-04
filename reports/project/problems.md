@@ -1,14 +1,14 @@
 # Documentation Problems
 
-Generated: 2026-12-04 13:28:53
+Generated: 2026-12-04 13:40:14
 
 ## Summary
 
 |Type|Count|
 |---|---:|
 |Errors|473|
-|Warnings|8565|
-|**Total**|**9043**|
+|Warnings|8572|
+|**Total**|**9050**|
 
 ---
 
@@ -23151,7 +23151,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/adler2/CHANGELOG.md:8 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/adler2/CHANGELOG.md:8 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -25737,122 +25737,107 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:26 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:41 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:33 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:57 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:43 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:64 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:49 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:74 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:60 titre très long (88 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:80 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:75 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:91 titre très long (88 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:103 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:106 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:124 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:134 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:144 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:155 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:163 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:175 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:173 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:194 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:196 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:204 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:210 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:227 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:228 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:241 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:242 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:259 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:249 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:273 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:256 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:280 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:263 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:287 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:279 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:294 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:285 titre très long (87 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:310 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:291 titre très long (89 caractères).
-
-## Warning
-
-- **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:300 titre très long (89 caractères).
-
-## Warning
-
-- **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:308 titre très long (89 caractères).
-
-## Warning
-
-- **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:314 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:316 titre très long (87 caractères).
 
 ## Warning
 
@@ -25862,37 +25847,37 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:328 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:331 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:337 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:339 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:343 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:345 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:349 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:353 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:360 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:359 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:366 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:368 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:373 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:374 titre très long (89 caractères).
 
 ## Warning
 
@@ -25902,67 +25887,67 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:388 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:391 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:395 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:397 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:401 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:404 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:410 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:411 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:417 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:419 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:424 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:426 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:433 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:432 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:439 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:441 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:445 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:448 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:451 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:455 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:458 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:464 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:466 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:470 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:472 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:476 titre très long (89 caractères).
 
 ## Warning
 
@@ -25972,52 +25957,57 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:492 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:489 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:501 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:497 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:512 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:503 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:518 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:513 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:526 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:523 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:537 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:532 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:551 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:543 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:562 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:549 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:571 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:557 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:584 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:568 titre très long (89 caractères).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:582 titre très long (89 caractères).
 
 ## Warning
 
@@ -26027,52 +26017,42 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:599 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:602 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:605 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:615 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:612 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:624 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:620 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:630 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:628 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:636 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:634 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:643 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:640 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:651 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:646 titre très long (89 caractères).
-
-## Warning
-
-- **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:652 titre très long (89 caractères).
-
-## Warning
-
-- **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:658 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:659 titre très long (89 caractères).
 
 ## Warning
 
@@ -26087,22 +26067,32 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:680 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:677 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:691 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:683 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:706 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:689 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:714 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:696 titre très long (89 caractères).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:702 titre très long (89 caractères).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:711 titre très long (89 caractères).
 
 ## Warning
 
@@ -26112,107 +26102,97 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:728 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:737 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:735 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:745 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:745 titre très long (88 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:753 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:753 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:759 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:761 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:766 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:772 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:776 titre très long (88 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:782 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:784 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:788 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:792 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:794 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:803 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:801 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:813 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:809 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:819 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:823 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:825 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:829 titre très long (87 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:832 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:840 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:840 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:847 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:854 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:853 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:860 titre très long (87 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:861 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:871 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:867 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:878 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:873 titre très long (89 caractères).
-
-## Warning
-
-- **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:880 titre très long (89 caractères).
-
-## Warning
-
-- **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:886 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:884 titre très long (89 caractères).
 
 ## Warning
 
@@ -26247,52 +26227,47 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:931 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:929 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:937 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:935 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:943 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:942 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:949 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:948 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:955 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:954 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:961 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:962 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:966 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:968 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:971 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:974 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:976 titre très long (89 caractères).
-
-## Warning
-
-- **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:981 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:980 titre très long (89 caractères).
 
 ## Warning
 
@@ -26302,102 +26277,132 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:991 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:992 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:996 titre très long (89 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:997 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1002 titre très long (88 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1002 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1007 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1007 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1012 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1012 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1017 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1017 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1022 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1022 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1027 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1027 titre très long (89 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1032 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1033 titre très long (88 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1037 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1038 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1045 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1043 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1050 titre très long (86 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1048 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1055 titre très long (88 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1053 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1060 titre très long (92 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1058 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1069 titre très long (92 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1063 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1078 titre très long (92 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1068 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1083 titre très long (92 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1076 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1088 titre très long (92 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1081 titre très long (86 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1094 titre très long (92 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1086 titre très long (88 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1099 titre très long (91 caractères).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1091 titre très long (92 caractères).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1100 titre très long (92 caractères).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1109 titre très long (92 caractères).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1114 titre très long (92 caractères).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1119 titre très long (92 caractères).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1125 titre très long (92 caractères).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1130 titre très long (91 caractères).
 
 ## Warning
 
@@ -26407,42 +26412,32 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:16 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:18 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:9).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:28 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:22 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:35 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:43 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:39 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:47 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:45 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:53 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:51 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
-
-## Warning
-
-- **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:55 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
-
-## Warning
-
-- **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:62 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:59 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -26452,762 +26447,792 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:71 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:70 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:77 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:76 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:85 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:82 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:95 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:86 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:105 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:93 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:109 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:97 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:117 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:102 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:126 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:108 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:132 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:116 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:137 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:126 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:146 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:136 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:153 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:140 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:158 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:148 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:165 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:157 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:169 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:163 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:175 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:168 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:179 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:177 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:186 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:184 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:192 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:189 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:198 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:196 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:203 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:200 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:212 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:206 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:217 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:210 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:230 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:217 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:234 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:223 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:238 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:229 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:244 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:234 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:251 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:243 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:258 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:248 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:265 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:261 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:270 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:265 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:281 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:269 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:287 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:275 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:293 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:282 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:302 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:289 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:310 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:296 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:316 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:301 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:324 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:312 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:330 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:318 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:339 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:324 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:345 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:333 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:351 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:341 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:355 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:347 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:362 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:355 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:368 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:361 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:375 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:370 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:382 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:376 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:390 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:382 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:397 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:386 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:403 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:393 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:412 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:399 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:419 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:406 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:426 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:413 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:435 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:421 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:441 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:428 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:447 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:434 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:453 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:443 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:460 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:450 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:468 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:457 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:474 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:466 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:484 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:472 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:494 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:478 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:503 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:484 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:514 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:491 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:520 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:499 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:528 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:505 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:539 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:515 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:544 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:525 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:553 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:534 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:557 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:545 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:564 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:551 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:573 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:559 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:577 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:570 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:586 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:575 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:595 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:584 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:601 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:588 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:607 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:595 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:614 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:604 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:622 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:608 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:630 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:617 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:636 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:626 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:642 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:632 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:648 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:638 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:654 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:645 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:660 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:653 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:667 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:661 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:673 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:667 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:682 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:673 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:693 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:679 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:697 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:685 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:708 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:691 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:716 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:698 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:724 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:704 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:730 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:713 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:737 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:724 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:747 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:728 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:755 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:739 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:763 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:747 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:774 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:755 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:784 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:761 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:790 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:768 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:796 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:778 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:803 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:786 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:811 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:794 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:825 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:805 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:831 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:815 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:835 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:821 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:842 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:827 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:849 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:834 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:855 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:842 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:863 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:856 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:869 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:862 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:875 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:866 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:882 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:873 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:888 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:880 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:894 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:886 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:900 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:894 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:906 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:900 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:913 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:906 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:919 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:913 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:925 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:919 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:933 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:925 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:939 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:931 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:945 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:937 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:951 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:944 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:957 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:950 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:963 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:956 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:968 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:964 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:973 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:970 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:978 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:976 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:983 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:982 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:988 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:988 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:993 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:994 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:998 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:999 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1004 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1004 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1009 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1009 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1014 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1014 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1019 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1019 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1024 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1024 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1029 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1029 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1034 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1035 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1039 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1040 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1047 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1045 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1052 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1050 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1057 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1055 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1062 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1060 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1071 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1065 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1080 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1070 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1085 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1078 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1090 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1083 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1096 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1088 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/cc/CHANGELOG.md:1101 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1093 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1102 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1111 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1116 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1121 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1127 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/cc/CHANGELOG.md:1132 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ---
 
@@ -29706,12 +29731,12 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:46 titre très long (114 caractères).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:46 titre très long (115 caractères).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:53 titre très long (112 caractères).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:52 titre très long (114 caractères).
 
 ## Warning
 
@@ -29726,7 +29751,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:72 titre très long (112 caractères).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:71 titre très long (112 caractères).
 
 ## Warning
 
@@ -29741,7 +29766,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:91 titre très long (112 caractères).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:90 titre très long (112 caractères).
 
 ## Warning
 
@@ -29752,6 +29777,11 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** titles
 - **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:103 titre très long (112 caractères).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:109 titre très long (112 caractères).
 
 ## Warning
 
@@ -29771,77 +29801,82 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:18 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:18 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:24 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:24 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:30 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:30 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:21).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:36 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:36 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:42 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:42 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:48 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:48 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:55 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:54 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:61 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:61 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:67 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:67 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:74 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:73 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:80 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:80 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:86 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:86 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:93 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:92 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:99 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:99 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:105 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:105 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/find-msvc-tools/CHANGELOG.md:111 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ---
 
@@ -29884,7 +29919,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/flate2/CHANGELOG.md:19 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/flate2/CHANGELOG.md:19 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ---
 
@@ -33240,7 +33275,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/hashbrown/CHANGELOG.md:22 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/hashbrown/CHANGELOG.md:22 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -35697,7 +35732,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/libc/CHANGELOG.md:352 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/libc/CHANGELOG.md:352 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -35907,7 +35942,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/libc/CHANGELOG.md:797 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/libc/CHANGELOG.md:797 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -35947,7 +35982,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/libc/CHANGELOG.md:895 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/libc/CHANGELOG.md:895 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -35972,7 +36007,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/libc/CHANGELOG.md:946 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/libc/CHANGELOG.md:946 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -36002,7 +36037,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/libc/CHANGELOG.md:990 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/libc/CHANGELOG.md:990 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -36032,7 +36067,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/libc/CHANGELOG.md:1035 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/libc/CHANGELOG.md:1035 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -36052,7 +36087,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/libc/CHANGELOG.md:1059 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/libc/CHANGELOG.md:1059 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -36087,7 +36122,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/libc/CHANGELOG.md:1160 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/libc/CHANGELOG.md:1160 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -36097,7 +36132,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/libc/CHANGELOG.md:1197 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/libc/CHANGELOG.md:1197 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -36112,7 +36147,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/libc/CHANGELOG.md:1221 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/libc/CHANGELOG.md:1221 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -36127,7 +36162,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/libc/CHANGELOG.md:1257 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/libc/CHANGELOG.md:1257 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -36152,7 +36187,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/libc/CHANGELOG.md:1313 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/libc/CHANGELOG.md:1313 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -36172,7 +36207,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/libc/CHANGELOG.md:1351 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/libc/CHANGELOG.md:1351 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -36212,7 +36247,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/libc/CHANGELOG.md:1399 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/libc/CHANGELOG.md:1399 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ---
 
@@ -36378,7 +36413,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/log/CHANGELOG.md:14 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/log/CHANGELOG.md:14 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -39907,7 +39942,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/rand/CHANGELOG.md:225 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/rand/CHANGELOG.md:225 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -39927,7 +39962,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/rand/CHANGELOG.md:343 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/rand/CHANGELOG.md:343 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -39942,7 +39977,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/rand/CHANGELOG.md:360 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/rand/CHANGELOG.md:360 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -40047,7 +40082,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/rand/CHANGELOG.md:652 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/rand/CHANGELOG.md:652 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -40510,7 +40545,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/rand_core/CHANGELOG.md:93 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/rand_core/CHANGELOG.md:93 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -40545,7 +40580,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/rand_core/CHANGELOG.md:188 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/rand_core/CHANGELOG.md:188 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
@@ -40555,7 +40590,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/rand_core/CHANGELOG.md:202 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:22).
+- **Message :** server_rust/vendor/rand_core/CHANGELOG.md:202 titre dupliqué (déjà présent dans server_rust/vendor/cc/CHANGELOG.md:35).
 
 ## Warning
 
