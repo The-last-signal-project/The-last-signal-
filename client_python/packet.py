@@ -21,6 +21,26 @@ class PacketType(IntEnum):
     PLAYER_STATE = 15
     PLAYER_REMOVE = 16
     SESSION = 17
+    ACCOUNT_LIST = 18
+    ACCOUNT_LIST_RESPONSE = 19
+    ACCOUNT_CREATE = 20
+    ACCOUNT_SELECT = 21
+    ACCOUNT_RESULT = 22
+    SPAWN = 23
+    ZONE_STATE = 24
+    TREASURE_REWARD = 25
+    INVENTORY_REQUEST = 26
+    INVENTORY_RESPONSE = 27
+    MARKET_REQUEST = 28
+    MARKET_RESPONSE = 29
+    STATS_REQUEST = 30
+    STATS_RESPONSE = 31
+    UPGRADE_REQUEST = 32
+    UPGRADE_RESPONSE = 33
+    EQUIP_REQUEST = 34
+    EQUIP_RESPONSE = 35
+    FUSE_REQUEST = 36
+    FUSE_RESPONSE = 37
 
 
 class Packet:
@@ -86,7 +106,7 @@ class Packet:
 
         if packet_type == PacketType.PING:
             from .packets.ping import PingPacket
-            return PingPacket(payload)
+            return PingPacket()
         if packet_type == PacketType.LOG:
             from .packets.log import LogPacket
             return LogPacket()
@@ -110,6 +130,9 @@ class Packet:
             packet_type,
             payload
         )
+        if packet_type == PacketType.ZONE_STATE:
+            from .packets.zone_state import ZoneStatePacket
+            return ZoneStatePacket.from_payload(payload)
         if packet_type == PacketType.DECO:
             from .packets.Deco import decoPacket
             return decoPacket.from_payload(payload)

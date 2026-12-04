@@ -17,7 +17,7 @@ pub(super) fn compress(state: &mut [u32; 8], blocks: &[[u8; 64]]) {
         let abcd_orig = abcd;
         let efgh_orig = efgh;
 
-        // Load the message block into vectors, assuming little endianness.
+        // Load the message block into vectors as big-endian 32-bit words.
         let [mut s0, mut s1, mut s2, mut s3] = load_block(block);
 
         // Rounds 0 to 3
@@ -86,17 +86,21 @@ pub(super) fn compress(state: &mut [u32; 8], blocks: &[[u8; 64]]) {
 #[inline]
 #[target_feature(enable = "neon")]
 fn rk(i: usize) -> uint32x4_t {
-    let chunk = &crate::consts::K32[i..][..4];
+    let chunk = &crate::consts::SHA256_RK[i..][..4];
     unsafe { vld1q_u32(chunk.as_ptr()) }
 }
 
 #[inline]
 #[target_feature(enable = "neon")]
 fn load_block(block: &[u8; 64]) -> [uint32x4_t; 4] {
+    let (chunks, tail) = block.as_chunks::<16>();
+    assert!(tail.is_empty());
+
     core::array::from_fn(|i| {
-        let chunk = &block[16 * i..][..16];
-        let c = unsafe { vld1q_u8(chunk.as_ptr()) };
-        vreinterpretq_u32_u8(vrev32q_u8(c))
+        let c = unsafe { vld1q_u8(chunks[i].as_ptr()) };
+        #[cfg(target_endian = "little")]
+        let c = vrev32q_u8(c);
+        vreinterpretq_u32_u8(c)
     })
 }
 

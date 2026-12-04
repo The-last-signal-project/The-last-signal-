@@ -3,6 +3,9 @@ pub mod client;
 pub mod server;
 pub mod handler;
 pub mod parser;
-
+pub mod market_api;
+pub mod amelioration_api;
+pub mod equipement_api;
+pub mod fusion_api;
 
 
