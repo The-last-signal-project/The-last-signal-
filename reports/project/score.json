@@ -1,5 +1,5 @@
 {
-    "generated": "2026-12-04T17:13:24.591960",
+    "generated": "2026-12-04T21:01:50.465700",
     "score": 64,
     "status": "Bon",
     "scores": {
@@ -11,7 +11,7 @@
         "rust": 0,
         "organization": 95
     },
-    "problem_count": 9050,
+    "problem_count": 9063,
     "details": {
         "markdown": {
             "score": 45,
@@ -1224,37 +1224,37 @@
                 {
                     "file": "lychee/out.md",
                     "severity": "warning",
-                    "message": "Ligne 44 > 120 caractères.",
+                    "message": "Ligne 39 > 120 caractères.",
                     "module": "markdown"
                 },
                 {
                     "file": "lychee/out.md",
                     "severity": "warning",
-                    "message": "Ligne 73 > 120 caractères.",
+                    "message": "Ligne 63 > 120 caractères.",
+                    "module": "markdown"
+                },
+                {
+                    "file": "lychee/out.md",
+                    "severity": "warning",
+                    "message": "Ligne 64 > 120 caractères.",
+                    "module": "markdown"
+                },
+                {
+                    "file": "lychee/out.md",
+                    "severity": "warning",
+                    "message": "Ligne 68 > 120 caractères.",
+                    "module": "markdown"
+                },
+                {
+                    "file": "lychee/out.md",
+                    "severity": "warning",
+                    "message": "Ligne 72 > 120 caractères.",
                     "module": "markdown"
                 },
                 {
                     "file": "lychee/out.md",
                     "severity": "warning",
                     "message": "Ligne 74 > 120 caractères.",
-                    "module": "markdown"
-                },
-                {
-                    "file": "lychee/out.md",
-                    "severity": "warning",
-                    "message": "Ligne 78 > 120 caractères.",
-                    "module": "markdown"
-                },
-                {
-                    "file": "lychee/out.md",
-                    "severity": "warning",
-                    "message": "Ligne 84 > 120 caractères.",
-                    "module": "markdown"
-                },
-                {
-                    "file": "lychee/out.md",
-                    "severity": "warning",
-                    "message": "Ligne 88 > 120 caractères.",
                     "module": "markdown"
                 },
                 {
@@ -41624,11 +41624,11 @@
             "score": 0,
             "max_score": 30,
             "results": {
-                "modules": 84,
-                "classes": 62,
-                "functions": 858,
+                "modules": 85,
+                "classes": 64,
+                "functions": 864,
                 "documented_modules": 22,
-                "documented_classes": 37,
+                "documented_classes": 39,
                 "documented_functions": 262,
                 "typed_functions": 140,
                 "todo": 4,
@@ -42095,6 +42095,84 @@
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/tests/test_rotor_integration.py",
                     "severity": "warning",
                     "message": "La fonction 'test_mix_final_round_trip' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/tests/test_network_integration.py",
+                    "severity": "warning",
+                    "message": "Le module ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/tests/test_network_integration.py",
+                    "severity": "warning",
+                    "message": "La fonction 'start'ligne 34 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/tests/test_network_integration.py",
+                    "severity": "warning",
+                    "message": "La fonction 'start' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/tests/test_network_integration.py",
+                    "severity": "warning",
+                    "message": "La fonction 'stop'ligne 97 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/tests/test_network_integration.py",
+                    "severity": "warning",
+                    "message": "La fonction 'stop' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/tests/test_network_integration.py",
+                    "severity": "warning",
+                    "message": "La fonction 'test_connection_and_session_handshake'ligne 112 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/tests/test_network_integration.py",
+                    "severity": "warning",
+                    "message": "La fonction 'test_connection_and_session_handshake' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/tests/test_network_integration.py",
+                    "severity": "warning",
+                    "message": "La fonction 'test_client_server_ping_pong_exchange'ligne 128 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/tests/test_network_integration.py",
+                    "severity": "warning",
+                    "message": "La fonction 'test_client_server_ping_pong_exchange' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/tests/test_network_integration.py",
+                    "severity": "warning",
+                    "message": "La fonction 'test_client_server_chat_exchange'ligne 155 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/tests/test_network_integration.py",
+                    "severity": "warning",
+                    "message": "La fonction 'test_client_server_chat_exchange' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/tests/test_network_integration.py",
+                    "severity": "warning",
+                    "message": "La fonction 'test_clean_connection_closure'ligne 177 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/tests/test_network_integration.py",
+                    "severity": "warning",
+                    "message": "La fonction 'test_clean_connection_closure' ne possède pas d'annotations de type.",
                     "module": "python"
                 },
                 {
