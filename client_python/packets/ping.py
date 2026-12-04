@@ -3,8 +3,9 @@ from ..packet import Packet, PacketType
 
 class PingPacket(Packet):
 
-    def __init__(self):
+    def __init__(self, payload=b""):
 
         super().__init__(
-            PacketType.PING
+            PacketType.PING,
+            payload,
         )
