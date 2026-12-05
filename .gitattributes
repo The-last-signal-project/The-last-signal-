@@ -70,8 +70,9 @@ reports/python/2026-12-01/*.html filter=lfs diff=lfs merge=lfs -text
 reports/python/2026-12-02/*.html filter=lfs diff=lfs merge=lfs -text
 reports/python/2026-12-03/*.html filter=lfs diff=lfs merge=lfs -text
 reports/python/2026-12-04/*.html filter=lfs diff=lfs merge=lfs -text
-reports/python/2026-12-04/*.md filter=lfs diff=lfs merge=lfs -text
 reports/rust/2026-12-05/*.md filter=lfs diff=lfs merge=lfs -text
 reports/build/build-ubuntu-latest/2026-12-05/*.md filter=lfs diff=lfs merge=lfs -text
 reports/build/build-windows-latest/2026-12-05/*.md filter=lfs diff=lfs merge=lfs -text
 reports/build/build-macos-latest/2026-12-05/*.md filter=lfs diff=lfs merge=lfs -text
+reports/python/2026-12-05/*.md filter=lfs diff=lfs merge=lfs -text
+reports/python/2026-12-05/*.html filter=lfs diff=lfs merge=lfs -text
