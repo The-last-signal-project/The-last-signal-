@@ -13,7 +13,7 @@
 edition = "2018"
 rust-version = "1.68"
 name = "r-efi"
-version = "6.0.0"
+version = "7.2.0"
 build = false
 autolib = false
 autobins = false

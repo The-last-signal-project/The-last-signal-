@@ -1,5 +1,67 @@
 # r-efi - UEFI Reference Specification Protocol Constants and Definitions
 
+## CHANGES WITH 7.2.0:
+
+        * New protocols: EFI_DRIVER_SUPPORTED_EFI_VERSION_PROTOCOL,
+          EFI_COMPONENT_NAME_PROTOCOL, EFI_COMPONENT_NAME2_PROTOCOL
+
+        Contributions from: David Rheinsberg, Michael Kubacki
+
+        - Dußlingen, 2026-11-13
+
+## CHANGES WITH 7.1.0:
+
+        * Add the UEFI USB IO protocol.
+
+        * Add parts of the UEFI PI SMBIOS protocol.
+
+        * Add `r_efi::industry` as a new module that will carry external
+          definitions relevant to UEFI development. This mirrors parts of the
+          `IndustryStandard` section of EDK2. However, unlike EDK2, there is no
+          intention in ever carrying full external standards. Instead, those
+          definitions should be moved into external SDKs or protocol crates, if
+          needed.
+
+        Contributions from: David Rheinsberg, John Schock, Kat Perez
+
+        - Dußlingen, 2026-08-10
+
+## CHANGES WITH 7.0.0:
+
+    Breaking Changes:
+
+        * MemoryAttributesTable is updated to v2, available since UEFI 2.10.
+          This re-uses the previous `reserved` member as a `flags` member and
+          thus constitutes a breaking change.
+
+          Consumers of this structure can likely update without any changes.
+          Producers can clear the field to zero and retain table-version 1, or
+          use the new table-version 2 and fill in the flags properly.
+
+    Other Changes:
+
+        * `Display` is now implemented for `Status`, printing their string
+          description rather than integer representation, using the same
+          descriptions as EDK2. Unknown status codes are printed in hex. A
+          new `Status::description()` method can be used to get the same
+          value without relying on `Display`.
+
+        * Add `EFI_DEBUG_IMAGE_INFO_TABLE` and related definitions.
+
+        * Add `LOAD_OPTION` and related definitions.
+
+        * Add `r_efi::gpt` with an initial set of GPT-related definitions. This
+          is a new high-level module and will eventually contain all GPT
+          definitions.
+
+        * New protocols: partition-info
+
+        Contributions from: Chris Fernald, David Rheinsberg,
+                            Enric Balletbo i Serra, Kat Perez,
+                            Oliver Smith-Denny
+
+        - Dußlingen, 2026-06-23
+
 ## CHANGES WITH 6.0.0:
 
         * Change all function prototypes to use `unsafe fn`. This is a major

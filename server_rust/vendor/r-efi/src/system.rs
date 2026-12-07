@@ -114,6 +114,30 @@ pub const HARDWARE_ERROR_VARIABLE_GUID: crate::base::Guid = crate::base::Guid::f
     &[0xBB, 0x61, 0x02, 0x0C, 0xF5, 0x16],
 );
 
+pub const GLOBAL_VARIABLE: crate::base::Guid = crate::base::Guid::from_fields(
+    0x8BE4DF61,
+    0x93CA,
+    0x11d2,
+    0xAA,
+    0x0D,
+    &[0x00, 0xE0, 0x98, 0x03, 0x2B, 0x8C],
+);
+
+//
+// Boot Manager
+//
+// The UEFI Boot Manager uses load options to describe boot and driver entries. Each load option
+// variable (Boot####, Driver####) contains an EFI_LOAD_OPTION descriptor with attributes that
+// control how the option is processed.
+//
+
+pub const LOAD_OPTION_ACTIVE: u32 = 0x00000001u32;
+pub const LOAD_OPTION_FORCE_RECONNECT: u32 = 0x00000002u32;
+pub const LOAD_OPTION_HIDDEN: u32 = 0x00000008u32;
+pub const LOAD_OPTION_CATEGORY: u32 = 0x00001F00u32;
+pub const LOAD_OPTION_CATEGORY_BOOT: u32 = 0x00000000u32;
+pub const LOAD_OPTION_CATEGORY_APP: u32 = 0x00000100u32;
+
 //
 // Virtual Mappings
 //
@@ -493,7 +517,9 @@ pub const MEMORY_ATTRIBUTES_TABLE_GUID: crate::base::Guid = crate::base::Guid::f
     &[0x38, 0xb7, 0xdc, 0x46, 0x12, 0x20],
 );
 
-pub const MEMORY_ATTRIBUTES_TABLE_VERSION: u32 = 0x00000001u32;
+pub const MEMORY_ATTRIBUTES_TABLE_VERSION: u32 = 0x00000002u32;
+
+pub const MEMORY_ATTRIBUTES_FLAGS_RT_FORWARD_CONTROL_FLOW_GUARD: u32 = 0x00000001u32;
 
 #[repr(C)]
 #[derive(Clone, Copy, Debug)]
@@ -501,7 +527,7 @@ pub struct MemoryAttributesTable<const N: usize = 0> {
     pub version: u32,
     pub number_of_entries: u32,
     pub descriptor_size: u32,
-    pub reserved: u32,
+    pub flags: u32,
     pub entry: [MemoryDescriptor; N],
 }
 
@@ -531,6 +557,55 @@ pub struct ConformanceProfilesTable<const N: usize = 0> {
     pub version: u16,
     pub number_of_profiles: u16,
     pub conformance_profiles: [crate::base::Guid; N],
+}
+
+pub const DEBUG_IMAGE_INFO_TABLE_GUID: crate::base::Guid = crate::base::Guid::from_fields(
+    0x49152e77,
+    0x1ada,
+    0x4764,
+    0xb7,
+    0xa2,
+    &[0x7a, 0xfe, 0xfe, 0xd9, 0x5e, 0x8b],
+);
+
+pub const DEBUG_IMAGE_INFO_TYPE_NORMAL: u32 = 0x00000001;
+
+#[repr(C)]
+#[derive(Clone, Copy, Debug)]
+pub struct DebugImageInfoTableHeader {
+    // This is defined as volatile in the spec, but Rust does not have a
+    // concept of volatile fields. We use the `volatile_` prefix to indicate
+    // that the spec envisions this field being accessed via volatile reads and
+    // writes
+    pub volatile_update_status: u32,
+    pub table_size: u32,
+    pub debug_image_info_table: *mut DebugImageInfo,
+}
+
+pub const DEBUG_IMAGE_INFO_UPDATE_IN_PROGRESS: u32 = 0x00000001;
+pub const DEBUG_IMAGE_INFO_TABLE_MODIFIED: u32 = 0x00000002;
+
+#[repr(C)]
+#[derive(Clone, Copy, Debug)]
+pub struct DebugImageInfoNormal {
+    pub image_info_type: u32,
+    pub loaded_image_protocol_instance: *mut crate::protocols::loaded_image::Protocol,
+    pub image_handle: crate::base::Handle,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub union DebugImageInfo {
+    pub image_info_type: *mut u32,
+    pub normal_image: *mut DebugImageInfoNormal,
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Debug)]
+pub struct SystemTablePointer {
+    pub signature: u64,
+    pub efi_system_table_base: crate::base::PhysicalAddress,
+    pub crc32: u32,
 }
 
 //
