@@ -709,6 +709,14 @@ let mut niveau_15 = HashMap::new();
             "flèches exotiques",
             "flèches épiques",
             "flèches légendaires",
+            
+        ] {
+            quantite_objets.insert(
+                objet.to_string(),
+                rng.random_range(2..=9),
+            );
+        }
+        for objet in [
             "amélioration pour épée",
             "amélioration casque",
             "amélioration plastron",
@@ -721,25 +729,43 @@ let mut niveau_15 = HashMap::new();
         ] {
             quantite_objets.insert(
                 objet.to_string(),
-                rng.random_range(2..=9),
+                rng.random_range(5..=15),
             );
         }
+        for objet in [
+            "ManaStone G",
+            "ManaStone F",        
+        "ManaStone E",
+        "ManaStone D",
+        "ManaStone C",
+        "ManaStone B",
+        "ManaStone A",
+        "ManaStone S",
+        "ManaStone SS",
+        "ManaStone SSS",   
+        ] {
+            quantite_objets.insert(
+                objet.to_string(),
+                rng.random_range(1..=3),
+            );
+        }
+
         let mut sous_loot: HashMap<String, HashMap<String, f64>> =
     HashMap::new();
         sous_loot.insert(
     "Artefact commun".to_string(),
     HashMap::from([
-        ("food".to_string(), 80.0),
-        ("minerais".to_string(), 19.0),
-        ("équi".to_string(), 1.0),
+        ("food".to_string(), 60.0),
+        ("minerais".to_string(), 15.0),
+        ("équi".to_string(), 25.0),
     ]),
 );
         sous_loot.insert(
     "Artefact peu commun".to_string(),
     HashMap::from([
         ("food".to_string(), 50.0),
-        ("minerais".to_string(), 40.0),
-        ("équi".to_string(), 10.0),
+        ("minerais".to_string(), 20.0),
+        ("équi".to_string(), 30.0),
     ]),
 );
         
@@ -845,6 +871,32 @@ let mut niveau_15 = HashMap::new();
     HashMap::from([
         ("livre enchant".to_string(), 50.0),
         ("améliorations".to_string(), 50.0),
+       ("manastones".to_string(), 50.0),
+        
+    ]),
+);
+sous_loot.insert(
+    "manastones".to_string(),
+    HashMap::from([
+        ("ManaStone G".to_string(), 30.0),
+        ("ManaStone F".to_string(), 25.0),        
+        ("ManaStone E".to_string(), 15.0),
+        ("ManaStone D".to_string(), 8.0),
+        ("ManaStone C".to_string(), 6.5),
+        ("ManaStone B".to_string(), 4.25),
+        ("ManaStone A".to_string(), 3.75),
+        ("ManaStone S".to_string(), 3.8),
+        ("ManaStone SS".to_string(), 3.2),
+        ("ManaStone SSS".to_string(), 0.5),        
+    ]),
+);
+sous_loot.insert(
+    "armure".to_string(),
+    HashMap::from([
+        ("casque de bois".to_string(), 50.0),
+        ("casque de pierre".to_string(), 50.0),
+        ("casque de fer".to_string(), 50.0),
+        
         
     ]),
 );
@@ -893,13 +945,15 @@ sous_loot.insert(
     HashMap::from([
         ("épée de bois".to_string(), 50.0),
         ("épée de pierre".to_string(), 50.0),
+        ("épée de fer".to_string(), 50.0),
+        ("épée de diamant".to_string(), 50.0),
         
     ]),
 );
         sous_loot.insert(
     "potions".to_string(),
     HashMap::from([
-        ("potions de soin".to_string(), 25.0),
+        ("potion de soin".to_string(), 25.0),
         ("potion de mana".to_string(), 25.0),
         ("poisons".to_string(), 25.0),
         ("potions rares".to_string(), 25.0),
@@ -910,7 +964,7 @@ sous_loot.insert(
     "véhicules".to_string(),
     HashMap::from([
         ("avions".to_string(), 20.0),
-        ("bus T2C".to_string(), 20.0),
+        ("bus".to_string(), 20.0),
         ("sous-marin".to_string(), 20.0),
         ("drones".to_string(), 20.0),
         ("voitures".to_string(), 20.0),
@@ -1194,6 +1248,55 @@ let sous_loot_livre_admin = HashMap::from([
         cache.sauvegarder(pool, account_id).await?;
 
         Ok(resultat)
+    }
+
+    /// Nom de la table de loot d'une rareté (« Artefact rare »...), la même
+    /// que celle des coffres.
+    pub fn table_artefact(rarete: Rarete) -> &'static str {
+        match rarete {
+            Rarete::Commun => "Artefact commun",
+            Rarete::PeuCommun => "Artefact peu commun",
+            Rarete::Rare => "Artefact rare",
+            Rarete::SuperRare => "Artefact super rare",
+            Rarete::Epique => "Artefact epique",
+            Rarete::Legendaire => "Artefact legendaire",
+            Rarete::Mythique => "Artefact mythique",
+        }
+    }
+
+    /// Tire UN artéfact dans la table de la rareté demandée (butin d'un
+    /// monstre) : même tirage, même pity, même quantité et même rang que
+    /// pour un coffre. Le générateur aléatoire est relâché avant tout
+    /// `await` (il n'est pas `Send`).
+    pub async fn tirer_butin(
+        &mut self,
+        pool: &SqlitePool,
+        account_id: i64,
+        rarete: Rarete,
+    ) -> Result<ArtefactTire, sqlx::Error> {
+        let mut cache = PityCache::charger(pool, account_id).await?;
+
+        let artefact = {
+            let mut rng = rand::rng();
+            let nom = self.tirer_objet_cache(
+                &mut cache,
+                Self::table_artefact(rarete),
+                &mut rng,
+                false,
+            );
+            let quantite = self.quantite_objets.get(&nom).copied().unwrap_or(1);
+
+            ArtefactTire {
+                nom,
+                quantite,
+                rarete: Some(rarete),
+                rank: Some(Rank::tirer(rarete, &mut rng)),
+            }
+        };
+
+        cache.sauvegarder(pool, account_id).await?;
+
+        Ok(artefact)
     }
 
     /// Les 7 raretés, de la plus commune à la plus rare.

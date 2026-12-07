@@ -5,10 +5,11 @@
 //! * Un objet naît **niveau 1**. Le niveau influe sur les stats et sur la
 //!   durabilité.
 //! * La durabilité maximale se construit par paliers : **500** (Commun, rang
-//!   G, Bois) **+ 100 par matériau** (Bois 0 ... Oricalque 600) **+ 200 par
+//!   G, Bois) **+ 100 par matériau** (Bois 0 ... Trixium 700) **+ 200 par
 //!   rang** (G 0 ... SSS 1800) **+ 300 par rareté** (Commun 0 ... Mythique
 //!   1800), puis multipliée par le niveau.
-//! * Le **matériau** (Bois, Pierre, Cuivre, Fer, Diamant, Mithril, Oricalque)
+//! * Le **matériau** (Bois, Pierre, Cuivre, Fer, Diamant, Mithril, Oricalque,
+//!   Trixium)
 //!   augmente la durabilité et le prix.
 //! * Pour passer du niveau N au niveau N+1 :
 //!   1. il faut d'abord **10 améliorations avec de l'argent** (la première
@@ -78,7 +79,7 @@ pub const DURABILITE_PAR_RANG: i64 = 200;
 pub const DURABILITE_PAR_RARETE: i64 = 300;
 
 /// Durabilité ajoutée par palier de matériau (Bois = 0, Pierre = 100, ...
-/// Oricalque = 600).
+/// Trixium = 700).
 pub const DURABILITE_PAR_MATERIAU: i64 = 100;
 
 fn erreur(message: impl Into<String>) -> sqlx::Error {
@@ -248,10 +249,11 @@ pub enum Materiau {
     Diamant,
     Mithril,
     Oricalque,
+    Trixium,
 }
 
 impl Materiau {
-    pub const TOUS: [Materiau; 7] = [
+    pub const TOUS: [Materiau; 8] = [
         Materiau::Bois,
         Materiau::Pierre,
         Materiau::Cuivre,
@@ -259,6 +261,7 @@ impl Materiau {
         Materiau::Diamant,
         Materiau::Mithril,
         Materiau::Oricalque,
+        Materiau::Trixium,
     ];
 
     /// Libellé stocké en base (`equipment.materiau`).
@@ -271,6 +274,7 @@ impl Materiau {
             Materiau::Diamant => "Diamant",
             Materiau::Mithril => "Mithril",
             Materiau::Oricalque => "Oricalque",
+            Materiau::Trixium => "Trixium",
         }
     }
 
@@ -300,6 +304,7 @@ impl Materiau {
             Materiau::Diamant => 20.0,
             Materiau::Mithril => 50.0,
             Materiau::Oricalque => 120.0,
+            Materiau::Trixium => 300.0,
         }
     }
 }
@@ -360,6 +365,37 @@ pub fn palier_rarete(rarete: Option<Rarete>) -> i64 {
 pub fn palier_rang(rank: Option<Rank>) -> i64 {
     rank.and_then(|r| Rank::TOUS.iter().position(|x| *x == r))
         .unwrap_or(0) as i64
+}
+
+/// Valeur de la matière dans le calcul des points d'armure et des dégâts :
+/// Bois 1, Pierre 2 ... Trixium 8 (1 si inconnue).
+pub fn valeur_materiau(materiau: Option<Materiau>) -> i64 {
+    materiau
+        .and_then(|m| Materiau::TOUS.iter().position(|x| *x == m))
+        .map_or(1, |position| position as i64 + 1)
+}
+
+/// Valeur de la rareté : Commun 1 ... Mythique 7 (1 si inconnue).
+pub fn valeur_rarete(rarete: Option<Rarete>) -> i64 {
+    palier_rarete(rarete) + 1
+}
+
+/// Valeur du rang : G 1 ... SSS 10 (1 si inconnu).
+pub fn valeur_rang(rank: Option<Rank>) -> i64 {
+    palier_rang(rank) + 1
+}
+
+/// Points d'un objet : niveau x (matière + rareté + rang). Ils donnent les
+/// points d'armure d'une armure (casque, plastron, jambières, bottes) et les
+/// dégâts de la catégorie d'une arme.
+/// Exemple : épée en bois, Commun, rang G, niveau 1 = 1 x (1 + 1 + 1) = 3.
+pub fn points_objet(
+    niveau: i64,
+    materiau: Option<Materiau>,
+    rarete: Option<Rarete>,
+    rank: Option<Rank>,
+) -> i64 {
+    niveau.max(1) * (valeur_materiau(materiau) + valeur_rarete(rarete) + valeur_rang(rank))
 }
 
 /// Durabilité de base, avant niveau et améliorations payées :
@@ -1082,17 +1118,45 @@ mod tests {
     }
 
     #[test]
+    fn les_points_d_un_objet_sont_niveau_fois_matiere_rarete_rang() {
+        // Épée en bois, Commun, rang G, niveau 1 : 1 x (1 + 1 + 1).
+        assert_eq!(
+            points_objet(1, Some(Materiau::Bois), Some(Rarete::Commun), Some(Rank::G)),
+            3
+        );
+        // Pierre (2) + Rare (3) + rang C (5) = 10, niveau 2 : 20.
+        assert_eq!(
+            points_objet(2, Some(Materiau::Pierre), Some(Rarete::Rare), Some(Rank::C)),
+            20
+        );
+        // Le maximum : Trixium (8) + Mythique (7) + SSS (10) = 25, niveau 3 : 75.
+        assert_eq!(
+            points_objet(3, Some(Materiau::Trixium), Some(Rarete::Mythique), Some(Rank::SSS)),
+            75
+        );
+        // Valeurs inconnues : 1 chacune ; niveau 0 compte pour 1.
+        assert_eq!(points_objet(0, None, None, None), 3);
+
+        // Chaque palier de matière, de rareté et de rang augmente les points.
+        let matieres: Vec<i64> = Materiau::TOUS.iter().map(|m| valeur_materiau(Some(*m))).collect();
+        assert_eq!(matieres, vec![1, 2, 3, 4, 5, 6, 7, 8]);
+        let rangs: Vec<i64> = Rank::TOUS.iter().map(|r| valeur_rang(Some(*r))).collect();
+        assert_eq!(rangs, vec![1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+        assert_eq!(valeur_rarete(Some(Rarete::Mythique)), 7);
+    }
+
+    #[test]
     fn la_durabilite_monte_par_paliers_de_materiau_de_rang_et_de_rarete() {
         // Commun, rang G, Bois : 500.
         let d = |r, k, m| durabilite_de_base(Some(r), Some(k), Some(m));
         assert_eq!(d(Rarete::Commun, Rank::G, Materiau::Bois), 500);
 
-        // Le matériau ajoute 100 par palier : Bois 0 ... Oricalque 600.
+        // Le matériau ajoute 100 par palier : Bois 0 ... Trixium 700.
         let par_materiau: Vec<i64> = Materiau::TOUS
             .iter()
             .map(|m| d(Rarete::Commun, Rank::G, *m))
             .collect();
-        assert_eq!(par_materiau, vec![500, 600, 700, 800, 900, 1000, 1100]);
+        assert_eq!(par_materiau, vec![500, 600, 700, 800, 900, 1000, 1100, 1200]);
 
         // Chaque rang ajoute 200 : G 500 ... SSS 2300.
         let par_rang: Vec<i64> = Rank::TOUS
@@ -1631,21 +1695,36 @@ mod tests_base {
         let bois = donner_epee(&pool, compte, "épée de bois").await;
         let pierre = donner_epee(&pool, compte, "épée de pierre").await;
 
-        // Catalogue : bois 30, pierre 30 (x2 par la matière). Commun, rang E (x1), neuves.
+        // Prix du catalogue (propres à chaque base de données).
+        let catalogue = |nom: &'static str| {
+            let pool = pool.clone();
+            async move {
+                sqlx::query_scalar::<_, i64>("SELECT prix_base FROM objets_dispo WHERE nom = ?")
+                    .bind(nom)
+                    .fetch_one(&pool)
+                    .await
+                    .unwrap()
+            }
+        };
+        let base_bois = catalogue("épée de bois").await;
+        let base_pierre = catalogue("épée de pierre").await;
+
+        // Commun, rang E (x1), neuves : prix du catalogue, x2 pour la pierre (matière).
         let prix_bois = prix_marche(&pool, compte, bois).await;
         let prix_pierre = prix_marche(&pool, compte, pierre).await;
-        assert_eq!(prix_bois, 30);
-        assert_eq!(prix_pierre, 60);
+        assert_eq!(prix_bois, base_bois);
+        assert_eq!(prix_pierre, base_pierre * 2);
 
         // L'usure fait baisser le prix : moitié de durabilité, moitié prix.
         sqlx::query("UPDATE equipment SET durability = durability_max / 2 WHERE stuff_id = ?")
             .bind(pierre).execute(&pool).await.unwrap();
-        assert_eq!(prix_marche(&pool, compte, pierre).await, 30);
+        assert_eq!(prix_marche(&pool, compte, pierre).await, base_pierre);
 
-        // Un objet cassé ne vaut jamais 0.
+        // Un objet cassé ne vaut jamais 0 : au minimum 1 % du prix du catalogue.
         sqlx::query("UPDATE equipment SET durability = 0 WHERE stuff_id = ?")
             .bind(pierre).execute(&pool).await.unwrap();
-        assert_eq!(prix_marche(&pool, compte, pierre).await, 1);
+        let minimum = ((base_pierre as f64 * crate::gameplay::prix::FACTEUR_MIN).round() as i64).max(1);
+        assert_eq!(prix_marche(&pool, compte, pierre).await, minimum);
 
         // Une durabilité plus haute augmente le prix : chaque amélioration payée
         // ajoute +10 % de durabilité (900 -> 1800 après 10 améliorations), donc x2.

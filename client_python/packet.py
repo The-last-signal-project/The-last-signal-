@@ -1,3 +1,4 @@
+
 from enum import IntEnum
 import struct
 
@@ -41,6 +42,10 @@ class PacketType(IntEnum):
     EQUIP_RESPONSE = 35
     FUSE_REQUEST = 36
     FUSE_RESPONSE = 37
+    MONSTERS_STATE = 38
+    COMBAT_REQUEST = 39
+    COMBAT_RESPONSE = 40
+    COMBAT_EVENT = 41
 
 
 class Packet:
@@ -143,3 +148,4 @@ class Packet:
             packet_type,
             payload
         )
+

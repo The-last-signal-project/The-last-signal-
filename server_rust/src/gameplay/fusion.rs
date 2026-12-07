@@ -10,10 +10,10 @@
 //!   il reste équipé s'il l'était) ; l'autre objet disparaît.
 //! * L'objet obtenu repart au **niveau 1**, sans amélioration payée, avec la
 //!   **durabilité normale** de son nouveau rang.
-//! * Les **buffs sont conservés** : un buff est ce qu'une stat a gagné
-//!   au-dessus de sa valeur de départ. L'objet obtenu a, pour chaque stat,
-//!   la valeur de départ de son nouveau rang plus les buffs des deux objets.
-//!   Il garde les stats bonus des deux objets (rien n'est perdu).
+//! * Les **stats des deux objets s'additionnent**, stat par stat : une stat
+//!   que les deux objets ont vaut la somme de leurs valeurs, une stat que
+//!   seul l'un des deux a (stat bonus) est conservée telle quelle. Rien n'est
+//!   perdu : l'objet obtenu a les stats des deux objets.
 
 use std::collections::BTreeMap;
 
@@ -60,22 +60,11 @@ pub struct PlanFusion {
     pub rang_apres: Rank,
     /// Valeur de départ des stats au nouveau rang.
     pub base: i64,
-    /// Stats de l'objet obtenu (départ du nouveau rang + buffs conservés).
+    /// Stats de l'objet obtenu : somme, stat par stat, de celles des deux
+    /// objets.
     pub stats: BTreeMap<Stat, i64>,
-    /// Buffs conservés, par stat.
-    pub buffs: BTreeMap<Stat, i64>,
     pub durabilite_max: i64,
     pub stats_base: i64,
-}
-
-/// Buffs d'un objet : ce que chaque stat a gagné au-dessus de sa valeur de
-/// départ (`base` au rang actuel).
-fn buffs_de(objet: &ObjetFusion, base: i64) -> BTreeMap<Stat, i64> {
-    objet
-        .stats
-        .iter()
-        .map(|(stat, valeur)| (*stat, (valeur - base).max(0)))
-        .collect()
 }
 
 /// Vérifie qu'on peut fusionner `a` (objet de base) et `b`, et calcule le
@@ -115,21 +104,13 @@ pub fn calculer(a: &ObjetFusion, b: &ObjetFusion) -> Result<PlanFusion, String> 
         format!("Le rang {} est le maximum : fusion impossible", rang_avant.label())
     })?;
 
-    let base_avant = amelioration::stat_de_base(Some(rarete), Some(rang_avant));
     let base = amelioration::stat_de_base(Some(rarete), Some(rang_apres));
 
-    let buffs_a = buffs_de(a, base_avant);
-    let buffs_b = buffs_de(b, base_avant);
+    // Toutes les stats des deux objets (principales et bonus), additionnées.
+    let mut stats: BTreeMap<Stat, i64> = BTreeMap::new();
 
-    // Toutes les stats des deux objets : principales et bonus.
-    let mut stats = BTreeMap::new();
-    let mut buffs = BTreeMap::new();
-
-    for stat in buffs_a.keys().chain(buffs_b.keys()) {
-        let buff = buffs_a.get(stat).copied().unwrap_or(0) + buffs_b.get(stat).copied().unwrap_or(0);
-
-        buffs.insert(*stat, buff);
-        stats.insert(*stat, base + buff);
+    for (stat, valeur) in a.stats.iter().chain(b.stats.iter()) {
+        *stats.entry(*stat).or_insert(0) += valeur;
     }
 
     let materiau = Materiau::depuis_label(&a.materiau);
@@ -142,7 +123,6 @@ pub fn calculer(a: &ObjetFusion, b: &ObjetFusion) -> Result<PlanFusion, String> 
         durabilite_max: amelioration::durabilite_max(Some(rarete), Some(rang_apres), materiau, 1, 0),
         stats_base: base * stats.len() as i64,
         stats,
-        buffs,
     })
 }
 
@@ -228,11 +208,15 @@ pub struct ApercuFusion {
     /// Toujours 1 : la fusion remet l'objet au niveau 1.
     pub niveau: i64,
     pub durabilite_max: i64,
+    /// Stats de l'objet obtenu : somme des deux objets, stat par stat.
     pub stats: BTreeMap<String, i64>,
-    pub buffs_conserves: BTreeMap<String, i64>,
+    /// Stats de l'objet de base (celui qui est conservé).
+    pub stats_base: BTreeMap<String, i64>,
+    /// Stats de l'autre objet (celui qui disparaît).
+    pub stats_autre: BTreeMap<String, i64>,
 }
 
-fn apercu_depuis(a: &ObjetFusion, plan: &PlanFusion) -> ApercuFusion {
+fn apercu_depuis(a: &ObjetFusion, b: &ObjetFusion, plan: &PlanFusion) -> ApercuFusion {
     let texte = |m: &BTreeMap<Stat, i64>| {
         m.iter()
             .map(|(stat, valeur)| (stat.label().to_string(), *valeur))
@@ -247,7 +231,8 @@ fn apercu_depuis(a: &ObjetFusion, plan: &PlanFusion) -> ApercuFusion {
         niveau: 1,
         durabilite_max: plan.durabilite_max,
         stats: texte(&plan.stats),
-        buffs_conserves: texte(&plan.buffs),
+        stats_base: texte(&a.stats),
+        stats_autre: texte(&b.stats),
     }
 }
 
@@ -272,7 +257,7 @@ pub async fn apercu(
 
     let plan = calculer(&a, &b).map_err(erreur)?;
 
-    Ok(apercu_depuis(&a, &plan))
+    Ok(apercu_depuis(&a, &b, &plan))
 }
 
 // ============================================================
@@ -317,7 +302,7 @@ async fn verrouiller_tx(
 }
 
 /// Fusionne `autre` dans `base` : `base` monte d'un rang et repart au niveau
-/// 1 avec les buffs des deux objets ; `autre` disparaît.
+/// 1 avec les stats des deux objets additionnées ; `autre` disparaît.
 pub async fn fusionner(
     pool: &SqlitePool,
     account_id: i64,
@@ -400,7 +385,7 @@ pub async fn fusionner(
     tx.commit().await?;
 
     Ok(ResultatFusion {
-        apercu: apercu_depuis(&a, &plan),
+        apercu: apercu_depuis(&a, &b, &plan),
         objet: amelioration::etat(pool, account_id, a.stuff_id).await?,
     })
 }
@@ -436,20 +421,18 @@ mod tests {
     }
 
     #[test]
-    fn les_buffs_des_deux_objets_sont_conserves() {
-        let depart = amelioration::stat_de_base(Some(Rarete::Rare), Some(Rank::C));
-        let a = objet(1, "Rare", "C", &[(Stat::For, depart + 2), (Stat::Dex, depart + 1)]);
-        let b = objet(2, "Rare", "C", &[(Stat::For, depart + 1), (Stat::Dex, depart)]);
+    fn les_stats_des_deux_objets_s_additionnent() {
+        let a = objet(1, "Rare", "C", &[(Stat::For, 5), (Stat::Dex, 4)]);
+        let b = objet(2, "Rare", "C", &[(Stat::For, 3), (Stat::Dex, 2)]);
 
         let plan = calculer(&a, &b).unwrap();
         let nouvelle_base = amelioration::stat_de_base(Some(Rarete::Rare), Some(Rank::B));
 
         assert_eq!(plan.rang_apres, Rank::B);
         assert_eq!(plan.base, nouvelle_base);
-        assert_eq!(plan.buffs[&Stat::For], 3);
-        assert_eq!(plan.buffs[&Stat::Dex], 1);
-        assert_eq!(plan.stats[&Stat::For], nouvelle_base + 3);
-        assert_eq!(plan.stats[&Stat::Dex], nouvelle_base + 1);
+        assert_eq!(plan.stats[&Stat::For], 8); // 5 + 3
+        assert_eq!(plan.stats[&Stat::Dex], 6); // 4 + 2
+        assert_eq!(plan.stats.len(), 2);
         assert_eq!(plan.stats_base, nouvelle_base * 2);
         // Niveau 1 : durabilité normale du nouveau rang.
         assert_eq!(
@@ -459,29 +442,26 @@ mod tests {
     }
 
     #[test]
-    fn les_stats_bonus_des_deux_objets_sont_gardees() {
-        let depart = amelioration::stat_de_base(Some(Rarete::Rare), Some(Rank::E));
-        let a = objet(1, "Rare", "E", &[(Stat::For, depart), (Stat::Dex, depart + 2)]);
-        let mut b = objet(2, "Rare", "E", &[(Stat::For, depart), (Stat::Vitesse, depart + 4)]);
-        b.categorie = Categorie::ArmeContact;
+    fn une_stat_que_l_un_seul_des_deux_a_est_conservee() {
+        let a = objet(1, "Rare", "E", &[(Stat::For, 4), (Stat::Dex, 6)]);
+        let b = objet(2, "Rare", "E", &[(Stat::For, 3), (Stat::Vitesse, 9)]);
 
         let plan = calculer(&a, &b).unwrap();
 
         assert_eq!(plan.stats.len(), 3);
-        assert_eq!(plan.buffs[&Stat::Dex], 2);
-        assert_eq!(plan.buffs[&Stat::Vitesse], 4);
-        assert_eq!(plan.buffs[&Stat::For], 0);
+        assert_eq!(plan.stats[&Stat::For], 7); // les deux
+        assert_eq!(plan.stats[&Stat::Dex], 6); // seulement A
+        assert_eq!(plan.stats[&Stat::Vitesse], 9); // seulement B
     }
 
     #[test]
-    fn un_objet_jamais_ameliore_ne_donne_aucun_buff() {
+    fn deux_objets_neufs_donnent_le_double_de_leurs_stats() {
         let depart = amelioration::stat_de_base(Some(Rarete::Commun), Some(Rank::E));
         let a = objet(1, "Commun", "E", &[(Stat::For, depart)]);
         let b = objet(2, "Commun", "E", &[(Stat::For, depart)]);
 
         let plan = calculer(&a, &b).unwrap();
-        assert_eq!(plan.buffs[&Stat::For], 0);
-        assert_eq!(plan.stats[&Stat::For], plan.base);
+        assert_eq!(plan.stats[&Stat::For], depart * 2);
     }
 
     #[test]
@@ -576,20 +556,23 @@ mod tests_base {
     }
 
     #[tokio::test]
-    async fn la_fusion_donne_un_objet_de_rang_superieur_avec_les_buffs() {
+    async fn la_fusion_donne_un_objet_de_rang_superieur_avec_les_stats_additionnees() {
         let (pool, compte) = base_prete().await;
         let a = donner(&pool, compte, Rarete::Commun, Rank::E).await;
         let b = donner(&pool, compte, Rarete::Commun, Rank::E).await;
 
-        // A : niveau 2 (FOR 1 -> 2 : un buff de +1). B : jamais amélioré.
+        // A : niveau 2 (FOR 1 -> 2). B : jamais amélioré (FOR 1).
         niveau_2(&pool, compte, a).await;
         equipement::equiper(&pool, compte, a).await.unwrap();
 
         let avant = apercu(&pool, compte, a, b).await.unwrap();
         assert_eq!((avant.rang_avant.as_str(), avant.rang_apres.as_str()), ("E", "D"));
+        // L'aperçu détaille l'addition : 2 (objet de base) + 1 (autre) = 3.
+        assert_eq!(avant.stats_base["FOR"], 2);
+        assert_eq!(avant.stats_autre["FOR"], 1);
+        assert_eq!(avant.stats["FOR"], 3);
 
         let r = fusionner(&pool, compte, a, b).await.unwrap();
-        let depart_d = amelioration::stat_de_base(Some(Rarete::Commun), Some(Rank::D));
 
         // Rang supérieur, même rareté, niveau 1, durabilité normale du rang D.
         assert_eq!(r.objet.rang.as_deref(), Some("D"));
@@ -600,8 +583,9 @@ mod tests_base {
         assert_eq!(r.objet.durabilite_max, dura);
         assert_eq!(r.objet.durabilite, dura);
 
-        // Buff conservé : +1 de A, 0 de B.
-        assert_eq!(r.objet.stats["FOR"], depart_d + 1);
+        // Stats additionnées : 2 + 1.
+        assert_eq!(r.objet.stats["FOR"], 3);
+        assert_eq!(r.apercu.stats["FOR"], 3);
 
         // L'autre objet a disparu, l'objet de base est toujours équipé.
         let restant: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM stuff WHERE stuff_id = ?")
@@ -611,12 +595,12 @@ mod tests_base {
         let etat = equipement::etat(&pool, compte).await.unwrap();
         assert_eq!(etat.objets.len(), 1);
         assert!(etat.objets[0].equipe);
-        assert_eq!(etat.bonus["FOR"], depart_d + 1);
+        assert_eq!(etat.bonus["FOR"], 3);
 
         // La colonne historique `attack` suit la stat principale.
         let attaque: i64 = sqlx::query_scalar("SELECT attack FROM equipment WHERE stuff_id = ?")
             .bind(a).fetch_one(&pool).await.unwrap();
-        assert_eq!(attaque, depart_d + 1);
+        assert_eq!(attaque, 3);
 
         // Une variante de marché existe pour le nouveau rang.
         let variantes: i64 = sqlx::query_scalar(

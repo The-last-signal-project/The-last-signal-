@@ -5,7 +5,7 @@ use std::collections::HashMap;
 use uuid::Uuid;
 
 use crate::gameplay::amelioration::{self, Categorie, Materiau};
-use crate::gameplay::equipement::Emplacement;
+use crate::gameplay::equipement::{self, Emplacement};
 use crate::gameplay::objets::{
     AjouterRetirer,
     Arme,
@@ -854,7 +854,29 @@ impl Inventaire {
                         Materiau::depuis_label(&materiau).unwrap_or(Materiau::Bois),
                         emplacement,
                     ),
-                    None => (Categorie::par_defaut(&type_objet), Materiau::Bois, None),
+                    None => {
+                        // Objet absent de `objet_equipement` : on devine d'après
+                        // son nom (« casque de fer », « épée de pierre »...),
+                        // puis d'après son type en dernier recours.
+                        let devine = equipement::deviner_depuis_nom(nom);
+
+                        log::warn!(
+                            "« {nom} » n'est pas déclaré dans objet_equipement : catégorie, \
+                             emplacement et matériau devinés d'après son nom \
+                             (catégorie {:?}, emplacement {:?}, matériau {:?})",
+                            devine.categorie,
+                            devine.emplacement,
+                            devine.materiau,
+                        );
+
+                        (
+                            devine
+                                .categorie
+                                .unwrap_or_else(|| Categorie::par_defaut(&type_objet)),
+                            devine.materiau.unwrap_or(Materiau::Bois),
+                            devine.emplacement.map(|e| e.label().to_string()),
+                        )
+                    }
                 };
 
                 // Casque, plastron, jambières, bottes, anneau ou arme : il

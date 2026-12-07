@@ -40,6 +40,9 @@ impl Server {
 
         let world = World::new();
 
+        // Hordes de monstres, marche et coups : tâche de fond du serveur.
+        crate::combat::boucle::lancer(world.clone(), pool.clone());
+
         Ok(Self {
         listener,
         database,

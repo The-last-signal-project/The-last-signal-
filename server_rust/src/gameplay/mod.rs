@@ -3,6 +3,7 @@ pub mod dice;
 pub mod amelioration;
 pub mod equipement;
 pub mod fusion;
+pub mod rarete;
 pub mod objets;
 pub mod tresor;
 pub mod stuff_manager;

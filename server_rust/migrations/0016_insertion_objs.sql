@@ -94,10 +94,17 @@ VALUES
     prix_base,
     est_empilable
 )
-vALUES
-('épée de bois', 'armes', 'epee_bois.png', 30,0),
+VALUES
+('épée de bois', 'armes', 'epee_bois.png', 100,0),
 
-('épée de pierre', 'armes', 'epee_pierre.png', 60,0),
+('épée de pierre', 'armes', 'epee_pierre.png', 200,0),
+('épée de fer', 'armes', 'epee_fer.png', 300,0),
+('épée de diamant', 'armes', 'epee_bois.png', 400,0),
+('casque de bois', 'armes', 'casque_bois.png', 100,0),
+
+('casque de pierre', 'armes', 'casque_pierre.png', 200,0),
+('casque de fer', 'armes', 'casque_fer.png', 300,0),
+('outils',"material",'outils.png',500,0),
 ('potion de soin léger', 'potion', 'potion_de_soin_léger.png', 25,0),
 ('potion de soin modéré', 'potion', 'potion_de_soin_modéré.png', 35,0),
 ('potion de délivrance', 'potion', 'potion_de_délivrance.png', 200,0),

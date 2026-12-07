@@ -6,11 +6,12 @@ import struct
 import threading
 import uuid
 
-from PySide6.QtCore import QRectF, Qt, QTimer
+from PySide6.QtCore import QPointF, QRectF, Qt, QTimer
 from PySide6.QtGui import QBrush, QColor, QKeyEvent, QPainter, QPen
 from PySide6.QtWidgets import QApplication, QMainWindow
 
 from .client import Client
+from .combat_client import COOLDOWN_S, NOMS_ARMES, RAYON_CURSEUR, CombatClient
 from .market_window import MarketDialog
 from .upgrade_window import UpgradeDialog
 from .equip_window import EquipDialog
@@ -135,6 +136,13 @@ class Game(QMainWindow):
         )
 
         self.setFocus()
+
+        # Curseur en croix, suivi de la souris même sans clic (visée).
+        self.setCursor(Qt.CursorShape.CrossCursor)
+        self.setMouseTracking(True)
+
+        # Combat : arme choisie (touche C), clic pour attaquer, monstres.
+        self.combat = CombatClient()
 
         # =========================================================
         # MURS
@@ -444,6 +452,41 @@ class Game(QMainWindow):
         if packet_type == PacketType.FUSE_RESPONSE:
 
             self.handle_fuse_response(packet.payload)
+
+            return
+
+        # ---------------------------------------------------------
+        # COMBAT : monstres, réponse à mon attaque, événements
+        # ---------------------------------------------------------
+
+        if packet_type == PacketType.MONSTERS_STATE:
+
+            self.combat.maj_monstres(self.decode_json(packet.payload))
+            self.update()
+
+            return
+
+        if packet_type == PacketType.COMBAT_RESPONSE:
+
+            if self.combat.gerer_reponse(self.decode_json(packet.payload)):
+                self.request_stats()  # mana, XP, niveau, dégâts...
+
+            self.update()
+
+            return
+
+        if packet_type == PacketType.COMBAT_EVENT:
+
+            session = self.get_local_player_id()
+
+            if self.combat.gerer_evenement(
+                self.decode_json(packet.payload),
+                str(session) if session is not None else None,
+                (self.player_x + self.PLAYER_SIZE / 2, self.player_y),
+            ):
+                self.request_stats()  # mes PV ont changé
+
+            self.update()
 
             return
 
@@ -1009,8 +1052,49 @@ class Game(QMainWindow):
 
         self.update()
 
+    def send_combat_request(self, request: dict) -> None:
+        """Envoie une attaque (JSON) au serveur."""
+
+        self.client.send_packet(
+            Packet(
+                PacketType.COMBAT_REQUEST,
+                json.dumps(request).encode("utf-8"),
+            )
+        )
+
+    def mouseMoveEvent(self, event) -> None:
+        """Suit le curseur (visée)."""
+
+        self.combat.deplacer(event.position().x(), event.position().y())
+
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event) -> None:
+        """Relâche le clic gauche : un arc ou une arbalète bandé tire."""
+
+        if event.button() == Qt.MouseButton.LeftButton:
+
+            requete = self.combat.relacher(event.position().x(), event.position().y())
+
+            if requete is not None:
+                self.send_combat_request(requete)
+
+            event.accept()
+
+            return
+
+        super().mouseReleaseEvent(event)
+
+    def focusOutEvent(self, event) -> None:
+        """Une fenêtre qui prend le focus annule l'arc en train d'être bandé."""
+
+        self.combat.annuler_charge()
+
+        super().focusOutEvent(event)
+
     def mousePressEvent(self, event) -> None:
-        """Clic sur le bouton « Voir les détails » de l'inventaire."""
+        """Clic sur le bouton « Voir les détails » de l'inventaire, ou
+        attaque (clic gauche) quand l'inventaire est fermé."""
 
         if (
             self.inventory_open
@@ -1018,6 +1102,25 @@ class Game(QMainWindow):
             and self.inventory_details_rect.contains(event.position())
         ):
             self.toggle_inventory_details()
+
+            event.accept()
+
+            return
+
+        # Clic gauche : attaque de l'arme choisie (clic maintenu pour un arc).
+        if (
+            event.button() == Qt.MouseButton.LeftButton
+            and not self.inventory_open
+        ):
+
+            requete = self.combat.appuyer(
+                event.position().x(),
+                event.position().y(),
+                self.stats_data,
+            )
+
+            if requete is not None:
+                self.send_combat_request(requete)
 
             event.accept()
 
@@ -1129,7 +1232,7 @@ class Game(QMainWindow):
         "equip": {"equip", "unequip"},
         "upgrade": {"money", "level"},
         "market": {"sell", "cancel_sale", "buy"},
-        "fuse": {"fuse"},
+        "fuse": {"fuse", "rarity_up"},
     }
 
     @staticmethod
@@ -1224,10 +1327,19 @@ class Game(QMainWindow):
             f"FOR {d['FOR']:.0f}   DEX {d['DEX']:.0f}   CON {d['CON']:.0f}",
             f"INT {d['INT']:.0f}   SAG {d['SAG']:.0f}   CHA {d['CHA']:.0f}",
             f"DEF {d['DEF']:.0f}   Vitesse {d['vitesse']:.0f}",
+            f"Armure {d.get('points_armure', 0):.0f}  (+{d.get('points_armure', 0) / 2:.1f} DEF)",
             f"Contact {d['att_contact']:.0f}   Distance {d['att_distance']:.0f}",
-            f"Magie {d['att_magique']:.0f}   Explosif {d['att_explosive']:.0f}",
+            f"Magie {d['att_magique']:.0f}   Feu {d['att_explosive']:.0f}",
+            (
+                f"Degats  contact {d.get('degats_contact', 0):.0f}   "
+                f"distance {d.get('degats_distance', 0):.0f}"
+            ),
+            (
+                f"Degats  feu {d.get('degats_feu', 0):.0f}   "
+                f"magie {d.get('degats_magique', 0):.0f}"
+            ),
             f"Portee {d['portee']:.0f}   Precision {d['precision']:.1f}",
-            f"Crit {d['taux_critique']:.1f}%  (+{d['critique']:.0f}% degats)",
+            f"Crit {d['taux_critique']:.1f}%  (+{d['critique']:.0f} degats)",
             f"Res elem {d['res_elements']:.1f}   Res poison {d['res_poisons']:.1f}",
         ]
 
@@ -1235,6 +1347,132 @@ class Game(QMainWindow):
             lines.append("Affixs : " + ", ".join(d["affixs"]))
 
         return lines
+
+    # =============================================================
+    # COMBAT : monstres, effets, arme, recharge, journal
+    # =============================================================
+
+    @staticmethod
+    def _couleur(rgb: tuple, alpha: int = 255) -> QColor:
+        return QColor(rgb[0], rgb[1], rgb[2], max(0, min(255, alpha)))
+
+    def draw_combat(self, painter: QPainter) -> None:
+        """Dessine les monstres, la visée, les effets, l'arme et le journal."""
+
+        combat = self.combat
+        maintenant = combat.horloge()
+        cx, cy = combat.curseur
+
+        # ----- monstres : carré, niveau, barre de vie -----
+        for monstre in combat.monstres:
+
+            x, y = monstre.get("x", 0), monstre.get("y", 0)
+            taille = self.PLAYER_SIZE
+
+            painter.setPen(QPen(QColor(255, 255, 255), 1))
+            painter.setBrush(QBrush(QColor(150, 30, 30)))
+            painter.drawRect(QRectF(x, y, taille, taille))
+
+            painter.drawText(
+                QRectF(x, y, taille, taille),
+                int(Qt.AlignmentFlag.AlignCenter),
+                str(monstre.get("niv", "?")),
+            )
+
+            hp, hp_max = monstre.get("hp", 0), max(1, monstre.get("hp_max", 1))
+            ratio = max(0.0, min(1.0, hp / hp_max))
+
+            painter.setPen(Qt.NoPen)
+            painter.setBrush(QBrush(QColor(40, 40, 40)))
+            painter.drawRect(QRectF(x, y - 7, taille, 4))
+            painter.setBrush(QBrush(self.couleur_durabilite(hp, hp_max)))
+            painter.drawRect(QRectF(x, y - 7, taille * ratio, 4))
+
+        # ----- zone de visée : les monstres dans ce rayon sont ciblés -----
+        painter.setBrush(Qt.NoBrush)
+        painter.setPen(QPen(QColor(255, 255, 255, 70), 1, Qt.PenStyle.DashLine))
+        painter.drawEllipse(QPointF(cx, cy), RAYON_CURSEUR, RAYON_CURSEUR)
+
+        # ----- effets : traits d'attaque et textes flottants -----
+        for effet in combat.effets_actifs():
+
+            progression = effet.progression(maintenant)
+
+            if effet.genre == "trait":
+
+                painter.setPen(QPen(self._couleur(effet.couleur, int(255 * (1 - progression))), 3))
+                painter.drawLine(QPointF(effet.x, effet.y), QPointF(effet.x2, effet.y2))
+
+            else:
+
+                painter.setPen(QPen(self._couleur(effet.couleur, int(255 * (1 - progression)))))
+                painter.drawText(
+                    QPointF(effet.x - 10, effet.y - 28 * progression),
+                    effet.texte,
+                )
+
+        # ----- arc en cours de bandage -----
+        charge = combat.charge_ratio()
+
+        if charge is not None:
+
+            painter.setPen(QPen(QColor(255, 255, 255), 1))
+            painter.setBrush(QBrush(QColor(40, 40, 40)))
+            painter.drawRect(QRectF(cx - 30, cy + 20, 60, 7))
+
+            painter.setPen(Qt.NoPen)
+            painter.setBrush(QBrush(QColor(60, 190, 70) if charge >= 1 else QColor(230, 160, 40)))
+            painter.drawRect(QRectF(cx - 29, cy + 21, 58 * charge, 5))
+
+        self.draw_arme_hud(painter)
+
+        # ----- journal du combat (en bas à gauche) -----
+        painter.setPen(QPen(QColor(235, 235, 235)))
+
+        lignes = combat.lignes_journal()
+
+        for i, ligne in enumerate(lignes):
+            painter.drawText(
+                10,
+                self.WORLD_HEIGHT - 12 - 16 * (len(lignes) - 1 - i),
+                ligne,
+            )
+
+    def draw_arme_hud(self, painter: QPainter) -> None:
+        """Arme choisie (touche C) et recharge, en bas au centre."""
+
+        combat = self.combat
+        objet = combat.arme_courante(self.stats_data)
+
+        x, w = 350, 300
+        y = self.WORLD_HEIGHT - 62
+
+        painter.setPen(QPen(Qt.white, 1))
+        painter.setBrush(QBrush(QColor(0, 0, 0, 190)))
+        painter.drawRect(QRectF(x, y, w, 50))
+
+        if objet is None:
+            titre = "[C] Aucune arme équipée  (E : équipement)"
+        else:
+            titre = f"[C] {NOMS_ARMES[combat.arme]} : {objet.get('nom', '?')}"
+
+        painter.drawText(QPointF(x + 8, y + 18), titre)
+
+        reste = combat.cooldown_restant()
+
+        painter.setPen(QPen(Qt.white, 1))
+        painter.setBrush(QBrush(QColor(40, 40, 40)))
+        painter.drawRect(QRectF(x + 8, y + 26, w - 16, 16))
+
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(QBrush(QColor(60, 190, 70) if reste <= 0 else QColor(200, 130, 40)))
+        painter.drawRect(QRectF(x + 9, y + 27, (w - 18) * (1 - min(1.0, reste / COOLDOWN_S)), 14))
+
+        painter.setPen(QPen(Qt.white))
+        painter.drawText(
+            QPointF(x + 12, y + 39),
+            "Prêt" if reste <= 0 else f"Recharge {reste:.1f} s",
+        )
 
     def draw_stats_hud(self, painter: QPainter) -> None:
         """Panneau en haut a gauche : nom, vie, mana et faim (les autres
@@ -1729,6 +1967,11 @@ class Game(QMainWindow):
             self.open_fuse()
             return
 
+        # C : change d'arme parmi celles qui sont équipées
+        if event.key() == Qt.Key.Key_C:
+            self.combat.choisir_arme_suivante(self.stats_data)
+            return
+
         # I : ouvre / ferme l'inventaire (Échap le ferme aussi)
         if event.key() == Qt.Key.Key_I:
             self.toggle_inventory()
@@ -1847,6 +2090,10 @@ class Game(QMainWindow):
         )
 
         self.draw_local_player(
+            painter
+        )
+
+        self.draw_combat(
             painter
         )
 

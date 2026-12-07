@@ -27,7 +27,8 @@ ALTER TABLE equipment ADD COLUMN materiau TEXT NOT NULL DEFAULT 'Bois'
         'Fer',
         'Diamant',
         'Mithril',
-        'Oricalque'
+        'Oricalque',
+        'Trixium'
     ));
 
 ALTER TABLE equipment ADD COLUMN niveau INTEGER NOT NULL DEFAULT 1
@@ -240,7 +241,8 @@ CREATE TABLE IF NOT EXISTS objet_equipement (
             'Fer',
             'Diamant',
             'Mithril',
-            'Oricalque'
+            'Oricalque',
+            'Trixium'
         )),
 
     FOREIGN KEY (objet_id)
@@ -260,9 +262,21 @@ INSERT INTO objet_equipement (objet_id, categorie, materiau)
 SELECT objet_id, 'arme_contact', 'Pierre'
 FROM objets_dispo
 WHERE nom = 'épée de pierre';
+INSERT INTO objet_equipement (objet_id, categorie, materiau)
+SELECT objet_id, 'arme_contact', 'Fer'
+FROM objets_dispo
+WHERE nom = 'épée de fer';
 
--- Le matériau multiplie maintenant le prix (Pierre = x2) : le prix du
--- catalogue devient celui de la version en bois, soit 30 pour une épée.
-UPDATE objets_dispo
-SET prix_base = 30
-WHERE nom = 'épée de pierre';
+INSERT INTO objet_equipement (objet_id, categorie, materiau)
+SELECT objet_id, 'equipement', 'Bois'
+FROM objets_dispo
+WHERE nom = 'casque de bois';
+
+INSERT INTO objet_equipement (objet_id, categorie, materiau)
+SELECT objet_id, 'equipement', 'Pierre'
+FROM objets_dispo
+WHERE nom = 'casque de pierre';
+INSERT INTO objet_equipement (objet_id, categorie, materiau)
+SELECT objet_id, 'equipement', 'Fer'
+FROM objets_dispo
+WHERE nom = 'casque de fer';

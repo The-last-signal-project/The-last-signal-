@@ -5,6 +5,7 @@ use log::{error, info};
 use tokio::sync::{broadcast, Mutex};
 use uuid::Uuid;
 
+use crate::combat::EtatCombat;
 use crate::network::packet::{Packet, PacketType};
 use crate::world::treasure_zone::{move_allowed, Rect, ZoneState};
 
@@ -35,6 +36,10 @@ pub struct World {
     pub tx: broadcast::Sender<Packet>,
     /// Clé, porte et trésor (état partagé, autoritaire).
     pub zone: Arc<Mutex<ZoneState>>,
+    /// Monstres et recharge des attaques (voir `combat`).
+    pub combat: Arc<Mutex<EtatCombat>>,
+    /// Compte (account_id) de chaque joueur présent, par session.
+    pub comptes: Arc<Mutex<HashMap<Uuid, i64>>>,
 }
 
 impl World {
@@ -49,7 +54,22 @@ impl World {
             positions: Arc::new(Mutex::new(HashMap::new())),
             tx,
             zone: Arc::new(Mutex::new(ZoneState::new())),
+            combat: Arc::new(Mutex::new(EtatCombat::new())),
+            comptes: Arc::new(Mutex::new(HashMap::new())),
         }
+    }
+
+    // =============================================================
+    // COMPTES DES JOUEURS PRÉSENTS
+    // =============================================================
+
+    /// Associe une session à son compte (appelé quand le joueur apparaît).
+    pub async fn enregistrer_compte(&self, session: Uuid, account_id: i64) {
+        self.comptes.lock().await.insert(session, account_id);
+    }
+
+    pub async fn compte_de(&self, session: Uuid) -> Option<i64> {
+        self.comptes.lock().await.get(&session).copied()
     }
 
     // =============================================================
@@ -103,6 +123,9 @@ impl World {
                 );
             }
         }
+
+        self.comptes.lock().await.remove(&player_id);
+        self.combat.lock().await.oublier_joueur(player_id);
 
         // Si le joueur portait la clé (ou le trésor), la manche repart.
         // Le verrou des positions est relâché avant de prendre celui de la zone.

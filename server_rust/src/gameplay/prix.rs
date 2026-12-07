@@ -47,7 +47,7 @@ pub fn ratio_durabilite(durabilite: Option<i64>, durabilite_de_base: i64) -> f64
 
 /// Le prix ne tombe jamais à 0 : au minimum 1 % du prix de référence (et le
 /// prix d'une ligne de marché doit rester > 0).
-const FACTEUR_MIN: f64 = 0.01;
+pub const FACTEUR_MIN: f64 = 0.01;
 
 /// Multiplicateur de prix de la rareté (à ajuster à ta convenance).
 pub fn multiplicateur_rarete(rarete: Rarete) -> f64 {
@@ -66,7 +66,7 @@ pub fn multiplicateur_rarete(rarete: Rarete) -> f64 {
 ///
 /// Une rareté ou un rang inconnu compte pour 1.
 ///
-/// Le matériau (Bois x1 ... Oricalque x120) multiplie aussi le prix, ainsi
+/// Le matériau (Bois x1 ... Oricalque x120, Trixium x300) multiplie aussi le prix, ainsi
 /// que les `buffs` : stats actuelles / stats de départ de l'exemplaire
 /// (1 pour un exemplaire neuf). Un matériau inconnu ou absent compte pour 1.
 ///
@@ -279,14 +279,14 @@ mod tests {
 
         // Plus le matériau est précieux, plus le prix monte (bois -> oricalque).
         let mut precedent = 0.0;
-        for nom in ["Bois", "Pierre", "Cuivre", "Fer", "Diamant", "Mithril", "Oricalque"] {
+        for nom in ["Bois", "Pierre", "Cuivre", "Fer", "Diamant", "Mithril", "Oricalque", "Trixium"] {
             let materiau = Materiau::depuis_label(nom);
             let neuf = durabilite_de_base(None, None, materiau);
             let f = facteur_qualite("armes", None, None, Some(neuf), Some(nom), None);
             assert!(f > precedent, "{nom}");
             precedent = f;
         }
-        assert!(proche(precedent, 120.0));
+        assert!(proche(precedent, 300.0)); // le plus précieux : Trixium
     }
 
     #[test]

@@ -1209,6 +1209,37 @@ impl PacketHandler {
             }
 
             // =================================================
+            // COMBAT : ATTAQUE D'UN JOUEUR (JSON)
+            // =================================================
+
+            PacketType::CombatRequest => {
+                let account_id = match client.account_id() {
+                    Some(id) => id,
+
+                    None => {
+                        return HandlerResult::Response(Packet::new(
+                            PacketType::CombatResponse,
+                            br#"{"action":"attack","ok":false,"message":"Compte non selectionne"}"#.to_vec(),
+                        ));
+                    }
+                };
+
+                let reponse = crate::combat::attaque::traiter(
+                    client.world(),
+                    &pool,
+                    client.session_id(),
+                    account_id,
+                    &packet.payload,
+                )
+                .await;
+
+                HandlerResult::Response(Packet::new(
+                    PacketType::CombatResponse,
+                    reponse,
+                ))
+            }
+
+            // =================================================
             // DÉPLACEMENT
             // =================================================
 
@@ -1865,6 +1896,9 @@ impl PacketHandler {
             | PacketType::UpgradeResponse
             | PacketType::EquipResponse
             | PacketType::FuseResponse
+            | PacketType::MonstersState
+            | PacketType::CombatResponse
+            | PacketType::CombatEvent
             | PacketType::Session
             | PacketType::AccountListResponse
             | PacketType::AccountResult => {

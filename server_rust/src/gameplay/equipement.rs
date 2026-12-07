@@ -14,7 +14,8 @@ use std::collections::{BTreeMap, HashMap};
 use serde::Serialize;
 use sqlx::SqlitePool;
 
-use crate::gameplay::amelioration::Categorie;
+use crate::gameplay::amelioration::{self, Categorie, Materiau};
+use crate::gameplay::objets::{Rank, Rarete};
 
 fn erreur(message: impl Into<String>) -> sqlx::Error {
     sqlx::Error::Protocol(message.into())
@@ -106,6 +107,157 @@ impl Emplacement {
                 .map(|(_, e)| e)
             }
         }
+    }
+}
+
+// ============================================================
+// CLASSEMENT D'UN OBJET D'APRÈS SON NOM
+// ============================================================
+
+/// Ce qu'on devine du nom d'un objet (« casque de fer », « épée de bois »...).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct ClasseDevinee {
+    pub categorie: Option<Categorie>,
+    pub emplacement: Option<Emplacement>,
+    pub materiau: Option<Materiau>,
+}
+
+/// Minuscules et sans accents : « Jambières » -> « jambieres ».
+fn normaliser(texte: &str) -> String {
+    texte
+        .to_lowercase()
+        .chars()
+        .map(|c| match c {
+            'é' | 'è' | 'ê' | 'ë' => 'e',
+            'à' | 'â' | 'ä' => 'a',
+            'î' | 'ï' => 'i',
+            'ô' | 'ö' => 'o',
+            'ù' | 'û' | 'ü' => 'u',
+            'ç' => 'c',
+            autre => autre,
+        })
+        .collect()
+}
+
+/// Mots (sans accents, au singulier ou au pluriel) qui désignent un type
+/// d'objet. L'ordre n'a pas d'importance : le premier mot du nom qui
+/// correspond l'emporte.
+const MOTS_TYPE: &[(&str, Categorie, Option<Emplacement>)] = &[
+    // Équipements
+    ("casque", Categorie::Equipement, Some(Emplacement::Casque)),
+    ("casques", Categorie::Equipement, Some(Emplacement::Casque)),
+    ("heaume", Categorie::Equipement, Some(Emplacement::Casque)),
+    ("heaumes", Categorie::Equipement, Some(Emplacement::Casque)),
+    ("capuche", Categorie::Equipement, Some(Emplacement::Casque)),
+    ("chapeau", Categorie::Equipement, Some(Emplacement::Casque)),
+    ("couronne", Categorie::Equipement, Some(Emplacement::Casque)),
+    ("plastron", Categorie::Equipement, Some(Emplacement::Plastron)),
+    ("plastrons", Categorie::Equipement, Some(Emplacement::Plastron)),
+    ("cuirasse", Categorie::Equipement, Some(Emplacement::Plastron)),
+    ("cuirasses", Categorie::Equipement, Some(Emplacement::Plastron)),
+    ("armure", Categorie::Equipement, Some(Emplacement::Plastron)),
+    ("armures", Categorie::Equipement, Some(Emplacement::Plastron)),
+    ("tunique", Categorie::Equipement, Some(Emplacement::Plastron)),
+    ("robe", Categorie::Equipement, Some(Emplacement::Plastron)),
+    ("jambiere", Categorie::Equipement, Some(Emplacement::Jambieres)),
+    ("jambieres", Categorie::Equipement, Some(Emplacement::Jambieres)),
+    ("pantalon", Categorie::Equipement, Some(Emplacement::Jambieres)),
+    ("greve", Categorie::Equipement, Some(Emplacement::Jambieres)),
+    ("greves", Categorie::Equipement, Some(Emplacement::Jambieres)),
+    ("botte", Categorie::Equipement, Some(Emplacement::Bottes)),
+    ("bottes", Categorie::Equipement, Some(Emplacement::Bottes)),
+    ("bottine", Categorie::Equipement, Some(Emplacement::Bottes)),
+    ("bottines", Categorie::Equipement, Some(Emplacement::Bottes)),
+    ("chaussure", Categorie::Equipement, Some(Emplacement::Bottes)),
+    ("chaussures", Categorie::Equipement, Some(Emplacement::Bottes)),
+    ("sandale", Categorie::Equipement, Some(Emplacement::Bottes)),
+    ("sandales", Categorie::Equipement, Some(Emplacement::Bottes)),
+    // Anneaux
+    ("anneau", Categorie::Anneau, Some(Emplacement::Anneau)),
+    ("anneaux", Categorie::Anneau, Some(Emplacement::Anneau)),
+    ("bague", Categorie::Anneau, Some(Emplacement::Anneau)),
+    ("bagues", Categorie::Anneau, Some(Emplacement::Anneau)),
+    // Armes à distance
+    ("arc", Categorie::ArmeDistance, None),
+    ("arcs", Categorie::ArmeDistance, None),
+    ("arbalete", Categorie::ArmeDistance, None),
+    ("arbaletes", Categorie::ArmeDistance, None),
+    ("fronde", Categorie::ArmeDistance, None),
+    ("javelot", Categorie::ArmeDistance, None),
+    // Armes à feu
+    ("fusil", Categorie::ArmeFeu, None),
+    ("fusils", Categorie::ArmeFeu, None),
+    ("pistolet", Categorie::ArmeFeu, None),
+    ("pistolets", Categorie::ArmeFeu, None),
+    ("revolver", Categorie::ArmeFeu, None),
+    ("mousquet", Categorie::ArmeFeu, None),
+    ("carabine", Categorie::ArmeFeu, None),
+    // Armes magiques
+    ("baton", Categorie::ArmeMagique, None),
+    ("batons", Categorie::ArmeMagique, None),
+    ("baguette", Categorie::ArmeMagique, None),
+    ("baguettes", Categorie::ArmeMagique, None),
+    ("sceptre", Categorie::ArmeMagique, None),
+    ("grimoire", Categorie::ArmeMagique, None),
+    ("orbe", Categorie::ArmeMagique, None),
+    // Armes de contact
+    ("epee", Categorie::ArmeContact, None),
+    ("epees", Categorie::ArmeContact, None),
+    ("dague", Categorie::ArmeContact, None),
+    ("dagues", Categorie::ArmeContact, None),
+    ("hache", Categorie::ArmeContact, None),
+    ("haches", Categorie::ArmeContact, None),
+    ("lance", Categorie::ArmeContact, None),
+    ("lances", Categorie::ArmeContact, None),
+    ("masse", Categorie::ArmeContact, None),
+    ("massue", Categorie::ArmeContact, None),
+    ("marteau", Categorie::ArmeContact, None),
+    ("sabre", Categorie::ArmeContact, None),
+    ("katana", Categorie::ArmeContact, None),
+    ("rapiere", Categorie::ArmeContact, None),
+    ("glaive", Categorie::ArmeContact, None),
+    ("fleau", Categorie::ArmeContact, None),
+    ("poignard", Categorie::ArmeContact, None),
+    ("trident", Categorie::ArmeContact, None),
+];
+
+/// Mots qui désignent un matériau.
+const MOTS_MATERIAU: &[(&str, Materiau)] = &[
+    ("bois", Materiau::Bois),
+    ("pierre", Materiau::Pierre),
+    ("cuivre", Materiau::Cuivre),
+    ("fer", Materiau::Fer),
+    ("diamant", Materiau::Diamant),
+    ("mithril", Materiau::Mithril),
+    ("oricalque", Materiau::Oricalque),
+    ("orichalque", Materiau::Oricalque),
+    ("trixium", Materiau::Trixium),
+];
+
+/// Devine catégorie, emplacement et matériau d'un objet d'après son nom,
+/// pour les objets qui ne sont pas déclarés dans `objet_equipement`.
+/// Exemples : « casque de fer » -> équipement, casque, fer ;
+/// « épée de pierre » -> arme de contact, pierre.
+pub fn deviner_depuis_nom(nom: &str) -> ClasseDevinee {
+    let nom = normaliser(nom);
+    let mots: Vec<&str> = nom
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|m| !m.is_empty())
+        .collect();
+
+    let type_trouve = mots
+        .iter()
+        .find_map(|mot| MOTS_TYPE.iter().find(|(m, _, _)| m == mot));
+
+    let materiau = mots
+        .iter()
+        .find_map(|mot| MOTS_MATERIAU.iter().find(|(m, _)| m == mot))
+        .map(|(_, materiau)| *materiau);
+
+    ClasseDevinee {
+        categorie: type_trouve.map(|(_, categorie, _)| *categorie),
+        emplacement: type_trouve.and_then(|(_, _, emplacement)| *emplacement),
+        materiau,
     }
 }
 
@@ -249,6 +401,69 @@ pub async fn portes(pool: &SqlitePool, account_id: i64) -> Result<Vec<ObjetPorte
     portes.sort_by_key(|(ordre, _)| *ordre);
 
     Ok(portes.into_iter().map(|(_, objet)| objet).collect())
+}
+
+/// Apports des objets équipés et en état : points d'armure et dégâts de
+/// chaque catégorie d'arme.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Contributions {
+    /// Somme des points des armures (casque, plastron, jambières, bottes).
+    pub points_armure: i64,
+    pub degats_contact: i64,
+    pub degats_distance: i64,
+    pub degats_feu: i64,
+    pub degats_magique: i64,
+}
+
+/// Points d'armure et dégâts apportés par ce que le compte porte.
+///
+/// Chaque pièce vaut niveau x (matière + rareté + rang) (voir
+/// `amelioration::points_objet`) : une armure ajoute des points d'armure, une
+/// arme ajoute des dégâts à SA catégorie. Les anneaux n'en donnent pas. Un
+/// objet cassé (durabilité 0) ne donne rien.
+pub async fn contributions(
+    pool: &SqlitePool,
+    account_id: i64,
+) -> Result<Contributions, sqlx::Error> {
+    let lignes: Vec<(String, i64, String, Option<String>, Option<String>)> = sqlx::query_as(
+        r#"
+        SELECT eq.categorie, eq.niveau, eq.materiau, s.rarete, s.rang
+        FROM equipped_items ei
+        JOIN stuff s      ON s.stuff_id = ei.stuff_id
+        JOIN equipment eq ON eq.stuff_id = ei.stuff_id
+        WHERE ei.account_id = ?1 AND s.account_id = ?1 AND s.visible = 1
+          AND eq.durability > 0
+        "#,
+    )
+    .bind(account_id)
+    .fetch_all(pool)
+    .await?;
+
+    let mut total = Contributions::default();
+
+    for (categorie, niveau, materiau, rarete, rang) in lignes {
+        let Some(categorie) = Categorie::depuis_label(&categorie) else {
+            continue;
+        };
+
+        let points = amelioration::points_objet(
+            niveau,
+            Materiau::depuis_label(&materiau),
+            rarete.as_deref().and_then(Rarete::depuis_label),
+            rang.as_deref().and_then(Rank::depuis_label),
+        );
+
+        match categorie {
+            Categorie::Equipement => total.points_armure += points,
+            Categorie::ArmeContact => total.degats_contact += points,
+            Categorie::ArmeDistance => total.degats_distance += points,
+            Categorie::ArmeFeu => total.degats_feu += points,
+            Categorie::ArmeMagique => total.degats_magique += points,
+            Categorie::Anneau => {}
+        }
+    }
+
+    Ok(total)
 }
 
 /// Somme des stats des objets équipés et en état. Sert au calcul des stats
@@ -584,5 +799,448 @@ mod tests {
         assert_eq!(portes[0]["nom"], "épée de bois");
         assert_eq!(portes[0]["durabilite"], 450);
         assert_eq!(portes[0]["durabilite_max"], 900); // 500 + 2 x 200 (rang E)
+    }
+
+    // ----- classement d'un objet non déclaré dans objet_equipement -----
+
+    #[test]
+    fn le_nom_donne_la_categorie_l_emplacement_et_le_materiau() {
+        use Categorie as C;
+        use Emplacement as E;
+
+        let d = |nom| deviner_depuis_nom(nom);
+
+        assert_eq!(d("casque de fer"), ClasseDevinee { categorie: Some(C::Equipement), emplacement: Some(E::Casque), materiau: Some(Materiau::Fer) });
+        assert_eq!(d("Plastron en cuivre").emplacement, Some(E::Plastron));
+        assert_eq!(d("Plastron en cuivre").materiau, Some(Materiau::Cuivre));
+        assert_eq!(d("jambières de mithril").emplacement, Some(E::Jambieres));
+        assert_eq!(d("jambières de mithril").materiau, Some(Materiau::Mithril));
+        assert_eq!(d("bottes de diamant").emplacement, Some(E::Bottes));
+        assert_eq!(d("bottes de diamant").materiau, Some(Materiau::Diamant));
+        assert_eq!(d("anneau d'oricalque").categorie, Some(C::Anneau));
+        assert_eq!(d("anneau d'oricalque").materiau, Some(Materiau::Oricalque));
+        assert_eq!(d("casque de trixium").materiau, Some(Materiau::Trixium));
+        assert_eq!(d("épée de pierre").categorie, Some(C::ArmeContact));
+        assert_eq!(d("épée de pierre").materiau, Some(Materiau::Pierre));
+        assert_eq!(d("épée de fer").materiau, Some(Materiau::Fer));
+        assert_eq!(d("épée de bois").materiau, Some(Materiau::Bois));
+        assert_eq!(d("arc en bois").categorie, Some(C::ArmeDistance));
+        assert_eq!(d("fusil de fer").categorie, Some(C::ArmeFeu));
+        assert_eq!(d("bâton de cuivre").categorie, Some(C::ArmeMagique));
+
+        // Les armes n'ont pas d'emplacement à part : celui de leur catégorie.
+        assert_eq!(d("épée de fer").emplacement, None);
+
+        // Des mots qui en contiennent d'autres ne se confondent pas.
+        assert_eq!(d("marche de bois").categorie, None);
+        assert_eq!(d("fruit et légumes"), ClasseDevinee::default());
+    }
+
+    async fn au_catalogue(pool: &SqlitePool, nom: &str, type_objet: &str) {
+        sqlx::query(
+            "INSERT INTO objets_dispo (nom, type, image_path, prix_base, est_empilable)
+             VALUES (?, ?, 'x.png', 30, 0)",
+        )
+        .bind(nom)
+        .bind(type_objet)
+        .execute(pool)
+        .await
+        .unwrap();
+    }
+
+    #[tokio::test]
+    async fn des_objets_ajoutes_sans_objet_equipement_sont_bien_classes() {
+        let (pool, compte) = base_prete().await;
+
+        // Cas rapporté : un casque saisi avec le type « armes », comme une épée,
+        // et des épées de pierre / de fer sans ligne dans objet_equipement.
+        au_catalogue(&pool, "heaume de fer", "armes").await;
+        au_catalogue(&pool, "glaive de fer", "armes").await;
+        au_catalogue(&pool, "plastron de cuivre", "equipment").await;
+        au_catalogue(&pool, "jambières de diamant", "equipment").await;
+        au_catalogue(&pool, "bottes de mithril", "equipment").await;
+
+        let casque = donner(&pool, compte, "heaume de fer", Rank::E).await;
+        let fer = donner(&pool, compte, "glaive de fer", Rank::E).await;
+        let plastron = donner(&pool, compte, "plastron de cuivre", Rank::E).await;
+        let jambieres = donner(&pool, compte, "jambières de diamant", Rank::E).await;
+        let bottes = donner(&pool, compte, "bottes de mithril", Rank::E).await;
+        let pierre = donner(&pool, compte, "épée de pierre", Rank::E).await;
+
+        for (stuff, categorie, emplacement, materiau, amelioration) in [
+            (casque, "equipement", "casque", "Fer", "amélioration casque"),
+            (fer, "arme_contact", "arme_contact", "Fer", "amélioration pour épée"),
+            (plastron, "equipement", "plastron", "Cuivre", "amélioration plastron"),
+            (jambieres, "equipement", "jambieres", "Diamant", "amélioration jambières"),
+            (bottes, "equipement", "bottes", "Mithril", "amélioration bottes"),
+            (pierre, "arme_contact", "arme_contact", "Pierre", "amélioration pour épée"),
+        ] {
+            let e = crate::gameplay::amelioration::etat(&pool, compte, stuff).await.unwrap();
+            assert_eq!(e.categorie, categorie, "{}", e.nom);
+            assert_eq!(e.materiau, materiau, "{}", e.nom);
+            assert_eq!(e.objet_amelioration, amelioration, "{}", e.nom);
+
+            let ligne: String = sqlx::query_scalar("SELECT emplacement FROM equipment WHERE stuff_id = ?")
+                .bind(stuff).fetch_one(&pool).await.unwrap();
+            assert_eq!(ligne, emplacement, "{}", e.nom);
+        }
+
+        // Le casque porte des stats d'équipement (DEF, CON), pas de FOR.
+        let e = crate::gameplay::amelioration::etat(&pool, compte, casque).await.unwrap();
+        assert!(e.stats.contains_key("DEF") && e.stats.contains_key("CON"));
+        assert!(!e.stats.contains_key("FOR"));
+
+        // Il se range dans l'emplacement casque, pas dans celui des armes.
+        let etat = etat(&pool, compte).await.unwrap();
+        let objet = etat.objets.iter().find(|o| o.stuff_id == casque).unwrap();
+        assert_eq!(objet.emplacement.as_deref(), Some("casque"));
+        equiper(&pool, compte, casque).await.unwrap();
+        equiper(&pool, compte, fer).await.unwrap();
+        let etat = super::etat(&pool, compte).await.unwrap();
+        assert_eq!(etat.objets.iter().filter(|o| o.equipe).count(), 2);
+    }
+
+    #[tokio::test]
+    async fn la_declaration_dans_objet_equipement_l_emporte_sur_le_nom() {
+        let (pool, compte) = base_prete().await;
+
+        au_catalogue(&pool, "heaume de fer", "equipment").await;
+        sqlx::query(
+            "INSERT INTO objet_equipement (objet_id, categorie, materiau, emplacement)
+             SELECT objet_id, 'equipement', 'Mithril', 'bottes' FROM objets_dispo WHERE nom = 'heaume de fer'",
+        )
+        .execute(&pool).await.unwrap();
+
+        let stuff = donner(&pool, compte, "heaume de fer", Rank::E).await;
+        let e = crate::gameplay::amelioration::etat(&pool, compte, stuff).await.unwrap();
+        assert_eq!(e.materiau, "Mithril");
+
+        let etat = etat(&pool, compte).await.unwrap();
+        assert_eq!(etat.objets[0].emplacement.as_deref(), Some("bottes"));
+    }
+
+    // ----- jauges proportionnelles aux maximums -----
+
+    async fn jauges(pool: &SqlitePool, compte: i64) -> (f64, f64, f64, f64, f64, f64) {
+        let s = crate::gameplay::character_stats::snapshot(pool, compte).await.unwrap();
+        let v = |k: &str| s[k].as_f64().unwrap();
+        (v("hp"), v("hp_max"), v("mp"), v("mp_max"), v("bouff"), v("bouff_max"))
+    }
+
+    #[tokio::test]
+    async fn les_jauges_gardent_leur_proportion_quand_les_maximums_changent() {
+        let (pool, compte) = base_prete().await;
+
+        // Épéiste : vie max 15 + 14/2 = 22, mana max 2 x 8 = 16, faim max 20.
+        let (hp, hp_max, mp, mp_max, bouff, bouff_max) = jauges(&pool, compte).await;
+        assert_eq!((hp, hp_max, mp, mp_max, bouff, bouff_max), (22.0, 22.0, 16.0, 16.0, 20.0, 20.0));
+
+        // Vie à 50 %, mana à 25 %, faim à 75 %.
+        sqlx::query("UPDATE character_stats SET hp = 11, mp = 4, bouff = 15 WHERE account_id = ?")
+            .bind(compte).execute(&pool).await.unwrap();
+
+        // Rien ne change tant que les maximums ne bougent pas (relire est sans effet).
+        for _ in 0..3 {
+            let (hp, _, mp, _, bouff, _) = jauges(&pool, compte).await;
+            assert_eq!((hp, mp, bouff), (11.0, 4.0, 15.0));
+        }
+
+        // Une épée qui donne +22 de vie max et +16 de mana max : les maximums doublent.
+        let epee = donner(&pool, compte, "épée de bois", Rank::E).await;
+        sqlx::query(
+            "INSERT INTO equipment_stats (equipment_id, stat, valeur)
+             SELECT equipment_id, s.stat, s.v FROM equipment,
+                    (SELECT 'HP_max' AS stat, 22 AS v UNION ALL SELECT 'Mana_max', 16) s
+             WHERE stuff_id = ?",
+        )
+        .bind(epee).execute(&pool).await.unwrap();
+
+        equiper(&pool, compte, epee).await.unwrap();
+        let (hp, hp_max, mp, mp_max, bouff, bouff_max) = jauges(&pool, compte).await;
+        assert_eq!((hp_max, mp_max, bouff_max), (44.0, 32.0, 20.0));
+        // Mêmes proportions : 50 %, 25 %, 75 %.
+        assert_eq!((hp, mp, bouff), (22.0, 8.0, 15.0));
+        assert_eq!(hp / hp_max, 0.5);
+        assert_eq!(mp / mp_max, 0.25);
+
+        // On retire l'épée : les maximums redescendent, les proportions restent.
+        retirer(&pool, compte, "arme_contact").await.unwrap();
+        let (hp, hp_max, mp, mp_max, _, _) = jauges(&pool, compte).await;
+        assert_eq!((hp_max, mp_max), (22.0, 16.0));
+        assert_eq!((hp, mp), (11.0, 4.0));
+    }
+
+    #[tokio::test]
+    async fn plusieurs_changements_de_maximum_d_affilee_gardent_la_proportion() {
+        let (pool, compte) = base_prete().await;
+        jauges(&pool, compte).await;
+        sqlx::query("UPDATE character_stats SET hp = 5.5 WHERE account_id = ?") // 25 % de 22
+            .bind(compte).execute(&pool).await.unwrap();
+
+        // La constitution monte deux fois sans relire les stats entre les deux.
+        for con in [18, 30] {
+            sqlx::query("UPDATE character_stats SET stat_con = ? WHERE account_id = ?")
+                .bind(con).bind(compte).execute(&pool).await.unwrap();
+        }
+
+        let (hp, hp_max, ..) = jauges(&pool, compte).await;
+        assert_eq!(hp_max, 30.0); // 15 + 30 / 2
+        assert_eq!(hp / hp_max, 0.25);
+    }
+
+    #[tokio::test]
+    async fn la_faim_et_un_maximum_inconnu_sont_geres() {
+        let (pool, compte) = base_prete().await;
+        jauges(&pool, compte).await;
+
+        // Faim : l'ancien maximum était 10 et valait 5 (50 %). Le maximum est
+        // maintenant 20 : la jauge passe à 10, toujours 50 %.
+        sqlx::query("UPDATE character_stats SET bouff = 5, bouff_max_ref = 10 WHERE account_id = ?")
+            .bind(compte).execute(&pool).await.unwrap();
+        let (.., bouff, bouff_max) = jauges(&pool, compte).await;
+        assert_eq!((bouff, bouff_max), (10.0, 20.0));
+
+        // Maximum de référence inconnu (0) : pas de mise à l'échelle, on le mémorise.
+        sqlx::query("UPDATE character_stats SET hp = 7, hp_max_ref = 0 WHERE account_id = ?")
+            .bind(compte).execute(&pool).await.unwrap();
+        let (hp, ..) = jauges(&pool, compte).await;
+        assert_eq!(hp, 7.0);
+        let reference: f64 = sqlx::query_scalar("SELECT hp_max_ref FROM character_stats WHERE account_id = ?")
+            .bind(compte).fetch_one(&pool).await.unwrap();
+        assert_eq!(reference, 22.0);
+    }
+
+    #[tokio::test]
+    async fn gagner_un_niveau_ne_ramene_pas_la_vie_a_un_maximum_sans_equipement() {
+        let (pool, compte) = base_prete().await;
+        jauges(&pool, compte).await;
+
+        let epee = donner(&pool, compte, "épée de bois", Rank::E).await;
+        sqlx::query(
+            "INSERT INTO equipment_stats (equipment_id, stat, valeur)
+             SELECT equipment_id, 'HP_max', 22 FROM equipment WHERE stuff_id = ?",
+        )
+        .bind(epee).execute(&pool).await.unwrap();
+        equiper(&pool, compte, epee).await.unwrap();
+
+        // Vie max 44 avec l'épée, vie pleine puis à moitié.
+        let (hp, hp_max, ..) = jauges(&pool, compte).await;
+        assert_eq!((hp, hp_max), (44.0, 44.0));
+        sqlx::query("UPDATE character_stats SET hp = 30 WHERE account_id = ?")
+            .bind(compte).execute(&pool).await.unwrap();
+
+        crate::gameplay::character_stats::add_xp(&pool, compte, 100).await.unwrap();
+        let (hp, hp_max, ..) = jauges(&pool, compte).await;
+        assert_eq!(hp_max, 44.0);
+        assert!(hp > 30.0 && hp <= 44.0, "hp = {hp}");
+    }
+
+    // ----- points d'armure, dégâts par catégorie, affixe, passage de niveau -----
+
+    async fn stats(pool: &SqlitePool, compte: i64) -> serde_json::Value {
+        crate::gameplay::character_stats::snapshot(pool, compte).await.unwrap()
+    }
+
+    fn nombre(v: &serde_json::Value, cle: &str) -> f64 {
+        v[cle].as_f64().unwrap_or_else(|| panic!("clé absente : {cle}"))
+    }
+
+    #[tokio::test]
+    async fn sans_equipement_les_points_d_armure_et_les_degats_sont_nuls() {
+        let (pool, compte) = base_prete().await;
+        let s = stats(&pool, compte).await;
+
+        assert_eq!(nombre(&s, "points_armure"), 0.0);
+        for cle in ["degats_contact", "degats_distance", "degats_feu", "degats_magique"] {
+            assert_eq!(nombre(&s, cle), 0.0, "{cle}");
+        }
+        // DEF de base : 10 + DEX (Épéiste : 14).
+        assert_eq!(nombre(&s, "DEF"), 10.0 + nombre(&s, "DEX"));
+    }
+
+    #[tokio::test]
+    async fn une_arme_ajoute_des_degats_a_sa_categorie_seulement() {
+        let (pool, compte) = base_prete().await;
+        let sans = stats(&pool, compte).await;
+
+        // Épée en bois, Commun, rang G, niveau 1 : 1 x (1 + 1 + 1) = 3 dégâts de contact.
+        let epee = donner(&pool, compte, "épée de bois", Rank::G).await;
+        equiper(&pool, compte, epee).await.unwrap();
+        let s = stats(&pool, compte).await;
+
+        assert_eq!(nombre(&s, "degats_contact"), 3.0);
+        assert_eq!(nombre(&s, "degats_distance"), 0.0);
+        assert_eq!(nombre(&s, "degats_feu"), 0.0);
+        assert_eq!(nombre(&s, "degats_magique"), 0.0);
+        // Une arme ne donne pas de points d'armure ni de DEF.
+        assert_eq!(nombre(&s, "points_armure"), 0.0);
+        assert_eq!(nombre(&s, "DEF"), nombre(&sans, "DEF"));
+
+        // Le niveau multiplie : niveau 2 = 6 dégâts.
+        sqlx::query("UPDATE equipment SET niveau = 2, ameliorations_argent = 10 WHERE stuff_id = ?")
+            .bind(epee).execute(&pool).await.unwrap();
+        assert_eq!(nombre(&stats(&pool, compte).await, "degats_contact"), 6.0);
+
+        // Une arme cassée ne donne plus rien.
+        sqlx::query("UPDATE equipment SET durability = 0 WHERE stuff_id = ?")
+            .bind(epee).execute(&pool).await.unwrap();
+        assert_eq!(nombre(&stats(&pool, compte).await, "degats_contact"), 0.0);
+    }
+
+    #[tokio::test]
+    async fn la_matiere_la_rarete_et_le_rang_augmentent_les_degats() {
+        let (pool, compte) = base_prete().await;
+        let epee = donner(&pool, compte, "épée de pierre", Rank::C).await;
+        // Pierre (2) + Rare (3) + rang C (5) = 10.
+        sqlx::query("UPDATE stuff SET rarete = 'Rare' WHERE stuff_id = ?")
+            .bind(epee).execute(&pool).await.unwrap();
+        equiper(&pool, compte, epee).await.unwrap();
+
+        assert_eq!(nombre(&stats(&pool, compte).await, "degats_contact"), 10.0);
+
+        // Le trixium (8) vaut plus que la pierre (2) : +6.
+        sqlx::query("UPDATE equipment SET materiau = 'Trixium' WHERE stuff_id = ?")
+            .bind(epee).execute(&pool).await.unwrap();
+        assert_eq!(nombre(&stats(&pool, compte).await, "degats_contact"), 16.0);
+    }
+
+    #[tokio::test]
+    async fn une_armure_ajoute_des_points_d_armure_et_la_moitie_en_defense() {
+        let (pool, compte) = base_prete().await;
+        let avant = stats(&pool, compte).await;
+
+        // Casque de fer, Commun, rang E, niveau 1 : Fer (4) + Commun (1) + E (3) = 8.
+        let casque = donner(&pool, compte, "casque de fer", Rank::E).await;
+        equiper(&pool, compte, casque).await.unwrap();
+        let s = stats(&pool, compte).await;
+
+        assert_eq!(nombre(&s, "points_armure"), 8.0);
+        // DEF += points d'armure / 2 (en plus de la stat DEF propre au casque).
+        let def_du_casque = crate::gameplay::amelioration::etat(&pool, compte, casque)
+            .await.unwrap().stats["DEF"] as f64;
+        assert_eq!(nombre(&s, "DEF"), nombre(&avant, "DEF") + def_du_casque + 4.0);
+        // Une armure ne donne pas de dégâts.
+        assert_eq!(nombre(&s, "degats_contact"), 0.0);
+
+        // Le niveau multiplie les points : niveau 2 = 16 points, +8 DEF.
+        sqlx::query("UPDATE equipment SET niveau = 2, ameliorations_argent = 10 WHERE stuff_id = ?")
+            .bind(casque).execute(&pool).await.unwrap();
+        let s = stats(&pool, compte).await;
+        assert_eq!(nombre(&s, "points_armure"), 16.0);
+        assert_eq!(nombre(&s, "DEF"), nombre(&avant, "DEF") + def_du_casque + 8.0);
+
+        // Plusieurs armures s'additionnent ; un anneau n'en donne pas.
+        let bottes = donner(&pool, compte, "casque de bois", Rank::G).await;
+        sqlx::query("UPDATE equipment SET emplacement = 'bottes' WHERE stuff_id = ?")
+            .bind(bottes).execute(&pool).await.unwrap();
+        equiper(&pool, compte, bottes).await.unwrap();
+        // Bois (1) + Commun (1) + G (1) = 3 de plus.
+        assert_eq!(nombre(&stats(&pool, compte).await, "points_armure"), 19.0);
+
+        // Une armure cassée ne donne rien.
+        sqlx::query("UPDATE equipment SET durability = 0 WHERE stuff_id = ?")
+            .bind(casque).execute(&pool).await.unwrap();
+        assert_eq!(nombre(&stats(&pool, compte).await, "points_armure"), 3.0);
+    }
+
+    #[tokio::test]
+    async fn l_affixe_unique_augmente_les_degats_de_chaque_categorie_a_chaque_kill() {
+        use crate::gameplay::character_stats::{AFFIXE_MASSACRE, enregistrer_kill};
+
+        let (pool, compte) = base_prete().await; // compte n°1 : autorisé
+        let s = stats(&pool, compte).await;
+
+        // Un seul affixe, donné au compte autorisé à la création.
+        assert_eq!(s["affixs"], serde_json::json!([AFFIXE_MASSACRE]));
+
+        // Chaque kill : +1 dégât de contact, distance, armes à feu ET magique.
+        for kill in 1..=3 {
+            assert_eq!(enregistrer_kill(&pool, compte).await.unwrap(), 1);
+            let s = stats(&pool, compte).await;
+            for cle in ["degats_contact", "degats_distance", "degats_feu", "degats_magique"] {
+                assert_eq!(nombre(&s, cle), kill as f64, "{cle} après {kill} kills");
+            }
+        }
+
+        // Le bonus s'ajoute à celui de l'arme équipée.
+        let epee = donner(&pool, compte, "épée de bois", Rank::G).await;
+        equiper(&pool, compte, epee).await.unwrap();
+        let s = stats(&pool, compte).await;
+        assert_eq!(nombre(&s, "degats_contact"), 3.0 + 3.0);
+        assert_eq!(nombre(&s, "degats_distance"), 3.0);
+    }
+
+    #[tokio::test]
+    async fn un_compte_sans_l_affixe_ne_gagne_rien_aux_kills() {
+        use crate::gameplay::character_stats::enregistrer_kill;
+
+        let (pool, _) = base_prete().await;
+        sqlx::query(
+            "INSERT INTO accounts (account_id, user_id, account_name, class_name, role_id)
+             VALUES (50, 'u1', 'Autre', 'Épéiste', (SELECT role_id FROM roles LIMIT 1))",
+        )
+        .execute(&pool).await.unwrap();
+
+        let s = stats(&pool, 50).await;
+        assert_eq!(s["affixs"], serde_json::json!([]));
+        assert_eq!(enregistrer_kill(&pool, 50).await.unwrap(), 0);
+        assert_eq!(nombre(&stats(&pool, 50).await, "degats_contact"), 0.0);
+    }
+
+    #[tokio::test]
+    async fn le_passage_de_niveau_soigne_20_pour_cent_augmente_le_critique_et_donne_un_affixe() {
+        use crate::gameplay::character_stats::{AFFIXE_MASSACRE, add_xp, compter_affixe};
+
+        let (pool, compte) = base_prete().await;
+        let avant = stats(&pool, compte).await; // vie 22, mana 16, faim 20
+        let (hp_max, mp_max) = (nombre(&avant, "hp_max"), nombre(&avant, "mp_max"));
+
+        sqlx::query("UPDATE character_stats SET hp = 1, mp = 1, bouff = 1 WHERE account_id = ?")
+            .bind(compte).execute(&pool).await.unwrap();
+
+        let niveau = nombre(&avant, "niv") as i64;
+        let besoin = 100 * niveau; // xp_pour_niveau
+        let r = add_xp(&pool, compte, besoin).await.unwrap();
+        assert_eq!((r.niv_avant, r.niv, r.niveaux_gagnes, r.affixes_gagnes), (niveau, niveau + 1, 1, 1));
+
+        let apres = stats(&pool, compte).await;
+        // +20 % de HP_max, de MP_max et de bouff_max.
+        assert!((nombre(&apres, "hp") - (1.0 + 0.2 * hp_max)).abs() < 1e-6);
+        assert!((nombre(&apres, "mp") - (1.0 + 0.2 * mp_max)).abs() < 1e-6);
+        assert!((nombre(&apres, "bouff") - (1.0 + 0.2 * 20.0)).abs() < 1e-6);
+        // Taux de critique + 0,1 %.
+        assert!((nombre(&apres, "taux_critique") - nombre(&avant, "taux_critique") - 0.1).abs() < 1e-6);
+        // Compte autorisé : un exemplaire de l'affixe de plus (1 à la création + 1).
+        let affixs = apres["affixs"].to_string();
+        assert_eq!(compter_affixe(&affixs, AFFIXE_MASSACRE), 2);
+
+        // Chaque exemplaire compte : un kill donne maintenant +2 à chaque catégorie.
+        assert_eq!(crate::gameplay::character_stats::enregistrer_kill(&pool, compte).await.unwrap(), 2);
+        assert_eq!(nombre(&stats(&pool, compte).await, "degats_magique"), 2.0);
+    }
+
+    #[tokio::test]
+    async fn le_passage_de_niveau_ne_depasse_jamais_les_maximums() {
+        use crate::gameplay::character_stats::add_xp;
+
+        let (pool, compte) = base_prete().await;
+        let s = stats(&pool, compte).await; // jauges pleines
+        let r = add_xp(&pool, compte, 100 * nombre(&s, "niv") as i64).await.unwrap();
+        assert_eq!(r.niveaux_gagnes, 1);
+
+        let apres = stats(&pool, compte).await;
+        assert_eq!(nombre(&apres, "hp"), nombre(&apres, "hp_max"));
+        assert_eq!(nombre(&apres, "mp"), nombre(&apres, "mp_max"));
+        assert_eq!(nombre(&apres, "bouff"), nombre(&apres, "bouff_max"));
+
+        // Un compte non autorisé ne gagne pas d'affixe aux niveaux.
+        sqlx::query(
+            "INSERT INTO accounts (account_id, user_id, account_name, class_name, role_id)
+             VALUES (50, 'u1', 'Autre', 'Épéiste', (SELECT role_id FROM roles LIMIT 1))",
+        )
+        .execute(&pool).await.unwrap();
+        stats(&pool, 50).await;
+        let r = add_xp(&pool, 50, 100).await.unwrap();
+        assert_eq!((r.niveaux_gagnes, r.affixes_gagnes), (1, 0));
     }
 }

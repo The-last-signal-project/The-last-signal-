@@ -726,6 +726,11 @@ async fn mark_disconnected(&self) {
     // SPAWN
     // ============================================================
 
+    /// Le monde partagé (positions, zone, combat).
+    pub fn world(&self) -> &World {
+        &self.world
+    }
+
     pub fn is_spawned(&self) -> bool {
         self.spawned
     }
@@ -750,6 +755,13 @@ async fn mark_disconnected(&self) {
         self.world
             .set_position(self.session_id, spawn_position)
             .await;
+
+        // Le combat retrouve le compte du joueur à partir de sa session.
+        if let Some(account_id) = self.account_id() {
+            self.world
+                .enregistrer_compte(self.session_id, account_id)
+                .await;
+        }
 
         self.world
             .broadcast_player_state(self.session_id, spawn_position);

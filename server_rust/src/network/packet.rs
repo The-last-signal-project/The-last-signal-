@@ -73,6 +73,18 @@ pub enum PacketType {
     /// Réponse de fusion (serveur -> client), JSON UTF-8.
     FuseResponse = 37,
 
+    /// État des monstres (serveur -> tous), JSON UTF-8 :
+    /// `{"monstres":[{"id","niv","hp","hp_max","x","y"}]}`.
+    MonstersState = 38,
+    /// Attaque d'un joueur (client -> serveur), JSON UTF-8.
+    /// Voir `combat/attaque.rs`.
+    CombatRequest = 39,
+    /// Résultat de l'attaque (serveur -> l'attaquant), JSON UTF-8.
+    CombatResponse = 40,
+    /// Événements du combat (serveur -> tous), JSON UTF-8 : attaque, monstre
+    /// touché ou tué, joueur touché...
+    CombatEvent = 41,
+
 }
 #[derive(Debug, Clone, Copy)]
 pub enum BanType {
@@ -142,6 +154,10 @@ impl PacketType {
             35 => Some(PacketType::EquipResponse),
             36 => Some(PacketType::FuseRequest),
             37 => Some(PacketType::FuseResponse),
+            38 => Some(PacketType::MonstersState),
+            39 => Some(PacketType::CombatRequest),
+            40 => Some(PacketType::CombatResponse),
+            41 => Some(PacketType::CombatEvent),
 
 
             _ => None,
@@ -328,7 +344,11 @@ mod tests {
         assert_eq!(PacketType::from_u16(35), Some(PacketType::EquipResponse));
         assert_eq!(PacketType::from_u16(36), Some(PacketType::FuseRequest));
         assert_eq!(PacketType::from_u16(37), Some(PacketType::FuseResponse));
-        assert_eq!(PacketType::from_u16(38), None);
+        assert_eq!(PacketType::from_u16(38), Some(PacketType::MonstersState));
+        assert_eq!(PacketType::from_u16(39), Some(PacketType::CombatRequest));
+        assert_eq!(PacketType::from_u16(40), Some(PacketType::CombatResponse));
+        assert_eq!(PacketType::from_u16(41), Some(PacketType::CombatEvent));
+        assert_eq!(PacketType::from_u16(42), None);
         assert_eq!(PacketType::from_u16(100), None);
         assert_eq!(PacketType::from_u16(999), None);
         assert_eq!(PacketType::from_u16(u16::MAX), None);
@@ -591,6 +611,10 @@ mod tests {
             (35u16, PacketType::EquipResponse),
             (36u16, PacketType::FuseRequest),
             (37u16, PacketType::FuseResponse),
+            (38u16, PacketType::MonstersState),
+            (39u16, PacketType::CombatRequest),
+            (40u16, PacketType::CombatResponse),
+            (41u16, PacketType::CombatEvent),
 
 
         ];
@@ -612,7 +636,7 @@ mod tests {
 
     #[test]
 fn test_parse_body_unknown_type_boundary_cases() {
-    let unknown_ids = [0u16, 38u16, 999u16, u16::MAX];
+    let unknown_ids = [0u16, 42u16, 999u16, u16::MAX];
 
     for unknown_id in unknown_ids {
         let body = unknown_id.to_be_bytes();
