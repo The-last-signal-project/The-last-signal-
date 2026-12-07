@@ -1,5 +1,5 @@
 {
-    "generated": "2026-12-07T03:50:20.163530",
+    "generated": "2026-12-07T05:44:39.739676",
     "score": 64,
     "status": "Bon",
     "scores": {
@@ -11,7 +11,7 @@
         "rust": 0,
         "organization": 95
     },
-    "problem_count": 9066,
+    "problem_count": 9251,
     "details": {
         "markdown": {
             "score": 45,
@@ -41642,13 +41642,13 @@
             "score": 0,
             "max_score": 30,
             "results": {
-                "modules": 85,
-                "classes": 64,
-                "functions": 864,
-                "documented_modules": 22,
-                "documented_classes": 39,
-                "documented_functions": 262,
-                "typed_functions": 140,
+                "modules": 86,
+                "classes": 66,
+                "functions": 896,
+                "documented_modules": 23,
+                "documented_classes": 41,
+                "documented_functions": 283,
+                "typed_functions": 147,
                 "todo": 4,
                 "long_functions": 29
             },
@@ -44092,7 +44092,7 @@
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/game.py",
                     "severity": "warning",
-                    "message": "La fonction 'show_message'ligne 847 ne possède pas de docstring.",
+                    "message": "La fonction 'show_message'ligne 890 ne possède pas de docstring.",
                     "module": "python"
                 },
                 {
@@ -44134,6 +44134,30 @@
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/game.py",
                     "severity": "warning",
+                    "message": "La fonction 'send_combat_request' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/game.py",
+                    "severity": "warning",
+                    "message": "La fonction 'mouseMoveEvent' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/game.py",
+                    "severity": "warning",
+                    "message": "La fonction 'mouseReleaseEvent' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/game.py",
+                    "severity": "warning",
+                    "message": "La fonction 'focusOutEvent' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/game.py",
+                    "severity": "warning",
                     "message": "La fonction 'mousePressEvent' ne possède pas d'annotations de type.",
                     "module": "python"
                 },
@@ -44146,7 +44170,7 @@
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/game.py",
                     "severity": "warning",
-                    "message": "La fonction 'wheelEvent'ligne 1043 ne possède pas de docstring.",
+                    "message": "La fonction 'wheelEvent'ligne 1146 ne possède pas de docstring.",
                     "module": "python"
                 },
                 {
@@ -44176,7 +44200,7 @@
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/game.py",
                     "severity": "warning",
-                    "message": "La fonction 'handle_stats'ligne 1160 ne possède pas de docstring.",
+                    "message": "La fonction 'handle_stats'ligne 1263 ne possède pas de docstring.",
                     "module": "python"
                 },
                 {
@@ -44195,6 +44219,18 @@
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/game.py",
                     "severity": "warning",
                     "message": "La fonction 'stats_lines' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/game.py",
+                    "severity": "warning",
+                    "message": "La fonction 'draw_combat' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/game.py",
+                    "severity": "warning",
+                    "message": "La fonction 'draw_arme_hud' ne possède pas d'annotations de type.",
                     "module": "python"
                 },
                 {
@@ -44236,7 +44272,7 @@
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/game.py",
                     "severity": "warning",
-                    "message": "La fonction 'on_market_closed'ligne 1462 ne possède pas de docstring.",
+                    "message": "La fonction 'on_market_closed'ligne 1700 ne possède pas de docstring.",
                     "module": "python"
                 },
                 {
@@ -44266,7 +44302,7 @@
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/game.py",
                     "severity": "warning",
-                    "message": "La fonction 'on_upgrade_closed'ligne 1517 ne possède pas de docstring.",
+                    "message": "La fonction 'on_upgrade_closed'ligne 1755 ne possède pas de docstring.",
                     "module": "python"
                 },
                 {
@@ -44296,7 +44332,7 @@
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/game.py",
                     "severity": "warning",
-                    "message": "La fonction 'on_equip_closed'ligne 1570 ne possède pas de docstring.",
+                    "message": "La fonction 'on_equip_closed'ligne 1808 ne possède pas de docstring.",
                     "module": "python"
                 },
                 {
@@ -44326,7 +44362,7 @@
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/game.py",
                     "severity": "warning",
-                    "message": "La fonction 'on_fuse_closed'ligne 1623 ne possède pas de docstring.",
+                    "message": "La fonction 'on_fuse_closed'ligne 1861 ne possède pas de docstring.",
                     "module": "python"
                 },
                 {
@@ -44662,7 +44698,7 @@
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/fuse_window.py",
                     "severity": "warning",
-                    "message": "La fonction 'base_selectionnee'ligne 262 ne possède pas de docstring.",
+                    "message": "La fonction 'base_selectionnee'ligne 456 ne possède pas de docstring.",
                     "module": "python"
                 },
                 {
@@ -44674,7 +44710,7 @@
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/fuse_window.py",
                     "severity": "warning",
-                    "message": "La fonction 'autre_selectionne'ligne 265 ne possède pas de docstring.",
+                    "message": "La fonction 'autre_selectionne'ligne 459 ne possède pas de docstring.",
                     "module": "python"
                 },
                 {
@@ -44686,7 +44722,37 @@
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/fuse_window.py",
                     "severity": "warning",
-                    "message": "La fonction 'fusionner'ligne 347 ne possède pas de docstring.",
+                    "message": "La fonction 'afficher_details' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/fuse_window.py",
+                    "severity": "warning",
+                    "message": "La fonction 'rarete_selectionnee'ligne 517 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/fuse_window.py",
+                    "severity": "warning",
+                    "message": "La fonction 'rarete_selectionnee' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/fuse_window.py",
+                    "severity": "warning",
+                    "message": "La fonction 'monter_rarete'ligne 537 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/fuse_window.py",
+                    "severity": "warning",
+                    "message": "La fonction 'monter_rarete' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/fuse_window.py",
+                    "severity": "warning",
+                    "message": "La fonction 'fusionner'ligne 605 ne possède pas de docstring.",
                     "module": "python"
                 },
                 {
@@ -44698,7 +44764,7 @@
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/fuse_window.py",
                     "severity": "warning",
-                    "message": "La fonction 'handle_response'ligne 368 ne possède pas de docstring.",
+                    "message": "La fonction 'handle_response'ligne 626 ne possède pas de docstring.",
                     "module": "python"
                 },
                 {
@@ -44710,7 +44776,7 @@
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/fuse_window.py",
                     "severity": "warning",
-                    "message": "La fonction 'closeEvent'ligne 427 ne possède pas de docstring.",
+                    "message": "La fonction 'closeEvent'ligne 727 ne possède pas de docstring.",
                     "module": "python"
                 },
                 {
@@ -44747,6 +44813,156 @@
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/client.py",
                     "severity": "warning",
                     "message": "La fonction 'disconnect' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'progression'ligne 98 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'progression' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'ecrire'ligne 126 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'ecrire' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'lignes_journal'ligne 130 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'lignes_journal' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'maj_monstres'ligne 140 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'maj_monstres' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'choisir_arme_suivante' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'arme_courante' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'cooldown_restant'ligne 182 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'cooldown_restant' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'en_recharge'ligne 185 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'en_recharge' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'deplacer'ligne 192 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'deplacer' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'appuyer' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'relacher' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'annuler_charge'ligne 240 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'annuler_charge' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'charge_ratio' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'gerer_reponse' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'gerer_evenement' ne possède pas d'annotations de type.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'effets_actifs'ligne 344 ne possède pas de docstring.",
+                    "module": "python"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py",
+                    "severity": "warning",
+                    "message": "La fonction 'effets_actifs' ne possède pas d'annotations de type.",
                     "module": "python"
                 },
                 {
@@ -45310,7 +45526,7 @@
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/packet.py",
                     "severity": "warning",
-                    "message": "La fonction 'encode'ligne 58 ne possède pas de docstring.",
+                    "message": "La fonction 'encode'ligne 63 ne possède pas de docstring.",
                     "module": "python"
                 },
                 {
@@ -45322,7 +45538,7 @@
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/client_python/packet.py",
                     "severity": "warning",
-                    "message": "La fonction 'decode'ligne 80 ne possède pas de docstring.",
+                    "message": "La fonction 'decode'ligne 85 ne possède pas de docstring.",
                     "module": "python"
                 },
                 {
@@ -50341,9 +50557,9 @@
             "score": 0,
             "max_score": 30,
             "results": {
-                "files_checked": 50,
-                "total_elements": 878,
-                "elements_without_docs": 688
+                "files_checked": 56,
+                "total_elements": 1084,
+                "elements_without_docs": 837
             },
             "problems": [
                 {
@@ -50446,7 +50662,7 @@
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/lib.rs",
                     "line": 4,
                     "severity": "warning",
-                    "message": "Mod 'gameplay' sans documentation",
+                    "message": "Mod 'combat' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
                     "module": "rust"
                 },
@@ -50454,7 +50670,7 @@
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/lib.rs",
                     "line": 5,
                     "severity": "warning",
-                    "message": "Mod 'security' sans documentation",
+                    "message": "Mod 'gameplay' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
                     "module": "rust"
                 },
@@ -50462,7 +50678,7 @@
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/lib.rs",
                     "line": 6,
                     "severity": "warning",
-                    "message": "Mod 'auth' sans documentation",
+                    "message": "Mod 'security' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
                     "module": "rust"
                 },
@@ -50470,13 +50686,21 @@
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/lib.rs",
                     "line": 7,
                     "severity": "warning",
-                    "message": "Mod 'world' sans documentation",
+                    "message": "Mod 'auth' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
                     "module": "rust"
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/lib.rs",
                     "line": 8,
+                    "severity": "warning",
+                    "message": "Mod 'world' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette mod",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/lib.rs",
+                    "line": 9,
                     "severity": "warning",
                     "message": "Mod 'player' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
@@ -50539,6 +50763,862 @@
                     "module": "rust"
                 },
                 {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 85,
+                    "severity": "warning",
+                    "message": "Enum 'Arme' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette enum",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 92,
+                    "severity": "warning",
+                    "message": "Impl 'Arme ' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette impl",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 105,
+                    "severity": "warning",
+                    "message": "Function 'depuis_emplacement' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 161,
+                    "severity": "warning",
+                    "message": "Struct 'StatsMonstre' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 168,
+                    "severity": "warning",
+                    "message": "Function 'stats_monstre' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 185,
+                    "severity": "warning",
+                    "message": "Struct 'NouveauMonstre' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 257,
+                    "severity": "warning",
+                    "message": "Struct 'Cible' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 263,
+                    "severity": "warning",
+                    "message": "Function 'distance' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 302,
+                    "severity": "warning",
+                    "message": "Function 'dans_l_enceinte' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 365,
+                    "severity": "warning",
+                    "message": "Mod 'tests' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette mod",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 369,
+                    "severity": "warning",
+                    "message": "Function 'les_monstres_ont_hp_attaque_et_def_selon_leur_niveau' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 385,
+                    "severity": "warning",
+                    "message": "Function 'les_degats_d_un_monstre_sont_niveau_d4' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 401,
+                    "severity": "warning",
+                    "message": "Function 'l_xp_depend_de_l_ecart_de_niveau' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 418,
+                    "severity": "warning",
+                    "message": "Function 'l_attaque_touche_si_le_total_atteint_la_def' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 427,
+                    "severity": "warning",
+                    "message": "Function 'le_critique_a_une_chance_sur_taux_critique_pourcent' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 442,
+                    "severity": "warning",
+                    "message": "Function 'un_critique_ajoute_la_stat_critique_aux_degats' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 453,
+                    "severity": "warning",
+                    "message": "Function 'chaque_arme_a_son_attaque_ses_degats_et_son_emplacement' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 470,
+                    "severity": "warning",
+                    "message": "Function 'seul_l_arc_se_bande_et_seule_la_magie_coute_du_mana' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 484,
+                    "severity": "warning",
+                    "message": "Function 'la_portee_depend_de_l_arme_et_de_la_stat' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 491,
+                    "severity": "warning",
+                    "message": "Function 'cible' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 496,
+                    "severity": "warning",
+                    "message": "Function 'on_vise_les_monstres_les_plus_proches_du_curseur' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 511,
+                    "severity": "warning",
+                    "message": "Function 'la_portee_de_l_arme_limite_les_cibles' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 525,
+                    "severity": "warning",
+                    "message": "Function 'une_horde_a_3_a_6_monstres_de_niveau_1_a_5_en_haut_de_la_carte' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 550,
+                    "severity": "warning",
+                    "message": "Function 'le_butin_suit_les_chances_de_rarete' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 570,
+                    "severity": "warning",
+                    "message": "Function 'les_monstres_marchent_vers_le_joueur' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs",
+                    "line": 583,
+                    "severity": "warning",
+                    "message": "Function 'les_monstres_ne_rentrent_ni_dans_l_enceinte_ni_hors_de_la_carte' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 42,
+                    "severity": "warning",
+                    "message": "Struct 'Requete' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 53,
+                    "severity": "warning",
+                    "message": "Struct 'Demande' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 61,
+                    "severity": "warning",
+                    "message": "Struct 'Jets' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 66,
+                    "severity": "warning",
+                    "message": "Impl 'Jets ' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette impl",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 67,
+                    "severity": "warning",
+                    "message": "Function 'tirer' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 79,
+                    "severity": "warning",
+                    "message": "Struct 'Refus' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 85,
+                    "severity": "warning",
+                    "message": "Impl 'Refus ' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette impl",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 86,
+                    "severity": "warning",
+                    "message": "Function 'nouveau' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 91,
+                    "severity": "warning",
+                    "message": "Impl 'From<sqlx' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette impl",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 92,
+                    "severity": "warning",
+                    "message": "Function 'from' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 99,
+                    "severity": "warning",
+                    "message": "Struct 'CibleResultat' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 113,
+                    "severity": "warning",
+                    "message": "Struct 'Gain' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 120,
+                    "severity": "warning",
+                    "message": "Struct 'Resultat' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 345,
+                    "severity": "warning",
+                    "message": "Function 'nom_arme' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 349,
+                    "severity": "warning",
+                    "message": "Function 'json_butin' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 406,
+                    "severity": "warning",
+                    "message": "Function 'executer' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 530,
+                    "severity": "warning",
+                    "message": "Mod 'tests' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette mod",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 540,
+                    "severity": "warning",
+                    "message": "Function 'base_prete' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 563,
+                    "severity": "warning",
+                    "message": "Function 'equiper_arme' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 592,
+                    "severity": "warning",
+                    "message": "Function 'demande' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 596,
+                    "severity": "warning",
+                    "message": "Function 'jets' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 600,
+                    "severity": "warning",
+                    "message": "Function 'combat_avec' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 611,
+                    "severity": "warning",
+                    "message": "Function 'stats' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 616,
+                    "severity": "warning",
+                    "message": "Function 'une_attaque_qui_touche_inflige_les_degats_de_l_arme' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 643,
+                    "severity": "warning",
+                    "message": "Function 'le_critique_ajoute_le_bonus_de_critique' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 669,
+                    "severity": "warning",
+                    "message": "Function 'une_attaque_qui_ne_touche_pas_ne_fait_aucun_degat_et_ne_lance_pas_le_critique' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 688,
+                    "severity": "warning",
+                    "message": "Function 'la_recharge_de_3_secondes_bloque_la_seconde_attaque' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 707,
+                    "severity": "warning",
+                    "message": "Function 'sans_cible_a_portee_rien_n_est_depense' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 730,
+                    "severity": "warning",
+                    "message": "Function 'il_faut_une_arme_equipee_en_etat_dans_l_emplacement_choisi' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 757,
+                    "severity": "warning",
+                    "message": "Function 'un_arc_doit_etre_bande_avant_de_tirer' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 780,
+                    "severity": "warning",
+                    "message": "Function 'une_attaque_magique_retire_le_niveau_du_joueur_en_mana' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 811,
+                    "severity": "warning",
+                    "message": "Function 'on_frappe_les_cibles_les_plus_proches_du_curseur' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 829,
+                    "severity": "warning",
+                    "message": "Function 'tuer_un_monstre_donne_xp_bonus_de_degats_et_butin' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 869,
+                    "severity": "warning",
+                    "message": "Function 'l_xp_baisse_quand_le_joueur_est_plus_fort_que_le_monstre' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 888,
+                    "severity": "warning",
+                    "message": "Function 'un_kill_peut_faire_passer_de_niveau' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 915,
+                    "severity": "warning",
+                    "message": "Function 'le_resume_decrit_l_attaque' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 957,
+                    "severity": "warning",
+                    "message": "Function 'la_requete_json_attaque_diffuse_les_evenements_et_repond_a_l_attaquant' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 997,
+                    "severity": "warning",
+                    "message": "Function 'les_requetes_invalides_sont_refusees_proprement' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs",
+                    "line": 1025,
+                    "severity": "warning",
+                    "message": "Function 'deux_joueurs_qui_visent_le_meme_monstre_ne_le_tuent_pas_deux_fois' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/mod.rs",
+                    "line": 9,
+                    "severity": "warning",
+                    "message": "Mod 'attaque' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette mod",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/mod.rs",
+                    "line": 10,
+                    "severity": "warning",
+                    "message": "Mod 'boucle' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette mod",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/mod.rs",
+                    "line": 11,
+                    "severity": "warning",
+                    "message": "Mod 'etat' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette mod",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/mod.rs",
+                    "line": 12,
+                    "severity": "warning",
+                    "message": "Mod 'regles' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette mod",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 47,
+                    "severity": "warning",
+                    "message": "Struct 'CoupMonstre' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 55,
+                    "severity": "warning",
+                    "message": "Struct 'ResultatTick' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 130,
+                    "severity": "warning",
+                    "message": "Struct 'IssueCoup' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 166,
+                    "severity": "warning",
+                    "message": "Function 'resoudre_coup' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 226,
+                    "severity": "warning",
+                    "message": "Function 'un_tick' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 288,
+                    "severity": "warning",
+                    "message": "Mod 'tests' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette mod",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 294,
+                    "severity": "warning",
+                    "message": "Function 'joueur' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 299,
+                    "severity": "warning",
+                    "message": "Function 'la_premiere_horde_apparait_des_qu_un_joueur_est_present' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 317,
+                    "severity": "warning",
+                    "message": "Function 'une_horde_apparait_toutes_les_10_secondes' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 342,
+                    "severity": "warning",
+                    "message": "Function 'les_monstres_marchent_vers_le_joueur_le_plus_proche' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 363,
+                    "severity": "warning",
+                    "message": "Function 'un_monstre_au_contact_frappe_puis_attend_2_secondes' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 386,
+                    "severity": "warning",
+                    "message": "Function 'un_monstre_loin_ne_frappe_pas' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 398,
+                    "severity": "warning",
+                    "message": "Function 'l_etat_est_diffuse_5_fois_par_seconde_et_une_fois_quand_il_est_vide' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 420,
+                    "severity": "warning",
+                    "message": "Function 'base_prete' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 446,
+                    "severity": "warning",
+                    "message": "Function 'le_coup_touche_si_d20_plus_attaque_atteint_la_def_du_joueur' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 465,
+                    "severity": "warning",
+                    "message": "Function 'la_def_du_joueur_compte_les_points_d_armure' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 496,
+                    "severity": "warning",
+                    "message": "Function 'a_zero_pv_le_joueur_est_releve_a_la_moitie_de_sa_vie' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 512,
+                    "severity": "warning",
+                    "message": "Mod 'tests_monde' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette mod",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 517,
+                    "severity": "warning",
+                    "message": "Function 'recus' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 531,
+                    "severity": "warning",
+                    "message": "Function 'un_tick_diffuse_les_monstres_et_resout_les_coups' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs",
+                    "line": 581,
+                    "severity": "warning",
+                    "message": "Function 'sans_joueur_enregistre_rien_ne_se_passe' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 15,
+                    "severity": "warning",
+                    "message": "Struct 'Monstre' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 30,
+                    "severity": "warning",
+                    "message": "Impl 'Monstre ' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette impl",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 31,
+                    "severity": "warning",
+                    "message": "Function 'centre' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 36,
+                    "severity": "warning",
+                    "message": "Struct 'EtatCombat' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 48,
+                    "severity": "warning",
+                    "message": "Impl 'Default for EtatCombat ' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette impl",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 49,
+                    "severity": "warning",
+                    "message": "Function 'default' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 54,
+                    "severity": "warning",
+                    "message": "Impl 'EtatCombat ' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette impl",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 55,
+                    "severity": "warning",
+                    "message": "Function 'new' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 134,
+                    "severity": "warning",
+                    "message": "Function 'oublier_joueur' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 140,
+                    "severity": "warning",
+                    "message": "Function 'en_json' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 161,
+                    "severity": "warning",
+                    "message": "Mod 'tests' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette mod",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 164,
+                    "severity": "warning",
+                    "message": "Function 'nouveau' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 169,
+                    "severity": "warning",
+                    "message": "Function 'un_monstre_cree_a_les_stats_de_son_niveau' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 180,
+                    "severity": "warning",
+                    "message": "Function 'les_identifiants_sont_uniques_et_le_plafond_est_respecte' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 196,
+                    "severity": "warning",
+                    "message": "Function 'la_recharge_dure_trois_secondes_par_joueur' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 215,
+                    "severity": "warning",
+                    "message": "Function 'la_vue_json_liste_les_monstres' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs",
+                    "line": 230,
+                    "severity": "warning",
+                    "message": "Function 'le_centre_et_les_cibles' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/equipement_api.rs",
                     "line": 24,
                     "severity": "warning",
@@ -50588,7 +51668,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/fusion_api.rs",
-                    "line": 26,
+                    "line": 30,
                     "severity": "warning",
                     "message": "Enum 'Requete' sans documentation",
                     "suggestion": "Ajoutez /// avant cette enum",
@@ -50596,7 +51676,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/fusion_api.rs",
-                    "line": 46,
+                    "line": 52,
                     "severity": "warning",
                     "message": "Function 'executer' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -50604,7 +51684,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/fusion_api.rs",
-                    "line": 85,
+                    "line": 120,
                     "severity": "warning",
                     "message": "Function 'echec' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -50612,7 +51692,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/fusion_api.rs",
-                    "line": 108,
+                    "line": 143,
                     "severity": "warning",
                     "message": "Mod 'tests' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
@@ -50620,7 +51700,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/fusion_api.rs",
-                    "line": 112,
+                    "line": 147,
                     "severity": "warning",
                     "message": "Function 'les_requetes_sont_reconnues' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -50628,7 +51708,15 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/fusion_api.rs",
-                    "line": 128,
+                    "line": 163,
+                    "severity": "warning",
+                    "message": "Function 'les_requetes_de_rarete_sont_reconnues' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/fusion_api.rs",
+                    "line": 176,
                     "severity": "warning",
                     "message": "Function 'une_requete_invalide_est_refusee' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -50732,7 +51820,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/server.rs",
-                    "line": 50,
+                    "line": 53,
                     "severity": "warning",
                     "message": "Function 'start' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51228,7 +52316,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 78,
+                    "line": 90,
                     "severity": "warning",
                     "message": "Enum 'BanType' sans documentation",
                     "suggestion": "Ajoutez /// avant cette enum",
@@ -51236,7 +52324,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 82,
+                    "line": 94,
                     "severity": "warning",
                     "message": "Struct 'BanInfo' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -51244,7 +52332,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 89,
+                    "line": 101,
                     "severity": "warning",
                     "message": "Enum 'LogLevel' sans documentation",
                     "suggestion": "Ajoutez /// avant cette enum",
@@ -51252,7 +52340,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 98,
+                    "line": 110,
                     "severity": "warning",
                     "message": "Struct 'ClientLog' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -51260,7 +52348,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 105,
+                    "line": 117,
                     "severity": "warning",
                     "message": "Impl 'PacketType ' sans documentation",
                     "suggestion": "Ajoutez /// avant cette impl",
@@ -51268,7 +52356,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 106,
+                    "line": 118,
                     "severity": "warning",
                     "message": "Function 'from_u16' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51276,7 +52364,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 154,
+                    "line": 170,
                     "severity": "warning",
                     "message": "Struct 'Packet' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -51284,7 +52372,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 159,
+                    "line": 175,
                     "severity": "warning",
                     "message": "Impl 'Packet ' sans documentation",
                     "suggestion": "Ajoutez /// avant cette impl",
@@ -51292,7 +52380,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 160,
+                    "line": 176,
                     "severity": "warning",
                     "message": "Function 'new' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51300,7 +52388,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 191,
+                    "line": 207,
                     "severity": "warning",
                     "message": "Function 'encode_ban' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51308,7 +52396,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 265,
+                    "line": 281,
                     "severity": "warning",
                     "message": "Mod 'tests' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
@@ -51316,7 +52404,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 271,
+                    "line": 287,
                     "severity": "warning",
                     "message": "Function 'create_tcp_pair' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51324,7 +52412,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 288,
+                    "line": 304,
                     "severity": "warning",
                     "message": "Function 'test_packet_type_from_u16_all_valid' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51332,7 +52420,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 321,
+                    "line": 337,
                     "severity": "warning",
                     "message": "Function 'test_packet_type_from_u16_invalid_values' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51340,7 +52428,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 338,
+                    "line": 358,
                     "severity": "warning",
                     "message": "Function 'test_encode_ban_temporary' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51348,7 +52436,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 348,
+                    "line": 368,
                     "severity": "warning",
                     "message": "Function 'test_encode_ban_permanent' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51356,7 +52444,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 354,
+                    "line": 374,
                     "severity": "warning",
                     "message": "Function 'test_receive_packet_size_zero_fails' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51364,7 +52452,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 370,
+                    "line": 390,
                     "severity": "warning",
                     "message": "Function 'test_receive_packet_size_one_fails' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51372,7 +52460,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 386,
+                    "line": 406,
                     "severity": "warning",
                     "message": "Function 'test_receive_packet_exceeds_max_size' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51380,7 +52468,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 402,
+                    "line": 422,
                     "severity": "warning",
                     "message": "Function 'test_receive_packet_unknown_packet_type' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51388,7 +52476,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 420,
+                    "line": 440,
                     "severity": "warning",
                     "message": "Function 'test_receive_packet_truncated_header' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51396,7 +52484,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 436,
+                    "line": 456,
                     "severity": "warning",
                     "message": "Function 'test_receive_packet_truncated_payload' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51404,7 +52492,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 456,
+                    "line": 476,
                     "severity": "warning",
                     "message": "Function 'test_send_packet_exceeds_max_size' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51412,7 +52500,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 470,
+                    "line": 490,
                     "severity": "warning",
                     "message": "Function 'test_send_and_receive_roundtrip' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51420,7 +52508,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 489,
+                    "line": 509,
                     "severity": "warning",
                     "message": "Function 'test_packet_parse_body_too_short' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51428,7 +52516,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 500,
+                    "line": 520,
                     "severity": "warning",
                     "message": "Function 'test_packet_parse_body_unknown_type' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51436,7 +52524,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 507,
+                    "line": 527,
                     "severity": "warning",
                     "message": "Function 'test_packet_parse_body_empty_payload' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51444,7 +52532,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 516,
+                    "line": 536,
                     "severity": "warning",
                     "message": "Function 'test_packet_parse_body_with_payload' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51452,7 +52540,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 525,
+                    "line": 545,
                     "severity": "warning",
                     "message": "Function 'test_packet_new_empty_payload' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51460,7 +52548,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 535,
+                    "line": 555,
                     "severity": "warning",
                     "message": "Function 'test_packet_new_non_empty_payload' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51468,7 +52556,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 543,
+                    "line": 563,
                     "severity": "warning",
                     "message": "Function 'test_packet_clone' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51476,7 +52564,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 555,
+                    "line": 575,
                     "severity": "warning",
                     "message": "Function 'test_parse_body_all_supported_packet_types_protocol_lock' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51484,7 +52572,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 614,
+                    "line": 638,
                     "severity": "warning",
                     "message": "Function 'test_parse_body_unknown_type_boundary_cases' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51492,7 +52580,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 631,
+                    "line": 655,
                     "severity": "warning",
                     "message": "Function 'test_parse_body_realistic_move_payload' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51500,7 +52588,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 649,
+                    "line": 673,
                     "severity": "warning",
                     "message": "Function 'test_parse_body_realistic_session_payload' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51508,7 +52596,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 661,
+                    "line": 685,
                     "severity": "warning",
                     "message": "Function 'test_parse_body_realistic_player_state_payload' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51516,7 +52604,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 677,
+                    "line": 701,
                     "severity": "warning",
                     "message": "Function 'test_send_packet_wire_format_inspection' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51524,7 +52612,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 723,
+                    "line": 747,
                     "severity": "warning",
                     "message": "Function 'test_send_and_receive_empty_payload_roundtrip' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51532,7 +52620,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 741,
+                    "line": 765,
                     "severity": "warning",
                     "message": "Function 'test_send_and_receive_exact_max_allowed_boundary' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51540,7 +52628,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 772,
+                    "line": 796,
                     "severity": "warning",
                     "message": "Function 'test_receive_packet_oversized_header_rejected_without_waiting' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51548,7 +52636,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 794,
+                    "line": 818,
                     "severity": "warning",
                     "message": "Function 'test_encode_ban_none_vs_empty_expiration' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51556,7 +52644,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 805,
+                    "line": 829,
                     "severity": "warning",
                     "message": "Function 'test_encode_ban_empty_reason' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51564,7 +52652,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 811,
+                    "line": 835,
                     "severity": "warning",
                     "message": "Function 'test_encode_ban_multibyte_utf8' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51572,7 +52660,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/packet.rs",
-                    "line": 818,
+                    "line": 842,
                     "severity": "warning",
                     "message": "Function 'test_encode_ban_reason_with_nul_documents_delimiter_collision' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51756,7 +52844,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/client.rs",
-                    "line": 729,
+                    "line": 734,
                     "severity": "warning",
                     "message": "Function 'is_spawned' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51764,7 +52852,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/client.rs",
-                    "line": 766,
+                    "line": 778,
                     "severity": "warning",
                     "message": "Function 'cleanup_session' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -51772,7 +52860,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/network/client.rs",
-                    "line": 800,
+                    "line": 812,
                     "severity": "warning",
                     "message": "Function 'disconnect' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -52820,7 +53908,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 12,
+                    "line": 13,
                     "severity": "warning",
                     "message": "Struct 'Position' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -52828,7 +53916,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 18,
+                    "line": 19,
                     "severity": "warning",
                     "message": "Impl 'Position ' sans documentation",
                     "suggestion": "Ajoutez /// avant cette impl",
@@ -52836,7 +53924,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 19,
+                    "line": 20,
                     "severity": "warning",
                     "message": "Function 'new' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -52844,7 +53932,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 26,
+                    "line": 27,
                     "severity": "warning",
                     "message": "Struct 'MoveAccepted' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -52852,7 +53940,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 33,
+                    "line": 34,
                     "severity": "warning",
                     "message": "Struct 'World' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -52860,7 +53948,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 40,
+                    "line": 45,
                     "severity": "warning",
                     "message": "Impl 'World ' sans documentation",
                     "suggestion": "Ajoutez /// avant cette impl",
@@ -52868,7 +53956,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 45,
+                    "line": 50,
                     "severity": "warning",
                     "message": "Function 'new' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -52876,7 +53964,15 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 59,
+                    "line": 71,
+                    "severity": "warning",
+                    "message": "Function 'compte_de' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
+                    "line": 79,
                     "severity": "warning",
                     "message": "Function 'subscribe' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -52884,7 +53980,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 63,
+                    "line": 83,
                     "severity": "warning",
                     "message": "Function 'sender' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -52892,7 +53988,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 71,
+                    "line": 91,
                     "severity": "warning",
                     "message": "Function 'set_position' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -52900,7 +53996,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 93,
+                    "line": 113,
                     "severity": "warning",
                     "message": "Function 'remove_player' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -52908,7 +54004,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 182,
+                    "line": 205,
                     "severity": "warning",
                     "message": "Function 'get_position' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -52916,7 +54012,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 193,
+                    "line": 216,
                     "severity": "warning",
                     "message": "Function 'snapshot' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -52924,7 +54020,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 210,
+                    "line": 233,
                     "severity": "warning",
                     "message": "Function 'player_state_packet' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -52932,7 +54028,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 251,
+                    "line": 274,
                     "severity": "warning",
                     "message": "Function 'broadcast_player_state' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -52940,7 +54036,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 290,
+                    "line": 313,
                     "severity": "warning",
                     "message": "Function 'player_remove_packet' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -52948,7 +54044,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 303,
+                    "line": 326,
                     "severity": "warning",
                     "message": "Function 'broadcast_player_remove' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -52956,7 +54052,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 331,
+                    "line": 354,
                     "severity": "warning",
                     "message": "Impl 'Default for World ' sans documentation",
                     "suggestion": "Ajoutez /// avant cette impl",
@@ -52964,7 +54060,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/world/world.rs",
-                    "line": 332,
+                    "line": 355,
                     "severity": "warning",
                     "message": "Function 'default' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -53332,10 +54428,10 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/character_stats.rs",
-                    "line": 155,
+                    "line": 60,
                     "severity": "warning",
-                    "message": "Function 'add_xp' sans documentation",
-                    "suggestion": "Ajoutez /// avant cette function",
+                    "message": "Struct 'ResultatXp' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
                     "module": "rust"
                 },
                 {
@@ -53383,6 +54479,134 @@
                     "line": 47,
                     "severity": "warning",
                     "message": "Function 'debiter' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs",
+                    "line": 43,
+                    "severity": "warning",
+                    "message": "Function 'erreur' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs",
+                    "line": 103,
+                    "severity": "warning",
+                    "message": "Struct 'ApercuRarete' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs",
+                    "line": 119,
+                    "severity": "warning",
+                    "message": "Struct 'ResultatRarete' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs",
+                    "line": 131,
+                    "severity": "warning",
+                    "message": "Struct 'Ligne' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs",
+                    "line": 144,
+                    "severity": "warning",
+                    "message": "Function 'charger' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs",
+                    "line": 425,
+                    "severity": "warning",
+                    "message": "Mod 'tests' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette mod",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs",
+                    "line": 431,
+                    "severity": "warning",
+                    "message": "Function 'la_rarete_monte_d_un_palier_jusqu_a_mythique' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs",
+                    "line": 439,
+                    "severity": "warning",
+                    "message": "Function 'chaque_rarete_superieure_coute_plus_de_manastones' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs",
+                    "line": 448,
+                    "severity": "warning",
+                    "message": "Function 'la_manastone_est_celle_du_rang' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs",
+                    "line": 455,
+                    "severity": "warning",
+                    "message": "Function 'la_montee_ajoute_les_stats_bonus_manquantes_sans_doublon' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs",
+                    "line": 476,
+                    "severity": "warning",
+                    "message": "Function 'base_prete' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs",
+                    "line": 501,
+                    "severity": "warning",
+                    "message": "Function 'donner' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs",
+                    "line": 516,
+                    "severity": "warning",
+                    "message": "Function 'stones' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs",
+                    "line": 522,
+                    "severity": "warning",
+                    "message": "Function 'les_manastones_du_rang_font_monter_la_rarete_palier_par_palier' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs",
+                    "line": 568,
+                    "severity": "warning",
+                    "message": "Function 'la_montee_de_rarete_garde_le_niveau_les_stats_et_met_a_jour_durabilite_et_prix' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs",
+                    "line": 620,
+                    "severity": "warning",
+                    "message": "Function 'les_cas_invalides_sont_refuses_sans_rien_consommer' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
                     "module": "rust"
                 },
@@ -53478,7 +54702,7 @@
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/mod.rs",
                     "line": 6,
                     "severity": "warning",
-                    "message": "Mod 'objets' sans documentation",
+                    "message": "Mod 'rarete' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
                     "module": "rust"
                 },
@@ -53486,7 +54710,7 @@
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/mod.rs",
                     "line": 7,
                     "severity": "warning",
-                    "message": "Mod 'tresor' sans documentation",
+                    "message": "Mod 'objets' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
                     "module": "rust"
                 },
@@ -53494,7 +54718,7 @@
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/mod.rs",
                     "line": 8,
                     "severity": "warning",
-                    "message": "Mod 'stuff_manager' sans documentation",
+                    "message": "Mod 'tresor' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
                     "module": "rust"
                 },
@@ -53502,7 +54726,7 @@
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/mod.rs",
                     "line": 9,
                     "severity": "warning",
-                    "message": "Mod 'wallet_manager' sans documentation",
+                    "message": "Mod 'stuff_manager' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
                     "module": "rust"
                 },
@@ -53510,7 +54734,7 @@
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/mod.rs",
                     "line": 10,
                     "severity": "warning",
-                    "message": "Mod 'market_manager' sans documentation",
+                    "message": "Mod 'wallet_manager' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
                     "module": "rust"
                 },
@@ -53518,7 +54742,7 @@
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/mod.rs",
                     "line": 11,
                     "severity": "warning",
-                    "message": "Mod 'bank_manager' sans documentation",
+                    "message": "Mod 'market_manager' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
                     "module": "rust"
                 },
@@ -53526,13 +54750,21 @@
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/mod.rs",
                     "line": 12,
                     "severity": "warning",
-                    "message": "Mod 'variantes' sans documentation",
+                    "message": "Mod 'bank_manager' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
                     "module": "rust"
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/mod.rs",
                     "line": 13,
+                    "severity": "warning",
+                    "message": "Mod 'variantes' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette mod",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/mod.rs",
+                    "line": 14,
                     "severity": "warning",
                     "message": "Mod 'prix' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
@@ -53924,7 +55156,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 154,
+                    "line": 134,
                     "severity": "warning",
                     "message": "Struct 'LigneFusion' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -53932,7 +55164,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 165,
+                    "line": 145,
                     "severity": "warning",
                     "message": "Function 'charger' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -53940,7 +55172,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 223,
+                    "line": 203,
                     "severity": "warning",
                     "message": "Struct 'ApercuFusion' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -53948,7 +55180,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 235,
+                    "line": 219,
                     "severity": "warning",
                     "message": "Function 'apercu_depuis' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -53956,7 +55188,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 256,
+                    "line": 241,
                     "severity": "warning",
                     "message": "Struct 'ResultatFusion' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -53964,7 +55196,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 413,
+                    "line": 398,
                     "severity": "warning",
                     "message": "Mod 'tests' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
@@ -53972,7 +55204,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 416,
+                    "line": 401,
                     "severity": "warning",
                     "message": "Function 'objet' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -53980,7 +55212,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 431,
+                    "line": 416,
                     "severity": "warning",
                     "message": "Function 'le_rang_monte_d_un_cran_jusqu_a_sss' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -53988,31 +55220,31 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 439,
+                    "line": 424,
                     "severity": "warning",
-                    "message": "Function 'les_buffs_des_deux_objets_sont_conserves' sans documentation",
+                    "message": "Function 'les_stats_des_deux_objets_s_additionnent' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
                     "module": "rust"
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 462,
+                    "line": 445,
                     "severity": "warning",
-                    "message": "Function 'les_stats_bonus_des_deux_objets_sont_gardees' sans documentation",
+                    "message": "Function 'une_stat_que_l_un_seul_des_deux_a_est_conservee' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
                     "module": "rust"
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 477,
+                    "line": 458,
                     "severity": "warning",
-                    "message": "Function 'un_objet_jamais_ameliore_ne_donne_aucun_buff' sans documentation",
+                    "message": "Function 'deux_objets_neufs_donnent_le_double_de_leurs_stats' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
                     "module": "rust"
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 488,
+                    "line": 468,
                     "severity": "warning",
                     "message": "Function 'les_conditions_de_fusion_sont_verifiees' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54020,7 +55252,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 522,
+                    "line": 502,
                     "severity": "warning",
                     "message": "Mod 'tests_base' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
@@ -54028,7 +55260,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 529,
+                    "line": 509,
                     "severity": "warning",
                     "message": "Function 'base_prete' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54036,7 +55268,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 554,
+                    "line": 534,
                     "severity": "warning",
                     "message": "Function 'donner' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54044,7 +55276,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 569,
+                    "line": 549,
                     "severity": "warning",
                     "message": "Function 'niveau_2' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54052,15 +55284,15 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 579,
+                    "line": 559,
                     "severity": "warning",
-                    "message": "Function 'la_fusion_donne_un_objet_de_rang_superieur_avec_les_buffs' sans documentation",
+                    "message": "Function 'la_fusion_donne_un_objet_de_rang_superieur_avec_les_stats_additionnees' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
                     "module": "rust"
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 630,
+                    "line": 614,
                     "severity": "warning",
                     "message": "Function 'l_objet_sacrifie_equipe_est_retire_de_l_equipement' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54068,7 +55300,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 644,
+                    "line": 628,
                     "severity": "warning",
                     "message": "Function 'on_peut_enchainer_les_fusions_de_rang_en_rang' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54076,7 +55308,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 656,
+                    "line": 640,
                     "severity": "warning",
                     "message": "Function 'attendu_precedent' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54084,7 +55316,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 665,
+                    "line": 649,
                     "severity": "warning",
                     "message": "Function 'les_fusions_invalides_sont_refusees_sans_rien_modifier' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54092,7 +55324,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 695,
+                    "line": 679,
                     "severity": "warning",
                     "message": "Function 'la_rarete_donne_des_stats_bonus_differentes' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54100,7 +55332,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 725,
+                    "line": 709,
                     "severity": "warning",
                     "message": "Function 'les_stats_bonus_sont_tirees_parmi_toutes_les_stats_du_perso' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54108,7 +55340,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/fusion.rs",
-                    "line": 744,
+                    "line": 728,
                     "severity": "warning",
                     "message": "Function 'on_ne_fusionne_que_des_objets_de_meme_matiere' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54356,7 +55588,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/stuff_manager.rs",
-                    "line": 950,
+                    "line": 972,
                     "severity": "warning",
                     "message": "Function 'executer' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54364,7 +55596,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/stuff_manager.rs",
-                    "line": 1359,
+                    "line": 1381,
                     "severity": "warning",
                     "message": "Function 'effet_potion' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54372,7 +55604,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/stuff_manager.rs",
-                    "line": 1386,
+                    "line": 1408,
                     "severity": "warning",
                     "message": "Function 'preparer_livre' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54380,7 +55612,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/stuff_manager.rs",
-                    "line": 1561,
+                    "line": 1583,
                     "severity": "warning",
                     "message": "Function 'niveau_livre' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54388,7 +55620,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/stuff_manager.rs",
-                    "line": 1597,
+                    "line": 1619,
                     "severity": "warning",
                     "message": "Function 'definir_enchantements_equipement' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54396,7 +55628,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/stuff_manager.rs",
-                    "line": 1716,
+                    "line": 1738,
                     "severity": "warning",
                     "message": "Function 'retirer_objet' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54404,7 +55636,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/stuff_manager.rs",
-                    "line": 1850,
+                    "line": 1872,
                     "severity": "warning",
                     "message": "Function 'retirer_tx' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54412,7 +55644,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/stuff_manager.rs",
-                    "line": 1930,
+                    "line": 1952,
                     "severity": "warning",
                     "message": "Function 'ajouter_tx' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54420,7 +55652,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/stuff_manager.rs",
-                    "line": 2000,
+                    "line": 2022,
                     "severity": "warning",
                     "message": "Function 'get_quantity' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54428,7 +55660,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/stuff_manager.rs",
-                    "line": 2034,
+                    "line": 2056,
                     "severity": "warning",
                     "message": "Function 'quantite_sqlite' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54436,7 +55668,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/stuff_manager.rs",
-                    "line": 2050,
+                    "line": 2072,
                     "severity": "warning",
                     "message": "Function 'objets' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54444,7 +55676,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/stuff_manager.rs",
-                    "line": 2054,
+                    "line": 2076,
                     "severity": "warning",
                     "message": "Function 'objets_mut' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54452,7 +55684,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/stuff_manager.rs",
-                    "line": 2062,
+                    "line": 2084,
                     "severity": "warning",
                     "message": "Function 'recharger' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -54460,7 +55692,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/stuff_manager.rs",
-                    "line": 2076,
+                    "line": 2098,
                     "severity": "warning",
                     "message": "Function 'account_id' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55108,7 +56340,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 84,
+                    "line": 85,
                     "severity": "warning",
                     "message": "Function 'erreur' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55116,7 +56348,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 93,
+                    "line": 94,
                     "severity": "warning",
                     "message": "Enum 'Stat' sans documentation",
                     "suggestion": "Ajoutez /// avant cette enum",
@@ -55124,7 +56356,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 108,
+                    "line": 109,
                     "severity": "warning",
                     "message": "Impl 'Stat ' sans documentation",
                     "suggestion": "Ajoutez /// avant cette impl",
@@ -55132,7 +56364,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 128,
+                    "line": 129,
                     "severity": "warning",
                     "message": "Impl 'Stat ' sans documentation",
                     "suggestion": "Ajoutez /// avant cette impl",
@@ -55140,7 +56372,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 145,
+                    "line": 146,
                     "severity": "warning",
                     "message": "Function 'depuis_label' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55148,7 +56380,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 155,
+                    "line": 156,
                     "severity": "warning",
                     "message": "Enum 'Categorie' sans documentation",
                     "suggestion": "Ajoutez /// avant cette enum",
@@ -55156,7 +56388,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 164,
+                    "line": 165,
                     "severity": "warning",
                     "message": "Impl 'Categorie ' sans documentation",
                     "suggestion": "Ajoutez /// avant cette impl",
@@ -55164,7 +56396,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 186,
+                    "line": 187,
                     "severity": "warning",
                     "message": "Function 'depuis_label' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55172,7 +56404,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 243,
+                    "line": 244,
                     "severity": "warning",
                     "message": "Enum 'Materiau' sans documentation",
                     "suggestion": "Ajoutez /// avant cette enum",
@@ -55180,7 +56412,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 253,
+                    "line": 255,
                     "severity": "warning",
                     "message": "Impl 'Materiau ' sans documentation",
                     "suggestion": "Ajoutez /// avant cette impl",
@@ -55188,7 +56420,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 336,
+                    "line": 341,
                     "severity": "warning",
                     "message": "Function 'multiplicateur_qualite' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55196,7 +56428,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 454,
+                    "line": 490,
                     "severity": "warning",
                     "message": "Struct 'EtatAmelioration' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -55204,7 +56436,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 482,
+                    "line": 518,
                     "severity": "warning",
                     "message": "Struct 'ResultatAmelioration' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -55212,7 +56444,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 502,
+                    "line": 538,
                     "severity": "warning",
                     "message": "Struct 'LigneEquipement' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -55220,7 +56452,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 570,
+                    "line": 606,
                     "severity": "warning",
                     "message": "Function 'construire_etat' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55228,7 +56460,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 628,
+                    "line": 664,
                     "severity": "warning",
                     "message": "Function 'lister_filtre' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55236,7 +56468,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 778,
+                    "line": 814,
                     "severity": "warning",
                     "message": "Function 'gains_en_texte' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55244,7 +56476,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 822,
+                    "line": 858,
                     "severity": "warning",
                     "message": "Function 'charger_ligne_tx' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55252,7 +56484,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1059,
+                    "line": 1095,
                     "severity": "warning",
                     "message": "Mod 'tests' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
@@ -55260,7 +56492,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1063,
+                    "line": 1099,
                     "severity": "warning",
                     "message": "Function 'le_cout_commence_a_100_et_monte_de_10_pour_cent' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55268,7 +56500,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1069,
+                    "line": 1105,
                     "severity": "warning",
                     "message": "Function 'le_cout_ne_deborde_jamais' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55276,7 +56508,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1076,
+                    "line": 1112,
                     "severity": "warning",
                     "message": "Function 'la_durabilite_ne_descend_jamais_sous_500' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55284,7 +56516,15 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1085,
+                    "line": 1121,
+                    "severity": "warning",
+                    "message": "Function 'les_points_d_un_objet_sont_niveau_fois_matiere_rarete_rang' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
+                    "line": 1149,
                     "severity": "warning",
                     "message": "Function 'la_durabilite_monte_par_paliers_de_materiau_de_rang_et_de_rarete' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55292,7 +56532,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1128,
+                    "line": 1192,
                     "severity": "warning",
                     "message": "Function 'le_materiau_et_le_niveau_augmentent_la_durabilite' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55300,7 +56540,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1142,
+                    "line": 1206,
                     "severity": "warning",
                     "message": "Function 'chaque_amelioration_d_argent_ajoute_10_pour_cent_de_durabilite' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55308,7 +56548,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1150,
+                    "line": 1214,
                     "severity": "warning",
                     "message": "Function 'le_materiau_augmente_le_prix' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55316,7 +56556,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1160,
+                    "line": 1224,
                     "severity": "warning",
                     "message": "Function 'les_materiaux_se_lisent_sans_tenir_compte_de_la_casse' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55324,7 +56564,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1167,
+                    "line": 1231,
                     "severity": "warning",
                     "message": "Function 'les_ameliorations_de_type_sont_30_fois_le_niveau' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55332,7 +56572,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1174,
+                    "line": 1238,
                     "severity": "warning",
                     "message": "Function 'dix_ameliorations_par_niveau' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55340,7 +56580,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1183,
+                    "line": 1247,
                     "severity": "warning",
                     "message": "Function 'les_stats_principales_suivent_la_regle' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55348,7 +56588,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1197,
+                    "line": 1261,
                     "severity": "warning",
                     "message": "Function 'un_gain_augmente_les_principales_et_la_bonus_tiree' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55356,7 +56596,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1216,
+                    "line": 1280,
                     "severity": "warning",
                     "message": "Function 'les_stats_bonus_viennent_de_toutes_les_stats_du_personnage' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55364,7 +56604,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1242,
+                    "line": 1306,
                     "severity": "warning",
                     "message": "Function 'plus_l_objet_est_rare_plus_il_a_de_stats_bonus' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55372,7 +56612,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1281,
+                    "line": 1345,
                     "severity": "warning",
                     "message": "Function 'le_gain_monte_avec_le_niveau_et_la_qualite' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55380,7 +56620,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1293,
+                    "line": 1357,
                     "severity": "warning",
                     "message": "Function 'les_categories_se_relisent_depuis_la_base' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55388,7 +56628,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1309,
+                    "line": 1373,
                     "severity": "warning",
                     "message": "Mod 'tests_base' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
@@ -55396,7 +56636,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1314,
+                    "line": 1378,
                     "severity": "warning",
                     "message": "Function 'base_prete' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55404,7 +56644,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1346,
+                    "line": 1410,
                     "severity": "warning",
                     "message": "Function 'donner_epee' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55412,7 +56652,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1369,
+                    "line": 1433,
                     "severity": "warning",
                     "message": "Function 'une_epee_naît_niveau_1_avec_ses_stats_et_500_de_durabilite' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55420,7 +56660,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1385,
+                    "line": 1449,
                     "severity": "warning",
                     "message": "Function 'les_dix_ameliorations_puis_la_montee_de_niveau' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55428,7 +56668,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1445,
+                    "line": 1509,
                     "severity": "warning",
                     "message": "Function 'argent_insuffisant_et_objet_d_un_autre_compte_sont_refuses' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55436,7 +56676,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1462,
+                    "line": 1526,
                     "severity": "warning",
                     "message": "Function 'la_base_refuse_une_durabilite_sous_500' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55444,7 +56684,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1487,
+                    "line": 1551,
                     "severity": "warning",
                     "message": "Function 'les_buffs_des_niveaux_font_monter_le_prix' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55452,7 +56692,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1515,
+                    "line": 1579,
                     "severity": "warning",
                     "message": "Function 'donner_armure' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55460,7 +56700,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1542,
+                    "line": 1606,
                     "severity": "warning",
                     "message": "Function 'chaque_piece_d_armure_a_sa_propre_amelioration' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55468,7 +56708,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1593,
+                    "line": 1657,
                     "severity": "warning",
                     "message": "Function 'une_armure_sans_emplacement_connu_est_refusee_a_la_creation' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55476,7 +56716,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/amelioration.rs",
-                    "line": 1629,
+                    "line": 1693,
                     "severity": "warning",
                     "message": "Function 'le_marche_prix_la_matiere_les_stats_et_la_durabilite' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55484,7 +56724,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 19,
+                    "line": 20,
                     "severity": "warning",
                     "message": "Function 'erreur' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55492,7 +56732,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 24,
+                    "line": 25,
                     "severity": "warning",
                     "message": "Enum 'Emplacement' sans documentation",
                     "suggestion": "Ajoutez /// avant cette enum",
@@ -55500,7 +56740,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 36,
+                    "line": 37,
                     "severity": "warning",
                     "message": "Impl 'Emplacement ' sans documentation",
                     "suggestion": "Ajoutez /// avant cette impl",
@@ -55508,7 +56748,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 50,
+                    "line": 51,
                     "severity": "warning",
                     "message": "Function 'label' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55516,7 +56756,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 64,
+                    "line": 65,
                     "severity": "warning",
                     "message": "Function 'nom' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55524,7 +56764,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 78,
+                    "line": 79,
                     "severity": "warning",
                     "message": "Function 'depuis_label' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55532,7 +56772,15 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 117,
+                    "line": 119,
+                    "severity": "warning",
+                    "message": "Struct 'ClasseDevinee' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 269,
                     "severity": "warning",
                     "message": "Struct 'ObjetEquipable' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -55540,7 +56788,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 135,
+                    "line": 287,
                     "severity": "warning",
                     "message": "Struct 'EtatEquipement' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -55548,7 +56796,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 144,
+                    "line": 296,
                     "severity": "warning",
                     "message": "Struct 'SlotEquipe' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -55556,7 +56804,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 152,
+                    "line": 304,
                     "severity": "warning",
                     "message": "Struct 'LigneObjet' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -55564,7 +56812,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 206,
+                    "line": 358,
                     "severity": "warning",
                     "message": "Struct 'ObjetPorte' sans documentation",
                     "suggestion": "Ajoutez /// avant cette struct",
@@ -55572,7 +56820,15 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 268,
+                    "line": 409,
+                    "severity": "warning",
+                    "message": "Struct 'Contributions' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette struct",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 483,
                     "severity": "warning",
                     "message": "Function 'lignes' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55580,7 +56836,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 280,
+                    "line": 495,
                     "severity": "warning",
                     "message": "Function 'vers_objet' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55588,7 +56844,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 415,
+                    "line": 630,
                     "severity": "warning",
                     "message": "Mod 'tests' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
@@ -55596,7 +56852,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 422,
+                    "line": 637,
                     "severity": "warning",
                     "message": "Function 'base_prete' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55604,7 +56860,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 447,
+                    "line": 662,
                     "severity": "warning",
                     "message": "Function 'donner' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55612,7 +56868,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 466,
+                    "line": 681,
                     "severity": "warning",
                     "message": "Function 'les_emplacements_se_deduisent_de_la_categorie_ou_du_nom' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55620,7 +56876,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 488,
+                    "line": 703,
                     "severity": "warning",
                     "message": "Function 'equiper_remplace_l_objet_du_meme_emplacement_et_donne_les_stats' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55628,7 +56884,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 514,
+                    "line": 729,
                     "severity": "warning",
                     "message": "Function 'un_objet_casse_ou_vendu_ne_donne_rien' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55636,7 +56892,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 540,
+                    "line": 755,
                     "severity": "warning",
                     "message": "Function 'on_ne_peut_pas_equiper_l_objet_d_un_autre_compte' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55644,7 +56900,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 547,
+                    "line": 762,
                     "severity": "warning",
                     "message": "Function 'les_stats_du_personnage_incluent_l_equipement' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55652,9 +56908,161 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
-                    "line": 568,
+                    "line": 783,
                     "severity": "warning",
                     "message": "Function 'les_stats_du_personnage_donnent_la_durabilite_des_objets_portes' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 807,
+                    "severity": "warning",
+                    "message": "Function 'le_nom_donne_la_categorie_l_emplacement_et_le_materiau' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 839,
+                    "severity": "warning",
+                    "message": "Function 'au_catalogue' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 852,
+                    "severity": "warning",
+                    "message": "Function 'des_objets_ajoutes_sans_objet_equipement_sont_bien_classes' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 904,
+                    "severity": "warning",
+                    "message": "Function 'la_declaration_dans_objet_equipement_l_emporte_sur_le_nom' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 924,
+                    "severity": "warning",
+                    "message": "Function 'jauges' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 931,
+                    "severity": "warning",
+                    "message": "Function 'les_jauges_gardent_leur_proportion_quand_les_maximums_changent' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 974,
+                    "severity": "warning",
+                    "message": "Function 'plusieurs_changements_de_maximum_d_affilee_gardent_la_proportion' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 992,
+                    "severity": "warning",
+                    "message": "Function 'la_faim_et_un_maximum_inconnu_sont_geres' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 1014,
+                    "severity": "warning",
+                    "message": "Function 'gagner_un_niveau_ne_ramene_pas_la_vie_a_un_maximum_sans_equipement' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 1040,
+                    "severity": "warning",
+                    "message": "Function 'stats' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 1044,
+                    "severity": "warning",
+                    "message": "Function 'nombre' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 1049,
+                    "severity": "warning",
+                    "message": "Function 'sans_equipement_les_points_d_armure_et_les_degats_sont_nuls' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 1062,
+                    "severity": "warning",
+                    "message": "Function 'une_arme_ajoute_des_degats_a_sa_categorie_seulement' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 1091,
+                    "severity": "warning",
+                    "message": "Function 'la_matiere_la_rarete_et_le_rang_augmentent_les_degats' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 1108,
+                    "severity": "warning",
+                    "message": "Function 'une_armure_ajoute_des_points_d_armure_et_la_moitie_en_defense' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 1147,
+                    "severity": "warning",
+                    "message": "Function 'l_affixe_unique_augmente_les_degats_de_chaque_categorie_a_chaque_kill' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 1174,
+                    "severity": "warning",
+                    "message": "Function 'un_compte_sans_l_affixe_ne_gagne_rien_aux_kills' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 1191,
+                    "severity": "warning",
+                    "message": "Function 'le_passage_de_niveau_soigne_20_pour_cent_augmente_le_critique_et_donne_un_affixe' sans documentation",
+                    "suggestion": "Ajoutez /// avant cette function",
+                    "module": "rust"
+                },
+                {
+                    "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/equipement.rs",
+                    "line": 1223,
+                    "severity": "warning",
+                    "message": "Function 'le_passage_de_niveau_ne_depasse_jamais_les_maximums' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
                     "module": "rust"
                 },
@@ -55788,7 +57196,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/tresor.rs",
-                    "line": 1522,
+                    "line": 1625,
                     "severity": "warning",
                     "message": "Mod 'tests' sans documentation",
                     "suggestion": "Ajoutez /// avant cette mod",
@@ -55796,7 +57204,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/tresor.rs",
-                    "line": 1527,
+                    "line": 1630,
                     "severity": "warning",
                     "message": "Function 'index' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55804,7 +57212,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/tresor.rs",
-                    "line": 1531,
+                    "line": 1634,
                     "severity": "warning",
                     "message": "Function 'moyenne' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55812,7 +57220,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/tresor.rs",
-                    "line": 1541,
+                    "line": 1644,
                     "severity": "warning",
                     "message": "Function 'part' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55820,7 +57228,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/tresor.rs",
-                    "line": 1552,
+                    "line": 1655,
                     "severity": "warning",
                     "message": "Function 'rarity_goes_up_with_the_chest_level' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55828,7 +57236,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/tresor.rs",
-                    "line": 1568,
+                    "line": 1671,
                     "severity": "warning",
                     "message": "Function 'low_levels_are_mostly_common_and_high_levels_mostly_mythic' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55836,7 +57244,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/tresor.rs",
-                    "line": 1575,
+                    "line": 1678,
                     "severity": "warning",
                     "message": "Function 'every_rarity_stays_possible_at_a_mid_level' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",
@@ -55844,7 +57252,7 @@
                 },
                 {
                     "file": "/home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/tresor.rs",
-                    "line": 1587,
+                    "line": 1690,
                     "severity": "warning",
                     "message": "Function 'out_of_range_levels_do_not_panic' sans documentation",
                     "suggestion": "Ajoutez /// avant cette function",

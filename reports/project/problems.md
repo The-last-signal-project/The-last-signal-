@@ -1,14 +1,14 @@
 # Documentation Problems
 
-Generated: 2026-12-07 03:50:21
+Generated: 2026-12-07 05:44:40
 
 ## Summary
 
 |Type|Count|
 |---|---:|
 |Errors|473|
-|Warnings|8588|
-|**Total**|**9066**|
+|Warnings|8773|
+|**Total**|**9251**|
 
 ---
 
@@ -1311,6 +1311,135 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ---
 
+# /home/runner/work/The-last-signal-/The-last-signal-/client_python/combat_client.py
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'progression'ligne 98 ne possède pas de docstring.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'progression' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'ecrire'ligne 126 ne possède pas de docstring.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'ecrire' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'lignes_journal'ligne 130 ne possède pas de docstring.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'lignes_journal' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'maj_monstres'ligne 140 ne possède pas de docstring.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'maj_monstres' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'choisir_arme_suivante' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'arme_courante' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'cooldown_restant'ligne 182 ne possède pas de docstring.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'cooldown_restant' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'en_recharge'ligne 185 ne possède pas de docstring.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'en_recharge' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'deplacer'ligne 192 ne possède pas de docstring.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'deplacer' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'appuyer' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'relacher' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'annuler_charge'ligne 240 ne possède pas de docstring.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'annuler_charge' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'charge_ratio' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'gerer_reponse' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'gerer_evenement' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'effets_actifs'ligne 344 ne possède pas de docstring.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'effets_actifs' ne possède pas d'annotations de type.
+
+---
+
 # /home/runner/work/The-last-signal-/The-last-signal-/client_python/crypto.py
 
 ## Warning
@@ -1594,7 +1723,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** python
-- **Message :** La fonction 'base_selectionnee'ligne 262 ne possède pas de docstring.
+- **Message :** La fonction 'base_selectionnee'ligne 456 ne possède pas de docstring.
 
 ## Warning
 
@@ -1604,7 +1733,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** python
-- **Message :** La fonction 'autre_selectionne'ligne 265 ne possède pas de docstring.
+- **Message :** La fonction 'autre_selectionne'ligne 459 ne possède pas de docstring.
 
 ## Warning
 
@@ -1614,7 +1743,32 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** python
-- **Message :** La fonction 'fusionner'ligne 347 ne possède pas de docstring.
+- **Message :** La fonction 'afficher_details' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'rarete_selectionnee'ligne 517 ne possède pas de docstring.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'rarete_selectionnee' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'monter_rarete'ligne 537 ne possède pas de docstring.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'monter_rarete' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'fusionner'ligne 605 ne possède pas de docstring.
 
 ## Warning
 
@@ -1624,7 +1778,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** python
-- **Message :** La fonction 'handle_response'ligne 368 ne possède pas de docstring.
+- **Message :** La fonction 'handle_response'ligne 626 ne possède pas de docstring.
 
 ## Warning
 
@@ -1634,7 +1788,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** python
-- **Message :** La fonction 'closeEvent'ligne 427 ne possède pas de docstring.
+- **Message :** La fonction 'closeEvent'ligne 727 ne possède pas de docstring.
 
 ## Warning
 
@@ -1713,7 +1867,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** python
-- **Message :** La fonction 'show_message'ligne 847 ne possède pas de docstring.
+- **Message :** La fonction 'show_message'ligne 890 ne possède pas de docstring.
 
 ## Warning
 
@@ -1748,6 +1902,26 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** python
+- **Message :** La fonction 'send_combat_request' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'mouseMoveEvent' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'mouseReleaseEvent' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'focusOutEvent' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
 - **Message :** La fonction 'mousePressEvent' ne possède pas d'annotations de type.
 
 ## Warning
@@ -1758,7 +1932,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** python
-- **Message :** La fonction 'wheelEvent'ligne 1043 ne possède pas de docstring.
+- **Message :** La fonction 'wheelEvent'ligne 1146 ne possède pas de docstring.
 
 ## Warning
 
@@ -1783,7 +1957,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** python
-- **Message :** La fonction 'handle_stats'ligne 1160 ne possède pas de docstring.
+- **Message :** La fonction 'handle_stats'ligne 1263 ne possède pas de docstring.
 
 ## Warning
 
@@ -1799,6 +1973,16 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** python
 - **Message :** La fonction 'stats_lines' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'draw_combat' ne possède pas d'annotations de type.
+
+## Warning
+
+- **Module :** python
+- **Message :** La fonction 'draw_arme_hud' ne possède pas d'annotations de type.
 
 ## Warning
 
@@ -1833,7 +2017,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** python
-- **Message :** La fonction 'on_market_closed'ligne 1462 ne possède pas de docstring.
+- **Message :** La fonction 'on_market_closed'ligne 1700 ne possède pas de docstring.
 
 ## Warning
 
@@ -1858,7 +2042,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** python
-- **Message :** La fonction 'on_upgrade_closed'ligne 1517 ne possède pas de docstring.
+- **Message :** La fonction 'on_upgrade_closed'ligne 1755 ne possède pas de docstring.
 
 ## Warning
 
@@ -1883,7 +2067,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** python
-- **Message :** La fonction 'on_equip_closed'ligne 1570 ne possède pas de docstring.
+- **Message :** La fonction 'on_equip_closed'ligne 1808 ne possède pas de docstring.
 
 ## Warning
 
@@ -1908,7 +2092,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** python
-- **Message :** La fonction 'on_fuse_closed'ligne 1623 ne possède pas de docstring.
+- **Message :** La fonction 'on_fuse_closed'ligne 1861 ne possède pas de docstring.
 
 ## Warning
 
@@ -4426,7 +4610,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** python
-- **Message :** La fonction 'encode'ligne 58 ne possède pas de docstring.
+- **Message :** La fonction 'encode'ligne 63 ne possède pas de docstring.
 
 ## Warning
 
@@ -4436,7 +4620,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** python
-- **Message :** La fonction 'decode'ligne 80 ne possède pas de docstring.
+- **Message :** La fonction 'decode'ligne 85 ne possède pas de docstring.
 
 ## Warning
 
@@ -5918,6 +6102,775 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ---
 
+# /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/attaque.rs
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'Requete' sans documentation
+- **line :** 42
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'Demande' sans documentation
+- **line :** 53
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'Jets' sans documentation
+- **line :** 61
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Impl 'Jets ' sans documentation
+- **line :** 66
+- **suggestion :** Ajoutez /// avant cette impl
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'tirer' sans documentation
+- **line :** 67
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'Refus' sans documentation
+- **line :** 79
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Impl 'Refus ' sans documentation
+- **line :** 85
+- **suggestion :** Ajoutez /// avant cette impl
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'nouveau' sans documentation
+- **line :** 86
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Impl 'From<sqlx' sans documentation
+- **line :** 91
+- **suggestion :** Ajoutez /// avant cette impl
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'from' sans documentation
+- **line :** 92
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'CibleResultat' sans documentation
+- **line :** 99
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'Gain' sans documentation
+- **line :** 113
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'Resultat' sans documentation
+- **line :** 120
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'nom_arme' sans documentation
+- **line :** 345
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'json_butin' sans documentation
+- **line :** 349
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'executer' sans documentation
+- **line :** 406
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Mod 'tests' sans documentation
+- **line :** 530
+- **suggestion :** Ajoutez /// avant cette mod
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'base_prete' sans documentation
+- **line :** 540
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'equiper_arme' sans documentation
+- **line :** 563
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'demande' sans documentation
+- **line :** 592
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'jets' sans documentation
+- **line :** 596
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'combat_avec' sans documentation
+- **line :** 600
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'stats' sans documentation
+- **line :** 611
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'une_attaque_qui_touche_inflige_les_degats_de_l_arme' sans documentation
+- **line :** 616
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'le_critique_ajoute_le_bonus_de_critique' sans documentation
+- **line :** 643
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'une_attaque_qui_ne_touche_pas_ne_fait_aucun_degat_et_ne_lance_pas_le_critique' sans documentation
+- **line :** 669
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'la_recharge_de_3_secondes_bloque_la_seconde_attaque' sans documentation
+- **line :** 688
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'sans_cible_a_portee_rien_n_est_depense' sans documentation
+- **line :** 707
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'il_faut_une_arme_equipee_en_etat_dans_l_emplacement_choisi' sans documentation
+- **line :** 730
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'un_arc_doit_etre_bande_avant_de_tirer' sans documentation
+- **line :** 757
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'une_attaque_magique_retire_le_niveau_du_joueur_en_mana' sans documentation
+- **line :** 780
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'on_frappe_les_cibles_les_plus_proches_du_curseur' sans documentation
+- **line :** 811
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'tuer_un_monstre_donne_xp_bonus_de_degats_et_butin' sans documentation
+- **line :** 829
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'l_xp_baisse_quand_le_joueur_est_plus_fort_que_le_monstre' sans documentation
+- **line :** 869
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'un_kill_peut_faire_passer_de_niveau' sans documentation
+- **line :** 888
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'le_resume_decrit_l_attaque' sans documentation
+- **line :** 915
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'la_requete_json_attaque_diffuse_les_evenements_et_repond_a_l_attaquant' sans documentation
+- **line :** 957
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'les_requetes_invalides_sont_refusees_proprement' sans documentation
+- **line :** 997
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'deux_joueurs_qui_visent_le_meme_monstre_ne_le_tuent_pas_deux_fois' sans documentation
+- **line :** 1025
+- **suggestion :** Ajoutez /// avant cette function
+
+---
+
+# /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/boucle.rs
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'CoupMonstre' sans documentation
+- **line :** 47
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'ResultatTick' sans documentation
+- **line :** 55
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'IssueCoup' sans documentation
+- **line :** 130
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'resoudre_coup' sans documentation
+- **line :** 166
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'un_tick' sans documentation
+- **line :** 226
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Mod 'tests' sans documentation
+- **line :** 288
+- **suggestion :** Ajoutez /// avant cette mod
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'joueur' sans documentation
+- **line :** 294
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'la_premiere_horde_apparait_des_qu_un_joueur_est_present' sans documentation
+- **line :** 299
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'une_horde_apparait_toutes_les_10_secondes' sans documentation
+- **line :** 317
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'les_monstres_marchent_vers_le_joueur_le_plus_proche' sans documentation
+- **line :** 342
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'un_monstre_au_contact_frappe_puis_attend_2_secondes' sans documentation
+- **line :** 363
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'un_monstre_loin_ne_frappe_pas' sans documentation
+- **line :** 386
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'l_etat_est_diffuse_5_fois_par_seconde_et_une_fois_quand_il_est_vide' sans documentation
+- **line :** 398
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'base_prete' sans documentation
+- **line :** 420
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'le_coup_touche_si_d20_plus_attaque_atteint_la_def_du_joueur' sans documentation
+- **line :** 446
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'la_def_du_joueur_compte_les_points_d_armure' sans documentation
+- **line :** 465
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'a_zero_pv_le_joueur_est_releve_a_la_moitie_de_sa_vie' sans documentation
+- **line :** 496
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Mod 'tests_monde' sans documentation
+- **line :** 512
+- **suggestion :** Ajoutez /// avant cette mod
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'recus' sans documentation
+- **line :** 517
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'un_tick_diffuse_les_monstres_et_resout_les_coups' sans documentation
+- **line :** 531
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'sans_joueur_enregistre_rien_ne_se_passe' sans documentation
+- **line :** 581
+- **suggestion :** Ajoutez /// avant cette function
+
+---
+
+# /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/etat.rs
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'Monstre' sans documentation
+- **line :** 15
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Impl 'Monstre ' sans documentation
+- **line :** 30
+- **suggestion :** Ajoutez /// avant cette impl
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'centre' sans documentation
+- **line :** 31
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'EtatCombat' sans documentation
+- **line :** 36
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Impl 'Default for EtatCombat ' sans documentation
+- **line :** 48
+- **suggestion :** Ajoutez /// avant cette impl
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'default' sans documentation
+- **line :** 49
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Impl 'EtatCombat ' sans documentation
+- **line :** 54
+- **suggestion :** Ajoutez /// avant cette impl
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'new' sans documentation
+- **line :** 55
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'oublier_joueur' sans documentation
+- **line :** 134
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'en_json' sans documentation
+- **line :** 140
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Mod 'tests' sans documentation
+- **line :** 161
+- **suggestion :** Ajoutez /// avant cette mod
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'nouveau' sans documentation
+- **line :** 164
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'un_monstre_cree_a_les_stats_de_son_niveau' sans documentation
+- **line :** 169
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'les_identifiants_sont_uniques_et_le_plafond_est_respecte' sans documentation
+- **line :** 180
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'la_recharge_dure_trois_secondes_par_joueur' sans documentation
+- **line :** 196
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'la_vue_json_liste_les_monstres' sans documentation
+- **line :** 215
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'le_centre_et_les_cibles' sans documentation
+- **line :** 230
+- **suggestion :** Ajoutez /// avant cette function
+
+---
+
+# /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/mod.rs
+
+## Warning
+
+- **Module :** rust
+- **Message :** Mod 'attaque' sans documentation
+- **line :** 9
+- **suggestion :** Ajoutez /// avant cette mod
+
+## Warning
+
+- **Module :** rust
+- **Message :** Mod 'boucle' sans documentation
+- **line :** 10
+- **suggestion :** Ajoutez /// avant cette mod
+
+## Warning
+
+- **Module :** rust
+- **Message :** Mod 'etat' sans documentation
+- **line :** 11
+- **suggestion :** Ajoutez /// avant cette mod
+
+## Warning
+
+- **Module :** rust
+- **Message :** Mod 'regles' sans documentation
+- **line :** 12
+- **suggestion :** Ajoutez /// avant cette mod
+
+---
+
+# /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/combat/regles.rs
+
+## Warning
+
+- **Module :** rust
+- **Message :** Enum 'Arme' sans documentation
+- **line :** 85
+- **suggestion :** Ajoutez /// avant cette enum
+
+## Warning
+
+- **Module :** rust
+- **Message :** Impl 'Arme ' sans documentation
+- **line :** 92
+- **suggestion :** Ajoutez /// avant cette impl
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'depuis_emplacement' sans documentation
+- **line :** 105
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'StatsMonstre' sans documentation
+- **line :** 161
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'stats_monstre' sans documentation
+- **line :** 168
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'NouveauMonstre' sans documentation
+- **line :** 185
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'Cible' sans documentation
+- **line :** 257
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'distance' sans documentation
+- **line :** 263
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'dans_l_enceinte' sans documentation
+- **line :** 302
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Mod 'tests' sans documentation
+- **line :** 365
+- **suggestion :** Ajoutez /// avant cette mod
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'les_monstres_ont_hp_attaque_et_def_selon_leur_niveau' sans documentation
+- **line :** 369
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'les_degats_d_un_monstre_sont_niveau_d4' sans documentation
+- **line :** 385
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'l_xp_depend_de_l_ecart_de_niveau' sans documentation
+- **line :** 401
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'l_attaque_touche_si_le_total_atteint_la_def' sans documentation
+- **line :** 418
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'le_critique_a_une_chance_sur_taux_critique_pourcent' sans documentation
+- **line :** 427
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'un_critique_ajoute_la_stat_critique_aux_degats' sans documentation
+- **line :** 442
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'chaque_arme_a_son_attaque_ses_degats_et_son_emplacement' sans documentation
+- **line :** 453
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'seul_l_arc_se_bande_et_seule_la_magie_coute_du_mana' sans documentation
+- **line :** 470
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'la_portee_depend_de_l_arme_et_de_la_stat' sans documentation
+- **line :** 484
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'cible' sans documentation
+- **line :** 491
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'on_vise_les_monstres_les_plus_proches_du_curseur' sans documentation
+- **line :** 496
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'la_portee_de_l_arme_limite_les_cibles' sans documentation
+- **line :** 511
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'une_horde_a_3_a_6_monstres_de_niveau_1_a_5_en_haut_de_la_carte' sans documentation
+- **line :** 525
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'le_butin_suit_les_chances_de_rarete' sans documentation
+- **line :** 550
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'les_monstres_marchent_vers_le_joueur' sans documentation
+- **line :** 570
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'les_monstres_ne_rentrent_ni_dans_l_enceinte_ni_hors_de_la_carte' sans documentation
+- **line :** 583
+- **suggestion :** Ajoutez /// avant cette function
+
+---
+
 # /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/database/database_manager.rs
 
 ## Warning
@@ -5981,329 +6934,336 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** rust
 - **Message :** Function 'erreur' sans documentation
-- **line :** 84
+- **line :** 85
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Enum 'Stat' sans documentation
-- **line :** 93
+- **line :** 94
 - **suggestion :** Ajoutez /// avant cette enum
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Impl 'Stat ' sans documentation
-- **line :** 108
+- **line :** 109
 - **suggestion :** Ajoutez /// avant cette impl
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Impl 'Stat ' sans documentation
-- **line :** 128
+- **line :** 129
 - **suggestion :** Ajoutez /// avant cette impl
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'depuis_label' sans documentation
-- **line :** 145
+- **line :** 146
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Enum 'Categorie' sans documentation
-- **line :** 155
+- **line :** 156
 - **suggestion :** Ajoutez /// avant cette enum
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Impl 'Categorie ' sans documentation
-- **line :** 164
+- **line :** 165
 - **suggestion :** Ajoutez /// avant cette impl
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'depuis_label' sans documentation
-- **line :** 186
+- **line :** 187
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Enum 'Materiau' sans documentation
-- **line :** 243
+- **line :** 244
 - **suggestion :** Ajoutez /// avant cette enum
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Impl 'Materiau ' sans documentation
-- **line :** 253
+- **line :** 255
 - **suggestion :** Ajoutez /// avant cette impl
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'multiplicateur_qualite' sans documentation
-- **line :** 336
+- **line :** 341
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Struct 'EtatAmelioration' sans documentation
-- **line :** 454
+- **line :** 490
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Struct 'ResultatAmelioration' sans documentation
-- **line :** 482
+- **line :** 518
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Struct 'LigneEquipement' sans documentation
-- **line :** 502
+- **line :** 538
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'construire_etat' sans documentation
-- **line :** 570
+- **line :** 606
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'lister_filtre' sans documentation
-- **line :** 628
+- **line :** 664
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'gains_en_texte' sans documentation
-- **line :** 778
+- **line :** 814
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'charger_ligne_tx' sans documentation
-- **line :** 822
+- **line :** 858
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Mod 'tests' sans documentation
-- **line :** 1059
+- **line :** 1095
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'le_cout_commence_a_100_et_monte_de_10_pour_cent' sans documentation
-- **line :** 1063
+- **line :** 1099
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'le_cout_ne_deborde_jamais' sans documentation
-- **line :** 1069
+- **line :** 1105
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'la_durabilite_ne_descend_jamais_sous_500' sans documentation
-- **line :** 1076
+- **line :** 1112
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'les_points_d_un_objet_sont_niveau_fois_matiere_rarete_rang' sans documentation
+- **line :** 1121
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'la_durabilite_monte_par_paliers_de_materiau_de_rang_et_de_rarete' sans documentation
-- **line :** 1085
+- **line :** 1149
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'le_materiau_et_le_niveau_augmentent_la_durabilite' sans documentation
-- **line :** 1128
+- **line :** 1192
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'chaque_amelioration_d_argent_ajoute_10_pour_cent_de_durabilite' sans documentation
-- **line :** 1142
+- **line :** 1206
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'le_materiau_augmente_le_prix' sans documentation
-- **line :** 1150
+- **line :** 1214
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_materiaux_se_lisent_sans_tenir_compte_de_la_casse' sans documentation
-- **line :** 1160
+- **line :** 1224
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_ameliorations_de_type_sont_30_fois_le_niveau' sans documentation
-- **line :** 1167
+- **line :** 1231
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'dix_ameliorations_par_niveau' sans documentation
-- **line :** 1174
+- **line :** 1238
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_stats_principales_suivent_la_regle' sans documentation
-- **line :** 1183
+- **line :** 1247
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'un_gain_augmente_les_principales_et_la_bonus_tiree' sans documentation
-- **line :** 1197
+- **line :** 1261
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_stats_bonus_viennent_de_toutes_les_stats_du_personnage' sans documentation
-- **line :** 1216
+- **line :** 1280
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'plus_l_objet_est_rare_plus_il_a_de_stats_bonus' sans documentation
-- **line :** 1242
+- **line :** 1306
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'le_gain_monte_avec_le_niveau_et_la_qualite' sans documentation
-- **line :** 1281
+- **line :** 1345
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_categories_se_relisent_depuis_la_base' sans documentation
-- **line :** 1293
+- **line :** 1357
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Mod 'tests_base' sans documentation
-- **line :** 1309
+- **line :** 1373
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'base_prete' sans documentation
-- **line :** 1314
+- **line :** 1378
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'donner_epee' sans documentation
-- **line :** 1346
+- **line :** 1410
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'une_epee_naît_niveau_1_avec_ses_stats_et_500_de_durabilite' sans documentation
-- **line :** 1369
+- **line :** 1433
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_dix_ameliorations_puis_la_montee_de_niveau' sans documentation
-- **line :** 1385
+- **line :** 1449
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'argent_insuffisant_et_objet_d_un_autre_compte_sont_refuses' sans documentation
-- **line :** 1445
+- **line :** 1509
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'la_base_refuse_une_durabilite_sous_500' sans documentation
-- **line :** 1462
+- **line :** 1526
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_buffs_des_niveaux_font_monter_le_prix' sans documentation
-- **line :** 1487
+- **line :** 1551
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'donner_armure' sans documentation
-- **line :** 1515
+- **line :** 1579
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'chaque_piece_d_armure_a_sa_propre_amelioration' sans documentation
-- **line :** 1542
+- **line :** 1606
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'une_armure_sans_emplacement_connu_est_refusee_a_la_creation' sans documentation
-- **line :** 1593
+- **line :** 1657
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'le_marche_prix_la_matiere_les_stats_et_la_durabilite' sans documentation
-- **line :** 1629
+- **line :** 1693
 - **suggestion :** Ajoutez /// avant cette function
 
 ---
@@ -6359,9 +7319,9 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** rust
-- **Message :** Function 'add_xp' sans documentation
-- **line :** 155
-- **suggestion :** Ajoutez /// avant cette function
+- **Message :** Struct 'ResultatXp' sans documentation
+- **line :** 60
+- **suggestion :** Ajoutez /// avant cette struct
 
 ---
 
@@ -6382,154 +7342,301 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** rust
 - **Message :** Function 'erreur' sans documentation
-- **line :** 19
+- **line :** 20
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Enum 'Emplacement' sans documentation
-- **line :** 24
+- **line :** 25
 - **suggestion :** Ajoutez /// avant cette enum
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Impl 'Emplacement ' sans documentation
-- **line :** 36
+- **line :** 37
 - **suggestion :** Ajoutez /// avant cette impl
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'label' sans documentation
-- **line :** 50
+- **line :** 51
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'nom' sans documentation
-- **line :** 64
+- **line :** 65
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'depuis_label' sans documentation
-- **line :** 78
+- **line :** 79
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
+- **Message :** Struct 'ClasseDevinee' sans documentation
+- **line :** 119
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
 - **Message :** Struct 'ObjetEquipable' sans documentation
-- **line :** 117
+- **line :** 269
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Struct 'EtatEquipement' sans documentation
-- **line :** 135
+- **line :** 287
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Struct 'SlotEquipe' sans documentation
-- **line :** 144
+- **line :** 296
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Struct 'LigneObjet' sans documentation
-- **line :** 152
+- **line :** 304
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Struct 'ObjetPorte' sans documentation
-- **line :** 206
+- **line :** 358
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'Contributions' sans documentation
+- **line :** 409
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'lignes' sans documentation
-- **line :** 268
+- **line :** 483
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'vers_objet' sans documentation
-- **line :** 280
+- **line :** 495
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Mod 'tests' sans documentation
-- **line :** 415
+- **line :** 630
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'base_prete' sans documentation
-- **line :** 422
+- **line :** 637
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'donner' sans documentation
-- **line :** 447
+- **line :** 662
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_emplacements_se_deduisent_de_la_categorie_ou_du_nom' sans documentation
-- **line :** 466
+- **line :** 681
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'equiper_remplace_l_objet_du_meme_emplacement_et_donne_les_stats' sans documentation
-- **line :** 488
+- **line :** 703
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'un_objet_casse_ou_vendu_ne_donne_rien' sans documentation
-- **line :** 514
+- **line :** 729
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'on_ne_peut_pas_equiper_l_objet_d_un_autre_compte' sans documentation
-- **line :** 540
+- **line :** 755
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_stats_du_personnage_incluent_l_equipement' sans documentation
-- **line :** 547
+- **line :** 762
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_stats_du_personnage_donnent_la_durabilite_des_objets_portes' sans documentation
-- **line :** 568
+- **line :** 783
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'le_nom_donne_la_categorie_l_emplacement_et_le_materiau' sans documentation
+- **line :** 807
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'au_catalogue' sans documentation
+- **line :** 839
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'des_objets_ajoutes_sans_objet_equipement_sont_bien_classes' sans documentation
+- **line :** 852
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'la_declaration_dans_objet_equipement_l_emporte_sur_le_nom' sans documentation
+- **line :** 904
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'jauges' sans documentation
+- **line :** 924
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'les_jauges_gardent_leur_proportion_quand_les_maximums_changent' sans documentation
+- **line :** 931
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'plusieurs_changements_de_maximum_d_affilee_gardent_la_proportion' sans documentation
+- **line :** 974
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'la_faim_et_un_maximum_inconnu_sont_geres' sans documentation
+- **line :** 992
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'gagner_un_niveau_ne_ramene_pas_la_vie_a_un_maximum_sans_equipement' sans documentation
+- **line :** 1014
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'stats' sans documentation
+- **line :** 1040
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'nombre' sans documentation
+- **line :** 1044
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'sans_equipement_les_points_d_armure_et_les_degats_sont_nuls' sans documentation
+- **line :** 1049
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'une_arme_ajoute_des_degats_a_sa_categorie_seulement' sans documentation
+- **line :** 1062
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'la_matiere_la_rarete_et_le_rang_augmentent_les_degats' sans documentation
+- **line :** 1091
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'une_armure_ajoute_des_points_d_armure_et_la_moitie_en_defense' sans documentation
+- **line :** 1108
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'l_affixe_unique_augmente_les_degats_de_chaque_categorie_a_chaque_kill' sans documentation
+- **line :** 1147
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'un_compte_sans_l_affixe_ne_gagne_rien_aux_kills' sans documentation
+- **line :** 1174
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'le_passage_de_niveau_soigne_20_pour_cent_augmente_le_critique_et_donne_un_affixe' sans documentation
+- **line :** 1191
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'le_passage_de_niveau_ne_depasse_jamais_les_maximums' sans documentation
+- **line :** 1223
 - **suggestion :** Ajoutez /// avant cette function
 
 ---
@@ -6561,168 +7668,168 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** rust
 - **Message :** Struct 'LigneFusion' sans documentation
-- **line :** 154
+- **line :** 134
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'charger' sans documentation
-- **line :** 165
+- **line :** 145
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Struct 'ApercuFusion' sans documentation
-- **line :** 223
+- **line :** 203
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'apercu_depuis' sans documentation
-- **line :** 235
+- **line :** 219
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Struct 'ResultatFusion' sans documentation
-- **line :** 256
+- **line :** 241
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Mod 'tests' sans documentation
-- **line :** 413
+- **line :** 398
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'objet' sans documentation
-- **line :** 416
+- **line :** 401
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'le_rang_monte_d_un_cran_jusqu_a_sss' sans documentation
-- **line :** 431
+- **line :** 416
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
-- **Message :** Function 'les_buffs_des_deux_objets_sont_conserves' sans documentation
-- **line :** 439
+- **Message :** Function 'les_stats_des_deux_objets_s_additionnent' sans documentation
+- **line :** 424
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
-- **Message :** Function 'les_stats_bonus_des_deux_objets_sont_gardees' sans documentation
-- **line :** 462
+- **Message :** Function 'une_stat_que_l_un_seul_des_deux_a_est_conservee' sans documentation
+- **line :** 445
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
-- **Message :** Function 'un_objet_jamais_ameliore_ne_donne_aucun_buff' sans documentation
-- **line :** 477
+- **Message :** Function 'deux_objets_neufs_donnent_le_double_de_leurs_stats' sans documentation
+- **line :** 458
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_conditions_de_fusion_sont_verifiees' sans documentation
-- **line :** 488
+- **line :** 468
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Mod 'tests_base' sans documentation
-- **line :** 522
+- **line :** 502
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'base_prete' sans documentation
-- **line :** 529
+- **line :** 509
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'donner' sans documentation
-- **line :** 554
+- **line :** 534
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'niveau_2' sans documentation
-- **line :** 569
+- **line :** 549
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
-- **Message :** Function 'la_fusion_donne_un_objet_de_rang_superieur_avec_les_buffs' sans documentation
-- **line :** 579
+- **Message :** Function 'la_fusion_donne_un_objet_de_rang_superieur_avec_les_stats_additionnees' sans documentation
+- **line :** 559
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'l_objet_sacrifie_equipe_est_retire_de_l_equipement' sans documentation
-- **line :** 630
+- **line :** 614
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'on_peut_enchainer_les_fusions_de_rang_en_rang' sans documentation
-- **line :** 644
+- **line :** 628
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'attendu_precedent' sans documentation
-- **line :** 656
+- **line :** 640
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_fusions_invalides_sont_refusees_sans_rien_modifier' sans documentation
-- **line :** 665
+- **line :** 649
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'la_rarete_donne_des_stats_bonus_differentes' sans documentation
-- **line :** 695
+- **line :** 679
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_stats_bonus_sont_tirees_parmi_toutes_les_stats_du_perso' sans documentation
-- **line :** 725
+- **line :** 709
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'on_ne_fusionne_que_des_objets_de_meme_matiere' sans documentation
-- **line :** 744
+- **line :** 728
 - **suggestion :** Ajoutez /// avant cette function
 
 ---
@@ -7030,57 +8137,64 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** rust
-- **Message :** Mod 'objets' sans documentation
+- **Message :** Mod 'rarete' sans documentation
 - **line :** 6
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
-- **Message :** Mod 'tresor' sans documentation
+- **Message :** Mod 'objets' sans documentation
 - **line :** 7
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
-- **Message :** Mod 'stuff_manager' sans documentation
+- **Message :** Mod 'tresor' sans documentation
 - **line :** 8
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
-- **Message :** Mod 'wallet_manager' sans documentation
+- **Message :** Mod 'stuff_manager' sans documentation
 - **line :** 9
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
-- **Message :** Mod 'market_manager' sans documentation
+- **Message :** Mod 'wallet_manager' sans documentation
 - **line :** 10
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
-- **Message :** Mod 'bank_manager' sans documentation
+- **Message :** Mod 'market_manager' sans documentation
 - **line :** 11
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
-- **Message :** Mod 'variantes' sans documentation
+- **Message :** Mod 'bank_manager' sans documentation
 - **line :** 12
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
-- **Message :** Mod 'prix' sans documentation
+- **Message :** Mod 'variantes' sans documentation
 - **line :** 13
+- **suggestion :** Ajoutez /// avant cette mod
+
+## Warning
+
+- **Module :** rust
+- **Message :** Mod 'prix' sans documentation
+- **line :** 14
 - **suggestion :** Ajoutez /// avant cette mod
 
 ---
@@ -7765,6 +8879,122 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ---
 
+# /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/rarete.rs
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'erreur' sans documentation
+- **line :** 43
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'ApercuRarete' sans documentation
+- **line :** 103
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'ResultatRarete' sans documentation
+- **line :** 119
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Struct 'Ligne' sans documentation
+- **line :** 131
+- **suggestion :** Ajoutez /// avant cette struct
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'charger' sans documentation
+- **line :** 144
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Mod 'tests' sans documentation
+- **line :** 425
+- **suggestion :** Ajoutez /// avant cette mod
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'la_rarete_monte_d_un_palier_jusqu_a_mythique' sans documentation
+- **line :** 431
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'chaque_rarete_superieure_coute_plus_de_manastones' sans documentation
+- **line :** 439
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'la_manastone_est_celle_du_rang' sans documentation
+- **line :** 448
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'la_montee_ajoute_les_stats_bonus_manquantes_sans_doublon' sans documentation
+- **line :** 455
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'base_prete' sans documentation
+- **line :** 476
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'donner' sans documentation
+- **line :** 501
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'stones' sans documentation
+- **line :** 516
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'les_manastones_du_rang_font_monter_la_rarete_palier_par_palier' sans documentation
+- **line :** 522
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'la_montee_de_rarete_garde_le_niveau_les_stats_et_met_a_jour_durabilite_et_prix' sans documentation
+- **line :** 568
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'les_cas_invalides_sont_refuses_sans_rien_consommer' sans documentation
+- **line :** 620
+- **suggestion :** Ajoutez /// avant cette function
+
+---
+
 # /home/runner/work/The-last-signal-/The-last-signal-/server_rust/src/gameplay/stuff_manager.rs
 
 ## Warning
@@ -7981,98 +9211,98 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** rust
 - **Message :** Function 'executer' sans documentation
-- **line :** 950
+- **line :** 972
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'effet_potion' sans documentation
-- **line :** 1359
+- **line :** 1381
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'preparer_livre' sans documentation
-- **line :** 1386
+- **line :** 1408
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'niveau_livre' sans documentation
-- **line :** 1561
+- **line :** 1583
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'definir_enchantements_equipement' sans documentation
-- **line :** 1597
+- **line :** 1619
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'retirer_objet' sans documentation
-- **line :** 1716
+- **line :** 1738
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'retirer_tx' sans documentation
-- **line :** 1850
+- **line :** 1872
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'ajouter_tx' sans documentation
-- **line :** 1930
+- **line :** 1952
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'get_quantity' sans documentation
-- **line :** 2000
+- **line :** 2022
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'quantite_sqlite' sans documentation
-- **line :** 2034
+- **line :** 2056
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'objets' sans documentation
-- **line :** 2050
+- **line :** 2072
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'objets_mut' sans documentation
-- **line :** 2054
+- **line :** 2076
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'recharger' sans documentation
-- **line :** 2062
+- **line :** 2084
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'account_id' sans documentation
-- **line :** 2076
+- **line :** 2098
 - **suggestion :** Ajoutez /// avant cette function
 
 ---
@@ -8195,56 +9425,56 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** rust
 - **Message :** Mod 'tests' sans documentation
-- **line :** 1522
+- **line :** 1625
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'index' sans documentation
-- **line :** 1527
+- **line :** 1630
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'moyenne' sans documentation
-- **line :** 1531
+- **line :** 1634
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'part' sans documentation
-- **line :** 1541
+- **line :** 1644
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'rarity_goes_up_with_the_chest_level' sans documentation
-- **line :** 1552
+- **line :** 1655
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'low_levels_are_mostly_common_and_high_levels_mostly_mythic' sans documentation
-- **line :** 1568
+- **line :** 1671
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'every_rarity_stays_possible_at_a_mid_level' sans documentation
-- **line :** 1575
+- **line :** 1678
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'out_of_range_levels_do_not_panic' sans documentation
-- **line :** 1587
+- **line :** 1690
 - **suggestion :** Ajoutez /// avant cette function
 
 ---
@@ -8381,36 +9611,43 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** rust
-- **Message :** Mod 'gameplay' sans documentation
+- **Message :** Mod 'combat' sans documentation
 - **line :** 4
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
-- **Message :** Mod 'security' sans documentation
+- **Message :** Mod 'gameplay' sans documentation
 - **line :** 5
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
-- **Message :** Mod 'auth' sans documentation
+- **Message :** Mod 'security' sans documentation
 - **line :** 6
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
-- **Message :** Mod 'world' sans documentation
+- **Message :** Mod 'auth' sans documentation
 - **line :** 7
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
-- **Message :** Mod 'player' sans documentation
+- **Message :** Mod 'world' sans documentation
 - **line :** 8
+- **suggestion :** Ajoutez /// avant cette mod
+
+## Warning
+
+- **Module :** rust
+- **Message :** Mod 'player' sans documentation
+- **line :** 9
 - **suggestion :** Ajoutez /// avant cette mod
 
 ---
@@ -8597,21 +9834,21 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** rust
 - **Message :** Function 'is_spawned' sans documentation
-- **line :** 729
+- **line :** 734
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'cleanup_session' sans documentation
-- **line :** 766
+- **line :** 778
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'disconnect' sans documentation
-- **line :** 800
+- **line :** 812
 - **suggestion :** Ajoutez /// avant cette function
 
 ---
@@ -8668,42 +9905,49 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** rust
 - **Message :** Enum 'Requete' sans documentation
-- **line :** 26
+- **line :** 30
 - **suggestion :** Ajoutez /// avant cette enum
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'executer' sans documentation
-- **line :** 46
+- **line :** 52
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'echec' sans documentation
-- **line :** 85
+- **line :** 120
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Mod 'tests' sans documentation
-- **line :** 108
+- **line :** 143
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_requetes_sont_reconnues' sans documentation
-- **line :** 112
+- **line :** 147
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'les_requetes_de_rarete_sont_reconnues' sans documentation
+- **line :** 163
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'une_requete_invalide_est_refusee' sans documentation
-- **line :** 128
+- **line :** 176
 - **suggestion :** Ajoutez /// avant cette function
 
 ---
@@ -8936,308 +10180,308 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** rust
 - **Message :** Enum 'BanType' sans documentation
-- **line :** 78
+- **line :** 90
 - **suggestion :** Ajoutez /// avant cette enum
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Struct 'BanInfo' sans documentation
-- **line :** 82
+- **line :** 94
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Enum 'LogLevel' sans documentation
-- **line :** 89
+- **line :** 101
 - **suggestion :** Ajoutez /// avant cette enum
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Struct 'ClientLog' sans documentation
-- **line :** 98
+- **line :** 110
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Impl 'PacketType ' sans documentation
-- **line :** 105
+- **line :** 117
 - **suggestion :** Ajoutez /// avant cette impl
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'from_u16' sans documentation
-- **line :** 106
+- **line :** 118
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Struct 'Packet' sans documentation
-- **line :** 154
+- **line :** 170
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Impl 'Packet ' sans documentation
-- **line :** 159
+- **line :** 175
 - **suggestion :** Ajoutez /// avant cette impl
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'new' sans documentation
-- **line :** 160
+- **line :** 176
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'encode_ban' sans documentation
-- **line :** 191
+- **line :** 207
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Mod 'tests' sans documentation
-- **line :** 265
+- **line :** 281
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'create_tcp_pair' sans documentation
-- **line :** 271
+- **line :** 287
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_packet_type_from_u16_all_valid' sans documentation
-- **line :** 288
+- **line :** 304
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_packet_type_from_u16_invalid_values' sans documentation
-- **line :** 321
+- **line :** 337
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_encode_ban_temporary' sans documentation
-- **line :** 338
+- **line :** 358
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_encode_ban_permanent' sans documentation
-- **line :** 348
+- **line :** 368
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_receive_packet_size_zero_fails' sans documentation
-- **line :** 354
+- **line :** 374
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_receive_packet_size_one_fails' sans documentation
-- **line :** 370
+- **line :** 390
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_receive_packet_exceeds_max_size' sans documentation
-- **line :** 386
+- **line :** 406
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_receive_packet_unknown_packet_type' sans documentation
-- **line :** 402
+- **line :** 422
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_receive_packet_truncated_header' sans documentation
-- **line :** 420
+- **line :** 440
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_receive_packet_truncated_payload' sans documentation
-- **line :** 436
-- **suggestion :** Ajoutez /// avant cette function
-
-## Warning
-
-- **Module :** rust
-- **Message :** Function 'test_send_packet_exceeds_max_size' sans documentation
 - **line :** 456
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
+- **Message :** Function 'test_send_packet_exceeds_max_size' sans documentation
+- **line :** 476
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
 - **Message :** Function 'test_send_and_receive_roundtrip' sans documentation
-- **line :** 470
+- **line :** 490
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_packet_parse_body_too_short' sans documentation
-- **line :** 489
+- **line :** 509
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_packet_parse_body_unknown_type' sans documentation
-- **line :** 500
+- **line :** 520
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_packet_parse_body_empty_payload' sans documentation
-- **line :** 507
+- **line :** 527
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_packet_parse_body_with_payload' sans documentation
-- **line :** 516
+- **line :** 536
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_packet_new_empty_payload' sans documentation
-- **line :** 525
+- **line :** 545
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_packet_new_non_empty_payload' sans documentation
-- **line :** 535
-- **suggestion :** Ajoutez /// avant cette function
-
-## Warning
-
-- **Module :** rust
-- **Message :** Function 'test_packet_clone' sans documentation
-- **line :** 543
-- **suggestion :** Ajoutez /// avant cette function
-
-## Warning
-
-- **Module :** rust
-- **Message :** Function 'test_parse_body_all_supported_packet_types_protocol_lock' sans documentation
 - **line :** 555
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
+- **Message :** Function 'test_packet_clone' sans documentation
+- **line :** 563
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'test_parse_body_all_supported_packet_types_protocol_lock' sans documentation
+- **line :** 575
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
 - **Message :** Function 'test_parse_body_unknown_type_boundary_cases' sans documentation
-- **line :** 614
+- **line :** 638
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_parse_body_realistic_move_payload' sans documentation
-- **line :** 631
+- **line :** 655
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_parse_body_realistic_session_payload' sans documentation
-- **line :** 649
+- **line :** 673
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_parse_body_realistic_player_state_payload' sans documentation
-- **line :** 661
+- **line :** 685
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_send_packet_wire_format_inspection' sans documentation
-- **line :** 677
+- **line :** 701
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_send_and_receive_empty_payload_roundtrip' sans documentation
-- **line :** 723
+- **line :** 747
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_send_and_receive_exact_max_allowed_boundary' sans documentation
-- **line :** 741
+- **line :** 765
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_receive_packet_oversized_header_rejected_without_waiting' sans documentation
-- **line :** 772
+- **line :** 796
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_encode_ban_none_vs_empty_expiration' sans documentation
-- **line :** 794
+- **line :** 818
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_encode_ban_empty_reason' sans documentation
-- **line :** 805
+- **line :** 829
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_encode_ban_multibyte_utf8' sans documentation
-- **line :** 811
+- **line :** 835
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'test_encode_ban_reason_with_nul_documents_delimiter_collision' sans documentation
-- **line :** 818
+- **line :** 842
 - **suggestion :** Ajoutez /// avant cette function
 
 ---
@@ -9560,7 +10804,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** rust
 - **Message :** Function 'start' sans documentation
-- **line :** 50
+- **line :** 53
 - **suggestion :** Ajoutez /// avant cette function
 
 ---
@@ -10536,133 +11780,140 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** rust
 - **Message :** Struct 'Position' sans documentation
-- **line :** 12
+- **line :** 13
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Impl 'Position ' sans documentation
-- **line :** 18
+- **line :** 19
 - **suggestion :** Ajoutez /// avant cette impl
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'new' sans documentation
-- **line :** 19
+- **line :** 20
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Struct 'MoveAccepted' sans documentation
-- **line :** 26
+- **line :** 27
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Struct 'World' sans documentation
-- **line :** 33
+- **line :** 34
 - **suggestion :** Ajoutez /// avant cette struct
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Impl 'World ' sans documentation
-- **line :** 40
+- **line :** 45
 - **suggestion :** Ajoutez /// avant cette impl
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'new' sans documentation
-- **line :** 45
+- **line :** 50
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
-- **Message :** Function 'subscribe' sans documentation
-- **line :** 59
-- **suggestion :** Ajoutez /// avant cette function
-
-## Warning
-
-- **Module :** rust
-- **Message :** Function 'sender' sans documentation
-- **line :** 63
-- **suggestion :** Ajoutez /// avant cette function
-
-## Warning
-
-- **Module :** rust
-- **Message :** Function 'set_position' sans documentation
+- **Message :** Function 'compte_de' sans documentation
 - **line :** 71
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
+- **Message :** Function 'subscribe' sans documentation
+- **line :** 79
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'sender' sans documentation
+- **line :** 83
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'set_position' sans documentation
+- **line :** 91
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
 - **Message :** Function 'remove_player' sans documentation
-- **line :** 93
+- **line :** 113
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'get_position' sans documentation
-- **line :** 182
+- **line :** 205
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'snapshot' sans documentation
-- **line :** 193
+- **line :** 216
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'player_state_packet' sans documentation
-- **line :** 210
+- **line :** 233
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'broadcast_player_state' sans documentation
-- **line :** 251
+- **line :** 274
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'player_remove_packet' sans documentation
-- **line :** 290
+- **line :** 313
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'broadcast_player_remove' sans documentation
-- **line :** 303
+- **line :** 326
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Impl 'Default for World ' sans documentation
-- **line :** 331
+- **line :** 354
 - **suggestion :** Ajoutez /// avant cette impl
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'default' sans documentation
-- **line :** 332
+- **line :** 355
 - **suggestion :** Ajoutez /// avant cette function
 
 ---
