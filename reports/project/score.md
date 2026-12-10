@@ -1,6 +1,6 @@
 Documentation Quality Report
 
-**Date :** 2026-12-10 19:42:25
+**Date :** 2026-12-10 21:17:01
 
 # 64/100
 
@@ -985,7 +985,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'progression'ligne 98 ne possède pas de docstring.
+- **Message :** La fonction 'progression'ligne 102 ne possède pas de docstring.
 
 - **module :** python
 
@@ -997,7 +997,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'ecrire'ligne 126 ne possède pas de docstring.
+- **Message :** La fonction 'ecrire'ligne 130 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1009,7 +1009,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'lignes_journal'ligne 130 ne possède pas de docstring.
+- **Message :** La fonction 'lignes_journal'ligne 134 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1021,7 +1021,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'maj_monstres'ligne 140 ne possède pas de docstring.
+- **Message :** La fonction 'maj_monstres'ligne 144 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1045,7 +1045,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'cooldown_restant'ligne 182 ne possède pas de docstring.
+- **Message :** La fonction 'cooldown_restant'ligne 186 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1057,7 +1057,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'en_recharge'ligne 185 ne possède pas de docstring.
+- **Message :** La fonction 'en_recharge'ligne 189 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1069,7 +1069,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'deplacer'ligne 192 ne possède pas de docstring.
+- **Message :** La fonction 'deplacer'ligne 196 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1093,7 +1093,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'annuler_charge'ligne 240 ne possède pas de docstring.
+- **Message :** La fonction 'annuler_charge'ligne 254 ne possède pas de docstring.
 
 - **module :** python
 
@@ -1123,7 +1123,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'effets_actifs'ligne 344 ne possède pas de docstring.
+- **Message :** La fonction 'effets_actifs'ligne 377 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4907,7 +4907,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'encode'ligne 63 ne possède pas de docstring.
+- **Message :** La fonction 'encode'ligne 62 ne possède pas de docstring.
 
 - **module :** python
 
@@ -4919,7 +4919,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** python
-- **Message :** La fonction 'decode'ligne 85 ne possède pas de docstring.
+- **Message :** La fonction 'decode'ligne 84 ne possède pas de docstring.
 
 - **module :** python
 
@@ -5110,6 +5110,18 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## ⚠️ Warning
 - **Module :** python
 - **Message :** La classe 'PingPacket' ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'from_payload'ligne 13 ne possède pas de docstring.
+
+- **module :** python
+
+## ⚠️ Warning
+- **Module :** python
+- **Message :** La fonction 'from_payload' ne possède pas d'annotations de type.
 
 - **module :** python
 
@@ -6631,7 +6643,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'Requete' sans documentation
 
-- **line :** 42
+- **line :** 50
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -6641,7 +6653,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'Demande' sans documentation
 
-- **line :** 53
+- **line :** 61
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -6651,7 +6663,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'Jets' sans documentation
 
-- **line :** 61
+- **line :** 72
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -6661,7 +6673,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'Jets ' sans documentation
 
-- **line :** 66
+- **line :** 77
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -6671,7 +6683,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'tirer' sans documentation
 
-- **line :** 67
+- **line :** 78
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6681,7 +6693,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'Refus' sans documentation
 
-- **line :** 79
+- **line :** 90
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -6691,7 +6703,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'Refus ' sans documentation
 
-- **line :** 85
+- **line :** 96
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -6701,7 +6713,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'nouveau' sans documentation
 
-- **line :** 86
+- **line :** 97
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6711,7 +6723,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'From<sqlx' sans documentation
 
-- **line :** 91
+- **line :** 102
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -6721,7 +6733,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'from' sans documentation
 
-- **line :** 92
+- **line :** 103
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6731,7 +6743,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'CibleResultat' sans documentation
 
-- **line :** 99
+- **line :** 110
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -6741,7 +6753,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'Gain' sans documentation
 
-- **line :** 113
+- **line :** 124
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -6751,7 +6763,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'Resultat' sans documentation
 
-- **line :** 120
+- **line :** 131
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -6761,7 +6773,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'nom_arme' sans documentation
 
-- **line :** 345
+- **line :** 391
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6771,7 +6783,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'json_butin' sans documentation
 
-- **line :** 349
+- **line :** 395
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6781,7 +6793,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'executer' sans documentation
 
-- **line :** 406
+- **line :** 456
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6791,7 +6803,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Mod 'tests' sans documentation
 
-- **line :** 530
+- **line :** 604
 
 - **suggestion :** Ajoutez /// avant cette mod
 
@@ -6801,7 +6813,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'base_prete' sans documentation
 
-- **line :** 540
+- **line :** 614
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6811,7 +6823,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'equiper_arme' sans documentation
 
-- **line :** 563
+- **line :** 637
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6821,7 +6833,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'demande' sans documentation
 
-- **line :** 592
+- **line :** 666
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6831,7 +6843,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'jets' sans documentation
 
-- **line :** 596
+- **line :** 670
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6841,7 +6853,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'combat_avec' sans documentation
 
-- **line :** 600
+- **line :** 674
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6851,7 +6863,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'stats' sans documentation
 
-- **line :** 611
+- **line :** 685
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6861,7 +6873,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'une_attaque_qui_touche_inflige_les_degats_de_l_arme' sans documentation
 
-- **line :** 616
+- **line :** 690
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6871,7 +6883,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'le_critique_ajoute_le_bonus_de_critique' sans documentation
 
-- **line :** 643
+- **line :** 717
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6881,7 +6893,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'une_attaque_qui_ne_touche_pas_ne_fait_aucun_degat_et_ne_lance_pas_le_critique' sans documentation
 
-- **line :** 669
+- **line :** 743
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6891,7 +6903,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'la_recharge_de_3_secondes_bloque_la_seconde_attaque' sans documentation
 
-- **line :** 688
+- **line :** 762
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6901,7 +6913,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'sans_cible_a_portee_rien_n_est_depense' sans documentation
 
-- **line :** 707
+- **line :** 781
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6911,7 +6923,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'il_faut_une_arme_equipee_en_etat_dans_l_emplacement_choisi' sans documentation
 
-- **line :** 730
+- **line :** 804
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6921,7 +6933,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'un_arc_doit_etre_bande_avant_de_tirer' sans documentation
 
-- **line :** 757
+- **line :** 831
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6931,7 +6943,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'une_attaque_magique_retire_le_niveau_du_joueur_en_mana' sans documentation
 
-- **line :** 780
+- **line :** 854
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6941,7 +6953,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'on_frappe_les_cibles_les_plus_proches_du_curseur' sans documentation
 
-- **line :** 811
+- **line :** 885
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6951,7 +6963,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'tuer_un_monstre_donne_xp_bonus_de_degats_et_butin' sans documentation
 
-- **line :** 829
+- **line :** 903
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6961,7 +6973,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'l_xp_baisse_quand_le_joueur_est_plus_fort_que_le_monstre' sans documentation
 
-- **line :** 869
+- **line :** 943
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6971,7 +6983,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'un_kill_peut_faire_passer_de_niveau' sans documentation
 
-- **line :** 888
+- **line :** 962
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6981,7 +6993,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'le_resume_decrit_l_attaque' sans documentation
 
-- **line :** 915
+- **line :** 989
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -6991,7 +7003,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'la_requete_json_attaque_diffuse_les_evenements_et_repond_a_l_attaquant' sans documentation
 
-- **line :** 957
+- **line :** 1033
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7001,7 +7013,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'les_requetes_invalides_sont_refusees_proprement' sans documentation
 
-- **line :** 997
+- **line :** 1073
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7011,7 +7023,117 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'deux_joueurs_qui_visent_le_meme_monstre_ne_le_tuent_pas_deux_fois' sans documentation
 
-- **line :** 1025
+- **line :** 1101
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'mains_nues' sans documentation
+
+- **line :** 1118
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'durabilite' sans documentation
+
+- **line :** 1122
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'sans_arme_equipee_on_attaque_a_mains_nues' sans documentation
+
+- **line :** 1128
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_mains_nues_ont_aussi_la_recharge_de_3_secondes' sans documentation
+
+- **line :** 1146
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_mains_nues_gagnent_le_bonus_de_kills_de_l_affixe' sans documentation
+
+- **line :** 1160
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_mains_nues_sont_refusees_quand_une_arme_est_equipee' sans documentation
+
+- **line :** 1175
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'chaque_frappe_use_l_arme_d_un_point_de_durabilite' sans documentation
+
+- **line :** 1189
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'une_attaque_refusee_n_use_pas_l_arme' sans documentation
+
+- **line :** 1218
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'a_zero_de_durabilite_l_arme_disparait_et_les_mains_nues_redeviennent_possibles' sans documentation
+
+- **line :** 1240
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'tuer_un_monstre_retarde_la_prochaine_horde' sans documentation
+
+- **line :** 1277
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'la_requete_json_accepte_les_mains_nues_et_signale_l_usure' sans documentation
+
+- **line :** 1295
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7023,7 +7145,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'CoupMonstre' sans documentation
 
-- **line :** 47
+- **line :** 52
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7033,7 +7155,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'ResultatTick' sans documentation
 
-- **line :** 55
+- **line :** 60
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7043,7 +7165,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'IssueCoup' sans documentation
 
-- **line :** 130
+- **line :** 144
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7053,7 +7175,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'resoudre_coup' sans documentation
 
-- **line :** 166
+- **line :** 209
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7063,7 +7185,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'un_tick' sans documentation
 
-- **line :** 226
+- **line :** 305
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7073,7 +7195,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Mod 'tests' sans documentation
 
-- **line :** 288
+- **line :** 379
 
 - **suggestion :** Ajoutez /// avant cette mod
 
@@ -7083,7 +7205,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'joueur' sans documentation
 
-- **line :** 294
+- **line :** 385
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7093,7 +7215,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'la_premiere_horde_apparait_des_qu_un_joueur_est_present' sans documentation
 
-- **line :** 299
+- **line :** 390
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7101,9 +7223,39 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Function 'une_horde_apparait_toutes_les_10_secondes' sans documentation
+- **Message :** Function 'une_horde_apparait_toutes_les_30_secondes' sans documentation
 
-- **line :** 317
+- **line :** 408
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'la_horde_prend_le_niveau_d_un_joueur_plus_ou_moins_5' sans documentation
+
+- **line :** 433
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'le_nombre_de_monstres_reste_limite_autour_du_joueur' sans documentation
+
+- **line :** 456
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'tuer_un_monstre_retarde_la_horde_suivante' sans documentation
+
+- **line :** 480
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7113,7 +7265,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'les_monstres_marchent_vers_le_joueur_le_plus_proche' sans documentation
 
-- **line :** 342
+- **line :** 501
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7123,7 +7275,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'un_monstre_au_contact_frappe_puis_attend_2_secondes' sans documentation
 
-- **line :** 363
+- **line :** 522
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7133,7 +7285,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'un_monstre_loin_ne_frappe_pas' sans documentation
 
-- **line :** 386
+- **line :** 545
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7143,7 +7295,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'l_etat_est_diffuse_5_fois_par_seconde_et_une_fois_quand_il_est_vide' sans documentation
 
-- **line :** 398
+- **line :** 557
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7153,7 +7305,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'base_prete' sans documentation
 
-- **line :** 420
+- **line :** 579
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7163,7 +7315,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'le_coup_touche_si_d20_plus_attaque_atteint_la_def_du_joueur' sans documentation
 
-- **line :** 446
+- **line :** 605
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7173,7 +7325,67 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'la_def_du_joueur_compte_les_points_d_armure' sans documentation
 
-- **line :** 465
+- **line :** 624
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'un_20_naturel_touche_meme_une_def_enorme_et_double_les_degats' sans documentation
+
+- **line :** 655
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'equiper_piece' sans documentation
+
+- **line :** 696
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'dura' sans documentation
+
+- **line :** 722
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'chaque_coup_recu_use_une_seule_piece_d_armure_proportionnellement_aux_degats' sans documentation
+
+- **line :** 728
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'une_armure_a_zero_de_durabilite_disparait_de_l_inventaire_et_de_la_def' sans documentation
+
+- **line :** 757
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'sans_armure_un_coup_recu_n_use_rien' sans documentation
+
+- **line :** 783
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7183,7 +7395,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'a_zero_pv_le_joueur_est_releve_a_la_moitie_de_sa_vie' sans documentation
 
-- **line :** 496
+- **line :** 790
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7193,7 +7405,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Mod 'tests_monde' sans documentation
 
-- **line :** 512
+- **line :** 806
 
 - **suggestion :** Ajoutez /// avant cette mod
 
@@ -7203,7 +7415,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'recus' sans documentation
 
-- **line :** 517
+- **line :** 811
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7213,7 +7425,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'un_tick_diffuse_les_monstres_et_resout_les_coups' sans documentation
 
-- **line :** 531
+- **line :** 825
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7223,7 +7435,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'sans_joueur_enregistre_rien_ne_se_passe' sans documentation
 
-- **line :** 581
+- **line :** 875
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7235,7 +7447,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'Monstre' sans documentation
 
-- **line :** 15
+- **line :** 16
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7245,7 +7457,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'Monstre ' sans documentation
 
-- **line :** 30
+- **line :** 31
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7255,7 +7467,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'centre' sans documentation
 
-- **line :** 31
+- **line :** 32
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7265,7 +7477,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'EtatCombat' sans documentation
 
-- **line :** 36
+- **line :** 37
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7275,7 +7487,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'Default for EtatCombat ' sans documentation
 
-- **line :** 48
+- **line :** 49
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7285,7 +7497,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'default' sans documentation
 
-- **line :** 49
+- **line :** 50
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7295,7 +7507,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'EtatCombat ' sans documentation
 
-- **line :** 54
+- **line :** 55
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7305,7 +7517,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'new' sans documentation
 
-- **line :** 55
+- **line :** 56
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7315,7 +7527,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'oublier_joueur' sans documentation
 
-- **line :** 134
+- **line :** 159
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7325,7 +7537,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'en_json' sans documentation
 
-- **line :** 140
+- **line :** 165
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7335,7 +7547,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Mod 'tests' sans documentation
 
-- **line :** 161
+- **line :** 186
 
 - **suggestion :** Ajoutez /// avant cette mod
 
@@ -7345,7 +7557,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'nouveau' sans documentation
 
-- **line :** 164
+- **line :** 189
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7355,7 +7567,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'un_monstre_cree_a_les_stats_de_son_niveau' sans documentation
 
-- **line :** 169
+- **line :** 194
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7365,7 +7577,27 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'les_identifiants_sont_uniques_et_le_plafond_est_respecte' sans documentation
 
-- **line :** 180
+- **line :** 205
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'le_nombre_de_monstres_est_limite_par_joueur_present' sans documentation
+
+- **line :** 221
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'un_monstre_tue_retarde_la_prochaine_horde' sans documentation
+
+- **line :** 242
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7375,7 +7607,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'la_recharge_dure_trois_secondes_par_joueur' sans documentation
 
-- **line :** 196
+- **line :** 262
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7385,7 +7617,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'la_vue_json_liste_les_monstres' sans documentation
 
-- **line :** 215
+- **line :** 281
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7395,7 +7627,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'le_centre_et_les_cibles' sans documentation
 
-- **line :** 230
+- **line :** 296
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7449,7 +7681,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Enum 'Arme' sans documentation
 
-- **line :** 85
+- **line :** 114
 
 - **suggestion :** Ajoutez /// avant cette enum
 
@@ -7459,7 +7691,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'Arme ' sans documentation
 
-- **line :** 92
+- **line :** 121
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -7469,7 +7701,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'depuis_emplacement' sans documentation
 
-- **line :** 105
+- **line :** 134
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7479,7 +7711,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'StatsMonstre' sans documentation
 
-- **line :** 161
+- **line :** 190
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7489,7 +7721,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'stats_monstre' sans documentation
 
-- **line :** 168
+- **line :** 197
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7499,7 +7731,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'NouveauMonstre' sans documentation
 
-- **line :** 185
+- **line :** 214
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7509,7 +7741,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'Cible' sans documentation
 
-- **line :** 257
+- **line :** 315
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -7519,7 +7751,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'distance' sans documentation
 
-- **line :** 263
+- **line :** 321
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7529,7 +7761,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'dans_l_enceinte' sans documentation
 
-- **line :** 302
+- **line :** 360
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7539,7 +7771,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Mod 'tests' sans documentation
 
-- **line :** 365
+- **line :** 423
 
 - **suggestion :** Ajoutez /// avant cette mod
 
@@ -7549,46 +7781,6 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'les_monstres_ont_hp_attaque_et_def_selon_leur_niveau' sans documentation
 
-- **line :** 369
-
-- **suggestion :** Ajoutez /// avant cette function
-
-- **module :** rust
-
-## ⚠️ Warning
-- **Module :** rust
-- **Message :** Function 'les_degats_d_un_monstre_sont_niveau_d4' sans documentation
-
-- **line :** 385
-
-- **suggestion :** Ajoutez /// avant cette function
-
-- **module :** rust
-
-## ⚠️ Warning
-- **Module :** rust
-- **Message :** Function 'l_xp_depend_de_l_ecart_de_niveau' sans documentation
-
-- **line :** 401
-
-- **suggestion :** Ajoutez /// avant cette function
-
-- **module :** rust
-
-## ⚠️ Warning
-- **Module :** rust
-- **Message :** Function 'l_attaque_touche_si_le_total_atteint_la_def' sans documentation
-
-- **line :** 418
-
-- **suggestion :** Ajoutez /// avant cette function
-
-- **module :** rust
-
-## ⚠️ Warning
-- **Module :** rust
-- **Message :** Function 'le_critique_a_une_chance_sur_taux_critique_pourcent' sans documentation
-
 - **line :** 427
 
 - **suggestion :** Ajoutez /// avant cette function
@@ -7597,19 +7789,9 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Function 'un_critique_ajoute_la_stat_critique_aux_degats' sans documentation
+- **Message :** Function 'le_niveau_d_un_monstre_varie_de_plus_ou_moins_5_autour_du_joueur' sans documentation
 
-- **line :** 442
-
-- **suggestion :** Ajoutez /// avant cette function
-
-- **module :** rust
-
-## ⚠️ Warning
-- **Module :** rust
-- **Message :** Function 'chaque_arme_a_son_attaque_ses_degats_et_son_emplacement' sans documentation
-
-- **line :** 453
+- **line :** 450
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7617,19 +7799,9 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Function 'seul_l_arc_se_bande_et_seule_la_magie_coute_du_mana' sans documentation
+- **Message :** Function 'un_20_naturel_du_monstre_touche_toujours_et_double_les_degats' sans documentation
 
-- **line :** 470
-
-- **suggestion :** Ajoutez /// avant cette function
-
-- **module :** rust
-
-## ⚠️ Warning
-- **Module :** rust
-- **Message :** Function 'la_portee_depend_de_l_arme_et_de_la_stat' sans documentation
-
-- **line :** 484
+- **line :** 468
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7637,19 +7809,9 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Function 'cible' sans documentation
+- **Message :** Function 'avant_la_correction_aucun_monstre_ne_pouvait_toucher_une_def_de_26' sans documentation
 
-- **line :** 491
-
-- **suggestion :** Ajoutez /// avant cette function
-
-- **module :** rust
-
-## ⚠️ Warning
-- **Module :** rust
-- **Message :** Function 'on_vise_les_monstres_les_plus_proches_du_curseur' sans documentation
-
-- **line :** 496
+- **line :** 487
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7657,7 +7819,17 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Function 'la_portee_de_l_arme_limite_les_cibles' sans documentation
+- **Message :** Function 'la_perte_de_durabilite_est_proportionnelle_aux_degats' sans documentation
+
+- **line :** 501
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'les_reglages_de_recharge_et_d_apparition' sans documentation
 
 - **line :** 511
 
@@ -7667,9 +7839,129 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** rust
-- **Message :** Function 'une_horde_a_3_a_6_monstres_de_niveau_1_a_5_en_haut_de_la_carte' sans documentation
+- **Message :** Function 'les_degats_d_un_monstre_sont_niveau_d4' sans documentation
 
-- **line :** 525
+- **line :** 524
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'l_xp_depend_de_l_ecart_de_niveau' sans documentation
+
+- **line :** 540
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'l_attaque_touche_si_le_total_atteint_la_def' sans documentation
+
+- **line :** 557
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'le_critique_a_une_chance_sur_taux_critique_pourcent' sans documentation
+
+- **line :** 566
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'un_critique_ajoute_la_stat_critique_aux_degats' sans documentation
+
+- **line :** 581
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'chaque_arme_a_son_attaque_ses_degats_et_son_emplacement' sans documentation
+
+- **line :** 592
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'seul_l_arc_se_bande_et_seule_la_magie_coute_du_mana' sans documentation
+
+- **line :** 609
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'la_portee_depend_de_l_arme_et_de_la_stat' sans documentation
+
+- **line :** 623
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'cible' sans documentation
+
+- **line :** 630
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'on_vise_les_monstres_les_plus_proches_du_curseur' sans documentation
+
+- **line :** 635
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'la_portee_de_l_arme_limite_les_cibles' sans documentation
+
+- **line :** 650
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'une_horde_a_2_a_4_monstres_autour_du_niveau_du_joueur_en_haut_de_la_carte' sans documentation
+
+- **line :** 664
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'une_horde_ne_depasse_jamais_la_place_disponible' sans documentation
+
+- **line :** 686
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7679,7 +7971,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'le_butin_suit_les_chances_de_rarete' sans documentation
 
-- **line :** 550
+- **line :** 699
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7689,7 +7981,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'les_monstres_marchent_vers_le_joueur' sans documentation
 
-- **line :** 570
+- **line :** 719
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -7699,7 +7991,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'les_monstres_ne_rentrent_ni_dans_l_enceinte_ni_hors_de_la_carte' sans documentation
 
-- **line :** 583
+- **line :** 732
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8353,7 +8645,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'erreur' sans documentation
 
-- **line :** 20
+- **line :** 21
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8363,7 +8655,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Enum 'Emplacement' sans documentation
 
-- **line :** 25
+- **line :** 26
 
 - **suggestion :** Ajoutez /// avant cette enum
 
@@ -8373,7 +8665,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Impl 'Emplacement ' sans documentation
 
-- **line :** 37
+- **line :** 38
 
 - **suggestion :** Ajoutez /// avant cette impl
 
@@ -8383,7 +8675,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'label' sans documentation
 
-- **line :** 51
+- **line :** 52
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8393,7 +8685,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'nom' sans documentation
 
-- **line :** 65
+- **line :** 66
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8403,7 +8695,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'depuis_label' sans documentation
 
-- **line :** 79
+- **line :** 80
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8413,7 +8705,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'ClasseDevinee' sans documentation
 
-- **line :** 119
+- **line :** 120
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -8423,7 +8715,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'ObjetEquipable' sans documentation
 
-- **line :** 269
+- **line :** 270
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -8433,7 +8725,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'EtatEquipement' sans documentation
 
-- **line :** 287
+- **line :** 288
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -8443,7 +8735,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'SlotEquipe' sans documentation
 
-- **line :** 296
+- **line :** 297
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -8453,7 +8745,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'LigneObjet' sans documentation
 
-- **line :** 304
+- **line :** 305
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -8463,7 +8755,17 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'ObjetPorte' sans documentation
 
-- **line :** 358
+- **line :** 359
+
+- **suggestion :** Ajoutez /// avant cette struct
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Struct 'Usure' sans documentation
+
+- **line :** 413
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -8473,7 +8775,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Struct 'Contributions' sans documentation
 
-- **line :** 409
+- **line :** 549
 
 - **suggestion :** Ajoutez /// avant cette struct
 
@@ -8483,7 +8785,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'lignes' sans documentation
 
-- **line :** 483
+- **line :** 623
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8493,7 +8795,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'vers_objet' sans documentation
 
-- **line :** 495
+- **line :** 635
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8503,7 +8805,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Mod 'tests' sans documentation
 
-- **line :** 630
+- **line :** 770
 
 - **suggestion :** Ajoutez /// avant cette mod
 
@@ -8513,7 +8815,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'base_prete' sans documentation
 
-- **line :** 637
+- **line :** 777
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8523,7 +8825,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'donner' sans documentation
 
-- **line :** 662
+- **line :** 802
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8533,7 +8835,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'les_emplacements_se_deduisent_de_la_categorie_ou_du_nom' sans documentation
 
-- **line :** 681
+- **line :** 821
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8543,7 +8845,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'equiper_remplace_l_objet_du_meme_emplacement_et_donne_les_stats' sans documentation
 
-- **line :** 703
+- **line :** 843
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8553,7 +8855,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'un_objet_casse_ou_vendu_ne_donne_rien' sans documentation
 
-- **line :** 729
+- **line :** 869
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8563,7 +8865,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'on_ne_peut_pas_equiper_l_objet_d_un_autre_compte' sans documentation
 
-- **line :** 755
+- **line :** 895
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8573,7 +8875,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'les_stats_du_personnage_incluent_l_equipement' sans documentation
 
-- **line :** 762
+- **line :** 902
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8583,7 +8885,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'les_stats_du_personnage_donnent_la_durabilite_des_objets_portes' sans documentation
 
-- **line :** 783
+- **line :** 923
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8593,7 +8895,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'le_nom_donne_la_categorie_l_emplacement_et_le_materiau' sans documentation
 
-- **line :** 807
+- **line :** 947
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8603,7 +8905,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'au_catalogue' sans documentation
 
-- **line :** 839
+- **line :** 979
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8613,7 +8915,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'des_objets_ajoutes_sans_objet_equipement_sont_bien_classes' sans documentation
 
-- **line :** 852
+- **line :** 992
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8623,7 +8925,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'la_declaration_dans_objet_equipement_l_emporte_sur_le_nom' sans documentation
 
-- **line :** 904
+- **line :** 1044
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8633,7 +8935,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'jauges' sans documentation
 
-- **line :** 924
+- **line :** 1064
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8643,7 +8945,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'les_jauges_gardent_leur_proportion_quand_les_maximums_changent' sans documentation
 
-- **line :** 931
+- **line :** 1071
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8653,7 +8955,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'plusieurs_changements_de_maximum_d_affilee_gardent_la_proportion' sans documentation
 
-- **line :** 974
+- **line :** 1114
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8663,7 +8965,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'la_faim_et_un_maximum_inconnu_sont_geres' sans documentation
 
-- **line :** 992
+- **line :** 1132
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8673,7 +8975,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'gagner_un_niveau_ne_ramene_pas_la_vie_a_un_maximum_sans_equipement' sans documentation
 
-- **line :** 1014
+- **line :** 1154
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8683,7 +8985,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'stats' sans documentation
 
-- **line :** 1040
+- **line :** 1180
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8693,7 +8995,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'nombre' sans documentation
 
-- **line :** 1044
+- **line :** 1184
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8703,7 +9005,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'sans_equipement_les_points_d_armure_et_les_degats_sont_nuls' sans documentation
 
-- **line :** 1049
+- **line :** 1189
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8713,7 +9015,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'une_arme_ajoute_des_degats_a_sa_categorie_seulement' sans documentation
 
-- **line :** 1062
+- **line :** 1202
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8723,7 +9025,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'la_matiere_la_rarete_et_le_rang_augmentent_les_degats' sans documentation
 
-- **line :** 1091
+- **line :** 1231
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8733,7 +9035,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'une_armure_ajoute_des_points_d_armure_et_la_moitie_en_defense' sans documentation
 
-- **line :** 1108
+- **line :** 1248
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8743,7 +9045,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'l_affixe_unique_augmente_les_degats_de_chaque_categorie_a_chaque_kill' sans documentation
 
-- **line :** 1147
+- **line :** 1287
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8753,7 +9055,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'un_compte_sans_l_affixe_ne_gagne_rien_aux_kills' sans documentation
 
-- **line :** 1174
+- **line :** 1314
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8763,7 +9065,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'le_passage_de_niveau_soigne_20_pour_cent_augmente_le_critique_et_donne_un_affixe' sans documentation
 
-- **line :** 1191
+- **line :** 1331
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -8773,7 +9075,87 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 - **Module :** rust
 - **Message :** Function 'le_passage_de_niveau_ne_depasse_jamais_les_maximums' sans documentation
 
-- **line :** 1223
+- **line :** 1363
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'durabilite' sans documentation
+
+- **line :** 1389
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'nombre_d_objets' sans documentation
+
+- **line :** 1394
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'user_retire_de_la_durabilite_sans_detruire_tant_qu_il_en_reste' sans documentation
+
+- **line :** 1400
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'a_zero_de_durabilite_l_objet_disparait_de_l_inventaire' sans documentation
+
+- **line :** 1423
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'on_ne_peut_user_que_ses_propres_objets_visibles' sans documentation
+
+- **line :** 1451
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'user_emplacement_use_l_objet_porte_a_cet_emplacement' sans documentation
+
+- **line :** 1464
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'un_degat_use_une_seule_piece_d_armure_et_jamais_les_armes' sans documentation
+
+- **line :** 1478
+
+- **suggestion :** Ajoutez /// avant cette function
+
+- **module :** rust
+
+## ⚠️ Warning
+- **Module :** rust
+- **Message :** Function 'sans_armure_un_degat_n_use_rien' sans documentation
+
+- **line :** 1517
 
 - **suggestion :** Ajoutez /// avant cette function
 
@@ -34369,19 +34751,19 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** server_rust/vendor/chrono/README.md:37 titre dupliqué (déjà présent dans server_rust/vendor/rand/CHANGELOG.md:244).
+- **Message :** server_rust/vendor/chrono/README.md:44 titre dupliqué (déjà présent dans server_rust/vendor/rand/CHANGELOG.md:244).
 
 - **module :** titles
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** server_rust/vendor/chrono/README.md:49 titre dupliqué (déjà présent dans server_rust/vendor/rand/README.md:62).
+- **Message :** server_rust/vendor/chrono/README.md:56 titre dupliqué (déjà présent dans server_rust/vendor/rand/README.md:62).
 
 - **module :** titles
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** server_rust/vendor/chrono/README.md:85 titre dupliqué (déjà présent dans server_rust/vendor/cc/README.md:14).
+- **Message :** server_rust/vendor/chrono/README.md:92 titre dupliqué (déjà présent dans server_rust/vendor/cc/README.md:14).
 
 - **module :** titles
 
