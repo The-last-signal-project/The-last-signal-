@@ -1,11 +1,10 @@
 [package]
 name = "cpufeatures"
-version = "0.3.1"
+version = "0.3.2"
 authors = ["RustCrypto Developers"]
 edition = "2024"
 rust-version = "1.85"
 documentation = "https://docs.rs/cpufeatures"
-readme = "README.md"
 repository = "https://github.com/RustCrypto/utils"
 license = "MIT OR Apache-2.0"
 keywords = ["cpuid", "target-feature"]
