@@ -9,7 +9,8 @@ requêtes COMBAT_REQUEST et mémoriser les réponses.
 
 Commandes :
     C            : change d'arme parmi celles qui sont équipées
-    clic gauche  : attaque la cible la plus proche du curseur
+    clic gauche  : attaque la cible la plus proche du curseur (à mains nues si
+                   aucune arme n'est équipée)
     clic maintenu: bande un arc ou une arbalète ; on tire en relâchant
 """
 
@@ -28,6 +29,9 @@ NOMS_ARMES = {
     "arme_feu": "Arme à feu",
     "arme_magique": "Arme magique",
 }
+
+# Valeur de `arme` dans la requête pour frapper sans arme (comme le serveur).
+MAINS_NUES = "mains_nues"
 
 # Mêmes valeurs que le serveur (combat/regles.rs) : l'affichage seulement,
 # le serveur reste seul juge.
@@ -155,7 +159,7 @@ class CombatClient:
             self.arme = arme_suivante(self.arme, armes)
 
             if self.arme is None:
-                message = "Aucune arme équipée (touche E pour en équiper une)"
+                message = "Mains nues (aucune arme équipée)"
             else:
                 objet = next(a for a in armes if a["emplacement"] == self.arme)
                 message = f"Arme : {NOMS_ARMES[self.arme]} - {objet.get('nom', '?')}"
@@ -195,7 +199,14 @@ class CombatClient:
     def _requete(self, x: float, y: float, charge_ms: int) -> dict:
         self.attente_jusqua = self.horloge() + 1.5
 
-        return {"action": "attack", "arme": self.arme, "x": x, "y": y, "charge_ms": charge_ms}
+        # Sans arme équipée, on frappe à mains nues.
+        return {
+            "action": "attack",
+            "arme": self.arme or MAINS_NUES,
+            "x": x,
+            "y": y,
+            "charge_ms": charge_ms,
+        }
 
     def appuyer(self, x: float, y: float, stats: dict | None) -> dict | None:
         """Clic gauche enfoncé. Retourne la requête à envoyer, ou `None`
@@ -203,9 +214,12 @@ class CombatClient:
 
         self.curseur = (x, y)
 
-        if self.arme_courante(stats) is None:
-            self.ecrire("Aucune arme équipée (touche E pour en équiper une)")
+        if stats is None:
+            self.ecrire("Stats pas encore chargées")
             return None
+
+        # Sans arme équipée (`arme` devient None) : mains nues.
+        self.arme_courante(stats)
 
         if self.en_recharge():
             self.ecrire(f"Recharge : encore {self.cooldown_restant():.1f} s")
@@ -330,8 +344,27 @@ class CombatClient:
         elif genre == "monstre_mort":
             self._texte(x, y - 30, "tué", BLANC)
         elif genre == "joueur_touche" and moi:
-            self._texte(position_locale[0], position_locale[1] - 10, f"-{donnees.get('degats', 0)}", ROUGE)
-            self.ecrire(f"Un monstre vous frappe : -{donnees.get('degats', 0)} PV")
+            critique = donnees.get("critique")
+            self._texte(
+                position_locale[0], position_locale[1] - 10,
+                f"-{donnees.get('degats', 0)}" + ("!" if critique else ""), ROUGE,
+            )
+            self.ecrire(
+                f"Un monstre vous frappe : -{donnees.get('degats', 0)} PV"
+                + (" (20 naturel : dégâts doublés)" if critique else "")
+            )
+
+            usure = donnees.get("usure")
+            if usure:
+                self.ecrire(
+                    f"Votre {usure.get('nom', '?')} se brise !"
+                    if usure.get("detruit")
+                    else f"Votre {usure.get('nom', '?')} s'use (-{usure.get('perte', 0)})"
+                )
+
+            return True
+        elif genre == "equipement_detruit" and moi:
+            self.ecrire(f"Votre {donnees.get('nom', 'arme')} se brise !")
             return True
         elif genre == "joueur_esquive" and moi:
             self._texte(position_locale[0], position_locale[1] - 10, "esquivé", BLEU)

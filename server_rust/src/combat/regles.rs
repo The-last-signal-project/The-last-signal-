@@ -2,14 +2,19 @@
 //!
 //! # Résumé
 //!
-//! * **Monstres** : niveau 1 à 5 ; PV = 10 x niveau ; attaque = niveau ; DEF =
-//!   5 + 2 x niveau ; dégâts = `niveau`d4.
+//! * **Monstres** : niveau du joueur +/- 5 (au moins 1) ; pour un monstre de
+//!   niveau N : PV = 10 x N ; attaque = +N au d20 ; DEF = 5 + 2 x N (une stat
+//!   propre au monstre) ; dégâts = Nd4.
 //! * **Attaque du joueur** : 1d20 + attaque de l'arme (contact, distance,
 //!   armes à feu, magique), comparée à la DEF du monstre. Si le total est
 //!   supérieur ou égal : 1d100 pour le critique, puis dégâts de la catégorie
 //!   de l'arme (+ la stat « critique » en cas de coup critique).
 //! * **Attaque du monstre** : 1d20 + attaque, comparée à la DEF du joueur ;
-//!   si c'est supérieur ou égal, le joueur subit les dégâts du monstre.
+//!   si c'est supérieur ou égal, le joueur subit les dégâts du monstre. Un 20
+//!   naturel touche toujours et double les dégâts.
+//! * **Durabilité** : chaque frappe use l'arme de 1 ; chaque coup reçu use UNE
+//!   pièce d'armure (proportionnellement aux dégâts). À 0, l'objet disparaît.
+//! * **Mains nues** : sans arme équipée, on frappe avec l'attaque de contact.
 //! * **XP** : 10 XP à niveau égal, +10 % par niveau d'écart si le joueur est
 //!   plus faible, -10 % par niveau d'écart s'il est plus fort.
 
@@ -24,8 +29,21 @@ use crate::world::treasure_zone::{ENCLOSURE, WORLD_HEIGHT, WORLD_WIDTH};
 // RÉGLAGES
 // ============================================================
 
-/// Temps de recharge entre deux attaques d'un joueur.
+/// Temps de recharge entre deux attaques d'un joueur (3 secondes, toutes
+/// armes et mains nues comprises).
 pub const COOLDOWN_ATTAQUE_MS: u64 = 3_000;
+
+/// Valeur de `arme` dans la requête d'attaque pour frapper sans arme.
+pub const MAINS_NUES: &str = "mains_nues";
+
+/// Dégâts minimaux d'un coup à mains nues.
+pub const DEGATS_MAINS_NUES_MIN: i64 = 1;
+
+/// Durabilité perdue par l'arme à chaque frappe.
+pub const DURABILITE_PAR_FRAPPE: i64 = 1;
+
+/// Durabilité perdue par une pièce d'armure par point de dégâts reçu.
+pub const DURABILITE_PAR_DEGAT: i64 = 5;
 
 /// Durée minimale pour bander un arc ou une arbalète avant de tirer.
 pub const CHARGE_MIN_MS: u64 = 600;
@@ -36,16 +54,27 @@ pub const RAYON_CURSEUR: f64 = 40.0;
 pub const TAILLE_MONSTRE: f64 = 30.0;
 pub const TAILLE_JOUEUR: f64 = 30.0;
 
-/// Une horde apparaît en haut de la carte toutes les 10 secondes.
-pub const INTERVALLE_HORDE_MS: u64 = 10_000;
-pub const HORDE_MIN: usize = 3;
-pub const HORDE_MAX: usize = 6;
+/// Une horde apparaît en haut de la carte toutes les 30 secondes.
+pub const INTERVALLE_HORDE_MS: u64 = 30_000;
 
-/// Plafond de monstres vivants (évite l'accumulation si personne ne tue).
+/// Délai de réapparition : après chaque monstre tué, aucune horde n'apparaît
+/// avant 15 secondes.
+pub const DELAI_REAPPARITION_MS: u64 = 15_000;
+
+pub const HORDE_MIN: usize = 2;
+pub const HORDE_MAX: usize = 4;
+
+/// Monstres vivants au maximum par joueur présent (une horde est réduite pour
+/// ne pas dépasser cette limite).
+pub const MONSTRES_MAX_PAR_JOUEUR: usize = 6;
+
+/// Plafond absolu de monstres vivants, quel que soit le nombre de joueurs.
 pub const MONSTRES_MAX: usize = 60;
 
+/// Le niveau d'un monstre varie de +/- 5 autour de celui du joueur.
+pub const ECART_NIVEAU_MONSTRE: i64 = 5;
+
 pub const NIVEAU_MONSTRE_MIN: i64 = 1;
-pub const NIVEAU_MONSTRE_MAX: i64 = 5;
 
 /// XP donnée par un monstre de même niveau que le joueur.
 pub const XP_BASE_MONSTRE: i64 = 10;
@@ -166,7 +195,7 @@ pub struct StatsMonstre {
 }
 
 pub fn stats_monstre(niv: i64) -> StatsMonstre {
-    let niv = niv.clamp(NIVEAU_MONSTRE_MIN, NIVEAU_MONSTRE_MAX);
+    let niv = niv.max(NIVEAU_MONSTRE_MIN);
 
     StatsMonstre {
         hp: 10 * niv,
@@ -188,13 +217,21 @@ pub struct NouveauMonstre {
     pub y: f64,
 }
 
-/// Une horde : 3 à 6 monstres de niveau 1 à 5, en haut de la carte.
-pub fn tirer_horde(rng: &mut impl Rng) -> Vec<NouveauMonstre> {
-    let nombre = rng.random_range(HORDE_MIN..=HORDE_MAX);
+/// Niveau d'un monstre pour un joueur de niveau `niv_joueur` : de -5 à +5,
+/// jamais en dessous de 1.
+pub fn niveau_monstre(niv_joueur: i64, rng: &mut impl Rng) -> i64 {
+    (niv_joueur + rng.random_range(-ECART_NIVEAU_MONSTRE..=ECART_NIVEAU_MONSTRE))
+        .max(NIVEAU_MONSTRE_MIN)
+}
+
+/// Une horde en haut de la carte : 2 à 4 monstres, réduits à `place`, de
+/// niveau `niv_reference` +/- 5.
+pub fn tirer_horde(rng: &mut impl Rng, niv_reference: i64, place: usize) -> Vec<NouveauMonstre> {
+    let nombre = rng.random_range(HORDE_MIN..=HORDE_MAX).min(place);
 
     (0..nombre)
         .map(|_| NouveauMonstre {
-            niv: rng.random_range(NIVEAU_MONSTRE_MIN..=NIVEAU_MONSTRE_MAX),
+            niv: niveau_monstre(niv_reference, rng),
             x: rng.random_range(0.0..(f64::from(WORLD_WIDTH) - TAILLE_MONSTRE)),
             y: rng.random_range(0.0..40.0),
         })
@@ -223,6 +260,27 @@ pub fn rarete_butin(rng: &mut impl Rng) -> Rarete {
 /// L'attaque touche si `d20 + attaque` est supérieur ou égal à la DEF.
 pub fn touche(d20: i64, attaque: f64, def: f64) -> bool {
     d20 as f64 + attaque >= def
+}
+
+/// Un 20 naturel sur le d20 d'un monstre.
+pub fn est_20_naturel(d20: i64) -> bool {
+    d20 == 20
+}
+
+/// Le coup d'un monstre touche : 20 naturel (toujours) ou d20 + attaque >= DEF.
+pub fn coup_monstre_touche(d20: i64, attaque: f64, def: f64) -> bool {
+    est_20_naturel(d20) || touche(d20, attaque, def)
+}
+
+/// Dégâts d'un coup de monstre : doublés sur un 20 naturel.
+pub fn degats_coup_monstre(degats: i64, d20: i64) -> i64 {
+    if est_20_naturel(d20) { degats * 2 } else { degats }
+}
+
+/// Durabilité perdue par UNE pièce d'armure pour `degats` points de dégâts
+/// reçus (proportionnelle, au moins 1 si des dégâts sont subis).
+pub fn perte_durabilite_degats(degats: i64) -> i64 {
+    if degats <= 0 { 0 } else { (degats * DURABILITE_PAR_DEGAT).max(1) }
 }
 
 /// Critique : le d100 est dans les `taux_critique` % les plus hauts, donc une
@@ -374,11 +432,92 @@ mod tests {
             })
             .collect();
 
+        // HP = 10 x N ; attaque = +N ; DEF propre au monstre (5 + 2 x N).
         assert_eq!(niveaux, vec![(10, 1, 7), (20, 2, 9), (30, 3, 11), (40, 4, 13), (50, 5, 15)]);
 
-        // Le niveau est borné à 1..=5.
+        // Les niveaux au-delà de 5 suivent exactement les mêmes formules.
+        let s = stats_monstre(12);
+        assert_eq!((s.hp, s.attaque, s.def), (120, 12, 29));
+        let s = stats_monstre(40);
+        assert_eq!((s.hp, s.attaque, s.def), (400, 40, 85));
+
+        // Au minimum niveau 1.
         assert_eq!(stats_monstre(0), stats_monstre(1));
-        assert_eq!(stats_monstre(99), stats_monstre(5));
+        assert_eq!(stats_monstre(-7), stats_monstre(1));
+    }
+
+    #[test]
+    fn le_niveau_d_un_monstre_varie_de_plus_ou_moins_5_autour_du_joueur() {
+        let mut rng = rand::rng();
+
+        for niv_joueur in [1, 3, 5, 6, 10, 30, 99] {
+            let niveaux: Vec<i64> = (0..4000).map(|_| niveau_monstre(niv_joueur, &mut rng)).collect();
+
+            let (bas, haut) = ((niv_joueur - 5).max(1), niv_joueur + 5);
+            assert!(niveaux.iter().all(|n| (bas..=haut).contains(n)), "joueur niv {niv_joueur}");
+            // Les deux extrémités sont atteintes.
+            assert!(niveaux.contains(&bas), "joueur niv {niv_joueur} : {bas} jamais tiré");
+            assert!(niveaux.contains(&haut), "joueur niv {niv_joueur} : {haut} jamais tiré");
+        }
+
+        // Jamais en dessous de 1, même pour un joueur de niveau 1.
+        assert!((0..2000).all(|_| niveau_monstre(1, &mut rng) >= 1));
+    }
+
+    #[test]
+    fn un_20_naturel_du_monstre_touche_toujours_et_double_les_degats() {
+        // DEF inatteignable : le coup rate sauf sur un 20 naturel.
+        for d20 in 1..=19 {
+            assert!(!coup_monstre_touche(d20, 5.0, 1000.0), "d20 = {d20}");
+        }
+        assert!(coup_monstre_touche(20, 5.0, 1000.0));
+        assert!(est_20_naturel(20) && !est_20_naturel(19));
+
+        // Sans 20 naturel, la règle normale s'applique (d20 + attaque >= DEF).
+        assert!(coup_monstre_touche(16, 10.0, 26.0));
+        assert!(!coup_monstre_touche(15, 10.0, 26.0));
+
+        // Dégâts doublés sur un 20 naturel seulement.
+        assert_eq!(degats_coup_monstre(7, 20), 14);
+        assert_eq!(degats_coup_monstre(7, 19), 7);
+        assert_eq!(degats_coup_monstre(7, 1), 7);
+    }
+
+    #[test]
+    fn avant_la_correction_aucun_monstre_ne_pouvait_toucher_une_def_de_26() {
+        // Niveaux 1 à 5, jet maximal 20 + N = 25 : sous la DEF 26 d'un Épéiste.
+        for niv in 1..=5 {
+            let attaque = stats_monstre(niv).attaque as f64;
+            assert!((1..=19).all(|d20| !touche(d20, attaque, 26.0)), "niveau {niv}");
+        }
+
+        // Désormais : un 20 naturel touche toujours, et un monstre de niveau
+        // plus élevé que ce plafond de 25 touche aussi par le jet normal.
+        assert!(coup_monstre_touche(20, stats_monstre(1).attaque as f64, 26.0));
+        assert!(touche(14, stats_monstre(12).attaque as f64, 26.0)); // 14 + 12 = 26
+    }
+
+    #[test]
+    fn la_perte_de_durabilite_est_proportionnelle_aux_degats() {
+        assert_eq!(perte_durabilite_degats(1), DURABILITE_PAR_DEGAT);
+        assert_eq!(perte_durabilite_degats(4), 4 * DURABILITE_PAR_DEGAT);
+        assert_eq!(perte_durabilite_degats(8), 2 * perte_durabilite_degats(4));
+        // Pas de dégâts, pas d'usure.
+        assert_eq!(perte_durabilite_degats(0), 0);
+        assert_eq!(perte_durabilite_degats(-3), 0);
+    }
+
+    #[test]
+    fn les_reglages_de_recharge_et_d_apparition() {
+        // Recharge des attaques : 3 secondes.
+        assert_eq!(COOLDOWN_ATTAQUE_MS, 3_000);
+        // Hordes plus espacées (30 s au lieu de 10 s), délai après un kill, plafond par joueur.
+        assert_eq!(INTERVALLE_HORDE_MS, 30_000);
+        assert_eq!(DELAI_REAPPARITION_MS, 15_000);
+        assert!(HORDE_MAX <= MONSTRES_MAX_PAR_JOUEUR);
+        assert!(MONSTRES_MAX_PAR_JOUEUR <= 8);
+        // Une frappe use l'arme de 1.
+        assert_eq!(DURABILITE_PAR_FRAPPE, 1);
     }
 
     #[test]
@@ -522,28 +661,38 @@ mod tests {
     }
 
     #[test]
-    fn une_horde_a_3_a_6_monstres_de_niveau_1_a_5_en_haut_de_la_carte() {
+    fn une_horde_a_2_a_4_monstres_autour_du_niveau_du_joueur_en_haut_de_la_carte() {
         let mut rng = rand::rng();
 
         for _ in 0..300 {
-            let horde = tirer_horde(&mut rng);
+            let horde = tirer_horde(&mut rng, 8, 100);
             assert!((HORDE_MIN..=HORDE_MAX).contains(&horde.len()));
 
             for m in &horde {
-                assert!((1..=5).contains(&m.niv));
+                assert!((3..=13).contains(&m.niv), "niveau {}", m.niv);
                 assert!((0.0..40.0).contains(&m.y), "en haut de la carte : y = {}", m.y);
                 assert!(m.x >= 0.0 && m.x + TAILLE_MONSTRE <= f64::from(WORLD_WIDTH));
             }
         }
 
-        // Tous les niveaux et toutes les tailles de horde apparaissent.
-        let hordes: Vec<Vec<NouveauMonstre>> = (0..2000).map(|_| tirer_horde(&mut rng)).collect();
-        for niv in 1..=5 {
-            assert!(hordes.iter().flatten().any(|m| m.niv == niv), "niveau {niv}");
-        }
+        // Toutes les tailles de horde apparaissent.
+        let hordes: Vec<Vec<NouveauMonstre>> = (0..2000).map(|_| tirer_horde(&mut rng, 8, 100)).collect();
         for taille in HORDE_MIN..=HORDE_MAX {
             assert!(hordes.iter().any(|h| h.len() == taille), "taille {taille}");
         }
+    }
+
+    #[test]
+    fn une_horde_ne_depasse_jamais_la_place_disponible() {
+        let mut rng = rand::rng();
+
+        for place in 0..=HORDE_MAX + 2 {
+            for _ in 0..200 {
+                assert!(tirer_horde(&mut rng, 1, place).len() <= place, "place {place}");
+            }
+        }
+
+        assert!(tirer_horde(&mut rng, 1, 0).is_empty());
     }
 
     #[test]

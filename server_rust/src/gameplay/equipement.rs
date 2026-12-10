@@ -11,6 +11,7 @@
 
 use std::collections::{BTreeMap, HashMap};
 
+use rand::RngExt;
 use serde::Serialize;
 use sqlx::SqlitePool;
 
@@ -401,6 +402,145 @@ pub async fn portes(pool: &SqlitePool, account_id: i64) -> Result<Vec<ObjetPorte
     portes.sort_by_key(|(ordre, _)| *ordre);
 
     Ok(portes.into_iter().map(|(_, objet)| objet).collect())
+}
+
+// ============================================================
+// USURE (combat)
+// ============================================================
+
+/// Durabilité perdue par un objet équipé.
+#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
+pub struct Usure {
+    pub stuff_id: i64,
+    pub nom: String,
+    pub emplacement: String,
+    pub perte: i64,
+    pub restante: i64,
+    /// La durabilité est tombée à 0 : l'objet a disparu de l'inventaire.
+    pub detruit: bool,
+}
+
+/// Retire `perte` de durabilité à un exemplaire du compte. À 0, il disparaît
+/// de l'inventaire (donc de l'équipement, de ses stats et de ses bonus).
+/// `None` si rien n'est retiré (perte nulle, objet absent, masqué ou déjà à 0).
+pub async fn user(
+    pool: &SqlitePool,
+    account_id: i64,
+    stuff_id: i64,
+    perte: i64,
+) -> Result<Option<Usure>, sqlx::Error> {
+    if perte <= 0 {
+        return Ok(None);
+    }
+
+    let mut tx = pool.begin().await?;
+
+    // Écriture d'abord (verrou) : le décompte est atomique et borné à 0.
+    let restante: Option<i64> = sqlx::query_scalar(
+        r#"
+        UPDATE equipment
+        SET durability = MAX(0, durability - ?1)
+        WHERE stuff_id = ?2
+          AND durability > 0
+          AND stuff_id IN (
+              SELECT stuff_id FROM stuff WHERE stuff_id = ?2 AND account_id = ?3 AND visible = 1
+          )
+        RETURNING durability
+        "#,
+    )
+    .bind(perte)
+    .bind(stuff_id)
+    .bind(account_id)
+    .fetch_optional(&mut *tx)
+    .await?;
+
+    let Some(restante) = restante else {
+        return Ok(None);
+    };
+
+    let (nom, emplacement): (String, String) = sqlx::query_as(
+        r#"
+        SELECT o.nom, eq.emplacement
+        FROM stuff s
+        JOIN objets_dispo o ON o.objet_id = s.objet_id
+        JOIN equipment eq   ON eq.stuff_id = s.stuff_id
+        WHERE s.stuff_id = ?
+        "#,
+    )
+    .bind(stuff_id)
+    .fetch_one(&mut *tx)
+    .await?;
+
+    let detruit = restante <= 0;
+
+    if detruit {
+        // L'équipement, ses stats et son emplacement suivent en cascade.
+        sqlx::query("DELETE FROM stuff WHERE stuff_id = ?")
+            .bind(stuff_id)
+            .execute(&mut *tx)
+            .await?;
+    }
+
+    tx.commit().await?;
+
+    Ok(Some(Usure { stuff_id, nom, emplacement, perte, restante, detruit }))
+}
+
+/// Use l'objet porté à `emplacement` (l'arme qui vient de frapper).
+pub async fn user_emplacement(
+    pool: &SqlitePool,
+    account_id: i64,
+    emplacement: &str,
+    perte: i64,
+) -> Result<Option<Usure>, sqlx::Error> {
+    let stuff_id: Option<i64> = sqlx::query_scalar(
+        "SELECT stuff_id FROM equipped_items WHERE account_id = ? AND emplacement = ?",
+    )
+    .bind(account_id)
+    .bind(emplacement)
+    .fetch_optional(pool)
+    .await?;
+
+    match stuff_id {
+        Some(stuff_id) => user(pool, account_id, stuff_id, perte).await,
+        None => Ok(None),
+    }
+}
+
+/// Use UNE pièce d'armure portée, tirée au hasard (casque, plastron,
+/// jambières ou bottes) : une seule perte par événement de dégâts. `None` si
+/// le personnage ne porte aucune armure en état.
+pub async fn user_armure(
+    pool: &SqlitePool,
+    account_id: i64,
+    perte: i64,
+) -> Result<Option<Usure>, sqlx::Error> {
+    let pieces: Vec<i64> = sqlx::query_scalar(
+        r#"
+        SELECT ei.stuff_id
+        FROM equipped_items ei
+        JOIN stuff s      ON s.stuff_id = ei.stuff_id
+        JOIN equipment eq ON eq.stuff_id = ei.stuff_id
+        WHERE ei.account_id = ?1 AND s.account_id = ?1 AND s.visible = 1
+          AND eq.categorie = 'equipement' AND eq.durability > 0
+        ORDER BY ei.stuff_id
+        "#,
+    )
+    .bind(account_id)
+    .fetch_all(pool)
+    .await?;
+
+    if pieces.is_empty() {
+        return Ok(None);
+    }
+
+    // Tirage avant tout `await` (le générateur n'est pas `Send`).
+    let choisie = {
+        let mut rng = rand::rng();
+        pieces[rng.random_range(0..pieces.len())]
+    };
+
+    user(pool, account_id, choisie, perte).await
 }
 
 /// Apports des objets équipés et en état : points d'armure et dégâts de
@@ -1242,5 +1382,144 @@ mod tests {
         stats(&pool, 50).await;
         let r = add_xp(&pool, 50, 100).await.unwrap();
         assert_eq!((r.niveaux_gagnes, r.affixes_gagnes), (1, 0));
+    }
+
+    // ----- usure : durabilité perdue, objet détruit à 0 -----
+
+    async fn durabilite(pool: &SqlitePool, stuff: i64) -> Option<i64> {
+        sqlx::query_scalar("SELECT durability FROM equipment WHERE stuff_id = ?")
+            .bind(stuff).fetch_optional(pool).await.unwrap()
+    }
+
+    async fn nombre_d_objets(pool: &SqlitePool, stuff: i64) -> i64 {
+        sqlx::query_scalar("SELECT COUNT(*) FROM stuff WHERE stuff_id = ?")
+            .bind(stuff).fetch_one(pool).await.unwrap()
+    }
+
+    #[tokio::test]
+    async fn user_retire_de_la_durabilite_sans_detruire_tant_qu_il_en_reste() {
+        let (pool, compte) = base_prete().await;
+        let epee = donner(&pool, compte, "épée de bois", Rank::E).await; // 900
+        equiper(&pool, compte, epee).await.unwrap();
+
+        let u = user(&pool, compte, epee, 10).await.unwrap().unwrap();
+        assert_eq!((u.perte, u.restante, u.detruit), (10, 890, false));
+        assert_eq!(u.nom, "épée de bois");
+        assert_eq!(u.emplacement, "arme_contact");
+        assert_eq!(durabilite(&pool, epee).await, Some(890));
+
+        // Toujours équipée et utile.
+        // Bois (1) + Commun (1) + rang E (3) = 5 dégâts de contact.
+        assert_eq!(nombre(&stats(&pool, compte).await, "degats_contact"), 5.0);
+        assert_eq!(etat(&pool, compte).await.unwrap().objets.iter().filter(|o| o.equipe).count(), 1);
+
+        // Une perte nulle ou négative ne fait rien.
+        assert!(user(&pool, compte, epee, 0).await.unwrap().is_none());
+        assert!(user(&pool, compte, epee, -5).await.unwrap().is_none());
+        assert_eq!(durabilite(&pool, epee).await, Some(890));
+    }
+
+    #[tokio::test]
+    async fn a_zero_de_durabilite_l_objet_disparait_de_l_inventaire() {
+        let (pool, compte) = base_prete().await;
+        let epee = donner(&pool, compte, "épée de bois", Rank::E).await;
+        equiper(&pool, compte, epee).await.unwrap();
+        sqlx::query("UPDATE equipment SET durability = 5 WHERE stuff_id = ?")
+            .bind(epee).execute(&pool).await.unwrap();
+
+        // Perte supérieure au reste : bornée à 0, l'objet est détruit.
+        let u = user(&pool, compte, epee, 20).await.unwrap().unwrap();
+        assert_eq!((u.restante, u.detruit), (0, true));
+
+        // Plus dans l'inventaire, plus équipé, plus aucun bonus.
+        assert_eq!(nombre_d_objets(&pool, epee).await, 0);
+        assert_eq!(durabilite(&pool, epee).await, None);
+        let equipes: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM equipped_items")
+            .fetch_one(&pool).await.unwrap();
+        assert_eq!(equipes, 0);
+        let stats_restantes: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM equipment_stats")
+            .fetch_one(&pool).await.unwrap();
+        assert_eq!(stats_restantes, 0);
+        assert_eq!(nombre(&stats(&pool, compte).await, "degats_contact"), 0.0);
+        assert!(etat(&pool, compte).await.unwrap().objets.is_empty());
+
+        // Un objet détruit ne peut plus être usé.
+        assert!(user(&pool, compte, epee, 1).await.unwrap().is_none());
+    }
+
+    #[tokio::test]
+    async fn on_ne_peut_user_que_ses_propres_objets_visibles() {
+        let (pool, compte) = base_prete().await;
+        let epee = donner(&pool, compte, "épée de bois", Rank::E).await;
+
+        assert!(user(&pool, compte + 1, epee, 5).await.unwrap().is_none());
+
+        sqlx::query("UPDATE stuff SET visible = 0 WHERE stuff_id = ?")
+            .bind(epee).execute(&pool).await.unwrap();
+        assert!(user(&pool, compte, epee, 5).await.unwrap().is_none());
+        assert_eq!(durabilite(&pool, epee).await, Some(900));
+    }
+
+    #[tokio::test]
+    async fn user_emplacement_use_l_objet_porte_a_cet_emplacement() {
+        let (pool, compte) = base_prete().await;
+        let epee = donner(&pool, compte, "épée de bois", Rank::E).await;
+
+        // Rien de porté : rien à user.
+        assert!(user_emplacement(&pool, compte, "arme_contact", 1).await.unwrap().is_none());
+
+        equiper(&pool, compte, epee).await.unwrap();
+        let u = user_emplacement(&pool, compte, "arme_contact", 1).await.unwrap().unwrap();
+        assert_eq!((u.stuff_id, u.restante), (epee, 899));
+        assert!(user_emplacement(&pool, compte, "arme_feu", 1).await.unwrap().is_none());
+    }
+
+    #[tokio::test]
+    async fn un_degat_use_une_seule_piece_d_armure_et_jamais_les_armes() {
+        let (pool, compte) = base_prete().await;
+        let epee = donner(&pool, compte, "épée de bois", Rank::E).await;
+        let casque = donner(&pool, compte, "casque de fer", Rank::E).await;
+        let bottes = donner(&pool, compte, "casque de bois", Rank::G).await;
+        sqlx::query("UPDATE equipment SET emplacement = 'bottes' WHERE stuff_id = ?")
+            .bind(bottes).execute(&pool).await.unwrap();
+        for objet in [epee, casque, bottes] {
+            equiper(&pool, compte, objet).await.unwrap();
+        }
+
+        let avant = (
+            durabilite(&pool, casque).await.unwrap(),
+            durabilite(&pool, bottes).await.unwrap(),
+            durabilite(&pool, epee).await.unwrap(),
+        );
+
+        // Cent événements de dégâts : à chaque fois exactement UNE pièce perd
+        // exactement `perte`, et l'arme n'est jamais touchée.
+        for _ in 0..100 {
+            let c = durabilite(&pool, casque).await.unwrap();
+            let b = durabilite(&pool, bottes).await.unwrap();
+
+            let u = user_armure(&pool, compte, 3).await.unwrap().unwrap();
+            assert_eq!(u.perte, 3);
+            assert!(u.stuff_id == casque || u.stuff_id == bottes);
+
+            let (c2, b2) = (durabilite(&pool, casque).await.unwrap(), durabilite(&pool, bottes).await.unwrap());
+            assert_eq!((c - c2) + (b - b2), 3, "une seule perte par événement");
+            assert!((c - c2 == 3 && b == b2) || (b - b2 == 3 && c == c2));
+        }
+
+        assert_eq!(durabilite(&pool, epee).await.unwrap(), avant.2);
+        // Les deux pièces ont servi (probabilité d'échec ~ 2^-99).
+        assert!(durabilite(&pool, casque).await.unwrap() < avant.0);
+        assert!(durabilite(&pool, bottes).await.unwrap() < avant.1);
+    }
+
+    #[tokio::test]
+    async fn sans_armure_un_degat_n_use_rien() {
+        let (pool, compte) = base_prete().await;
+        let epee = donner(&pool, compte, "épée de bois", Rank::E).await;
+        equiper(&pool, compte, epee).await.unwrap();
+
+        assert!(user_armure(&pool, compte, 10).await.unwrap().is_none());
+        assert_eq!(durabilite(&pool, epee).await, Some(900));
     }
 }

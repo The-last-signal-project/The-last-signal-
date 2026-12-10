@@ -1,4 +1,3 @@
-
 from enum import IntEnum
 import struct
 
@@ -111,7 +110,7 @@ class Packet:
 
         if packet_type == PacketType.PING:
             from .packets.ping import PingPacket
-            return PingPacket()
+            return PingPacket.from_payload(payload)
         if packet_type == PacketType.LOG:
             from .packets.log import LogPacket
             return LogPacket()
@@ -148,4 +147,3 @@ class Packet:
             packet_type,
             payload
         )
-

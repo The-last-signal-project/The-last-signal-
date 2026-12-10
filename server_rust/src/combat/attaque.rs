@@ -5,6 +5,9 @@
 //! choisie (parmi celles qui sont équipées) et `charge_ms` le temps passé à
 //! bander un arc ou une arbalète.
 //!
+//! `arme` vaut `"mains_nues"` pour frapper sans arme (réservé au joueur qui n'a
+//! aucune arme équipée) : attaque de contact, dégâts de contact (au moins 1).
+//!
 //! Déroulement :
 //!   1. l'arme doit être équipée et en état ; un arc se bande au moins
 //!      `CHARGE_MIN_MS` ; la recharge (3 s) doit être terminée ;
@@ -14,7 +17,9 @@
 //!   4. 1d20 + attaque de l'arme contre la DEF de chaque cible ; si c'est
 //!      supérieur ou égal, 1d100 pour le critique, puis les dégâts de la
 //!      catégorie de l'arme (+ bonus de critique) ;
-//!   5. un monstre tué donne de l'XP, un bonus de dégâts (affixe) et un butin.
+//!   5. un monstre tué donne de l'XP, un bonus de dégâts (affixe) et un butin ;
+//!   6. chaque frappe use l'arme de 1 point de durabilité ; à 0, l'arme
+//!      disparaît de l'inventaire.
 
 use log::{error, warn};
 use rand::RngExt;
@@ -26,9 +31,12 @@ use uuid::Uuid;
 
 use crate::combat::boucle::diffuser;
 use crate::combat::etat::EtatCombat;
-use crate::combat::regles::{self, Arme, CHARGE_MIN_MS, COOLDOWN_ATTAQUE_MS};
+use crate::combat::regles::{
+    self, Arme, CHARGE_MIN_MS, COOLDOWN_ATTAQUE_MS, DEGATS_MAINS_NUES_MIN, DURABILITE_PAR_FRAPPE,
+    MAINS_NUES,
+};
 use crate::gameplay::character_stats;
-use crate::gameplay::equipement;
+use crate::gameplay::equipement::{self, Usure};
 use crate::gameplay::stuff_manager::Inventaire;
 use crate::gameplay::tresor::{ArtefactTire, Tresor};
 use crate::network::packet::PacketType;
@@ -54,6 +62,9 @@ pub struct Demande {
     pub arme: Arme,
     pub curseur: (f64, f64),
     pub charge_ms: u64,
+    /// Frappe sans arme (attaque de contact) : seulement si aucune arme n'est
+    /// équipée.
+    pub mains_nues: bool,
 }
 
 /// Les deux jets de l'attaque (le d100 ne sert que si l'attaque touche).
@@ -131,6 +142,9 @@ pub struct Resultat {
     pub affixes_gagnes: i64,
     /// Dégâts gagnés par catégorie grâce aux kills (affixe).
     pub bonus_kill: i64,
+    pub mains_nues: bool,
+    /// Durabilité perdue par l'arme à cette frappe (`None` à mains nues).
+    pub usure: Option<Usure>,
 }
 
 // ============================================================
@@ -152,13 +166,22 @@ pub async fn resoudre(
 ) -> Result<Resultat, Refus> {
     let arme = demande.arme;
 
-    // ----- 1. l'arme est équipée et en état -----
-    let portee_ok = equipement::portes(pool, account_id)
-        .await?
+    // ----- 1. l'arme est équipée et en état (ou aucune arme : mains nues) -----
+    let portes = equipement::portes(pool, account_id).await?;
+    let a_une_arme = portes
         .iter()
-        .any(|o| o.emplacement == arme.emplacement() && o.durabilite > 0);
+        .any(|o| Arme::depuis_emplacement(&o.emplacement).is_some() && o.durabilite > 0);
 
-    if !portee_ok {
+    if demande.mains_nues {
+        if a_une_arme {
+            return Err(Refus::nouveau(
+                "Vous avez une arme équipée : les mains nues sont réservées à qui n'en a pas",
+            ));
+        }
+    } else if !portes
+        .iter()
+        .any(|o| o.emplacement == arme.emplacement() && o.durabilite > 0)
+    {
         return Err(Refus::nouveau("Aucune arme en état dans cet emplacement"));
     }
 
@@ -216,7 +239,11 @@ pub async fn resoudre(
     // ----- 4. jets et dégâts -----
     let attaque = nombre(arme.cle_attaque());
     let total = jets.d20 + attaque as i64;
-    let degats_arme = nombre(arme.cle_degats()) as i64;
+    let degats_arme = if demande.mains_nues {
+        (nombre(arme.cle_degats()) as i64).max(DEGATS_MAINS_NUES_MIN)
+    } else {
+        nombre(arme.cle_degats()) as i64
+    };
     let mut cibles = Vec::new();
     let mut d100_utilise = None;
 
@@ -261,8 +288,25 @@ pub async fn resoudre(
 
         for cible in cibles.iter().filter(|c| c.mort) {
             combat.monstres.remove(&cible.id);
+
+            // Délai de réapparition : pas de nouvelle horde juste après un kill.
+            let maintenant = combat.maintenant_ms();
+            combat.monstre_tue(maintenant);
         }
     }
+
+    // ----- 4 bis. la frappe use l'arme (à 0, elle disparaît) -----
+    let usure = if demande.mains_nues {
+        None
+    } else {
+        match equipement::user_emplacement(pool, account_id, arme.emplacement(), DURABILITE_PAR_FRAPPE).await {
+            Ok(usure) => usure,
+            Err(e) => {
+                error!("COMBAT: usure de l'arme impossible : {}", e);
+                None
+            }
+        }
+    };
 
     // ----- 5. gains des monstres tués -----
     let mut niv_courant = niv;
@@ -306,6 +350,8 @@ pub async fn resoudre(
         niv: niv_courant,
         affixes_gagnes,
         bonus_kill,
+        mains_nues: demande.mains_nues,
+        usure,
     })
 }
 
@@ -342,8 +388,8 @@ pub async fn tirer_butin(pool: &SqlitePool, account_id: i64) -> Option<ArtefactT
 // REQUÊTE RÉSEAU
 // ============================================================
 
-fn nom_arme(arme: Arme) -> &'static str {
-    arme.emplacement()
+fn nom_arme(arme: Arme, mains_nues: bool) -> &'static str {
+    if mains_nues { MAINS_NUES } else { arme.emplacement() }
 }
 
 fn json_butin(artefact: &ArtefactTire) -> Value {
@@ -385,6 +431,10 @@ pub fn resume(resultat: &Resultat) -> String {
         texte += &format!(" | niveau {} !", resultat.niv);
     }
 
+    if let Some(usure) = resultat.usure.as_ref().filter(|u| u.detruit) {
+        texte += &format!(" | votre {} se brise !", usure.nom);
+    }
+
     texte
 }
 
@@ -420,7 +470,13 @@ async fn executer(
         return echec("Action inconnue");
     }
 
-    let Some(arme) = Arme::depuis_emplacement(&requete.arme) else {
+    let mains_nues = requete.arme == MAINS_NUES;
+
+    let Some(arme) = (if mains_nues {
+        Some(Arme::Contact)
+    } else {
+        Arme::depuis_emplacement(&requete.arme)
+    }) else {
         return echec("Arme inconnue");
     };
 
@@ -441,6 +497,7 @@ async fn executer(
         arme,
         curseur: (requete.x, requete.y),
         charge_ms: requete.charge_ms,
+        mains_nues,
     };
 
     let resultat = match resoudre(pool, &world.combat, account_id, session, centre, demande, Jets::tirer()).await {
@@ -462,7 +519,7 @@ async fn executer(
         &json!({
             "type": "attaque",
             "session": session.to_string(),
-            "arme": nom_arme(arme),
+            "arme": nom_arme(arme, mains_nues),
             "px": centre.0,
             "py": centre.1,
             "x": requete.x,
@@ -500,13 +557,30 @@ async fn executer(
         }
     }
 
+    if let Some(usure) = resultat.usure.as_ref().filter(|u| u.detruit) {
+        diffuser(
+            world,
+            PacketType::CombatEvent,
+            &json!({
+                "type": "equipement_detruit",
+                "session": session.to_string(),
+                "nom": usure.nom,
+            }),
+        );
+    }
+
     // ----- réponse du joueur -----
     json!({
         "action": "attack",
         "ok": true,
         "message": resume(&resultat),
         "cooldown_ms": COOLDOWN_ATTAQUE_MS,
-        "arme": nom_arme(arme),
+        "arme": nom_arme(arme, mains_nues),
+        "mains_nues": mains_nues,
+        // Durabilité perdue par l'arme à cette frappe.
+        "usure": resultat.usure.as_ref().map(|u| json!({
+            "nom": u.nom, "perte": u.perte, "restante": u.restante, "detruit": u.detruit,
+        })),
         "jet": { "d20": resultat.d20, "attaque": resultat.attaque, "total": resultat.total, "d100": resultat.d100 },
         "mana_depense": resultat.mana_depense,
         "cibles": resultat.cibles.iter().map(|c| json!({
@@ -590,7 +664,7 @@ mod tests {
     }
 
     fn demande(arme: Arme, x: f64, y: f64) -> Demande {
-        Demande { arme, curseur: (x, y), charge_ms: 0 }
+        Demande { arme, curseur: (x, y), charge_ms: 0, mains_nues: false }
     }
 
     fn jets(d20: i64, d100: i64) -> Jets {
@@ -740,7 +814,7 @@ mod tests {
         let epee = equiper_arme(&pool, compte, "épée de bois", "armes").await;
         let refus = resoudre(
             &pool, &etat, compte, Uuid::new_v4(), CENTRE,
-            Demande { arme: Arme::Distance, curseur: (115.0, 115.0), charge_ms: 2_000 }, jets(10, 50),
+            Demande { arme: Arme::Distance, curseur: (115.0, 115.0), charge_ms: 2_000, mains_nues: false }, jets(10, 50),
         )
         .await
         .unwrap_err();
@@ -761,7 +835,7 @@ mod tests {
         let etat = combat_avec(&[(1, 250.0, 100.0)]).await;
         let session = Uuid::new_v4();
 
-        let court = Demande { arme: Arme::Distance, curseur: (265.0, 115.0), charge_ms: 300 };
+        let court = Demande { arme: Arme::Distance, curseur: (265.0, 115.0), charge_ms: 300, mains_nues: false };
         let refus = resoudre(&pool, &etat, compte, session, CENTRE, court, jets(10, 50)).await.unwrap_err();
         assert!(refus.message.contains("Bandez"));
         // Un tir refusé ne démarre pas la recharge.
@@ -929,6 +1003,8 @@ mod tests {
             niv: 1,
             affixes_gagnes: 0,
             bonus_kill: 0,
+            mains_nues: false,
+            usure: None,
         };
 
         let texte = resume(&resultat);
@@ -1035,5 +1111,223 @@ mod tests {
 
         let second = resoudre(&pool, &etat, compte, Uuid::new_v4(), CENTRE, d, jets(10, 50)).await.unwrap_err();
         assert_eq!(second.message, "Aucune cible à portée");
+    }
+
+    // ----- mains nues, usure de l'arme, délai après un kill -----
+
+    fn mains_nues() -> Demande {
+        Demande { arme: Arme::Contact, curseur: (115.0, 115.0), charge_ms: 0, mains_nues: true }
+    }
+
+    async fn durabilite(pool: &SqlitePool, stuff: i64) -> Option<i64> {
+        sqlx::query_scalar("SELECT durability FROM equipment WHERE stuff_id = ?")
+            .bind(stuff).fetch_optional(pool).await.unwrap()
+    }
+
+    #[tokio::test]
+    async fn sans_arme_equipee_on_attaque_a_mains_nues() {
+        let (pool, compte) = base_prete().await;
+        let etat = combat_avec(&[(1, 100.0, 100.0)]).await;
+
+        let r = resoudre(&pool, &etat, compte, Uuid::new_v4(), CENTRE, mains_nues(), jets(10, 50))
+            .await
+            .unwrap();
+
+        // Attaque de contact, au moins 1 dégât, aucune usure, aucun mana.
+        let att = stats(&pool, compte).await["att_contact"].as_f64().unwrap();
+        assert_eq!((r.arme, r.attaque, r.mana_depense), (Arme::Contact, att, 0.0));
+        assert!(r.mains_nues && r.usure.is_none());
+        assert!(r.cibles[0].touche);
+        assert_eq!(r.cibles[0].degats, regles::DEGATS_MAINS_NUES_MIN);
+        assert_eq!(etat.lock().await.monstres[&1].hp, 10 - regles::DEGATS_MAINS_NUES_MIN);
+    }
+
+    #[tokio::test]
+    async fn les_mains_nues_ont_aussi_la_recharge_de_3_secondes() {
+        let (pool, compte) = base_prete().await;
+        let etat = combat_avec(&[(1, 100.0, 100.0)]).await;
+        let session = Uuid::new_v4();
+
+        resoudre(&pool, &etat, compte, session, CENTRE, mains_nues(), jets(10, 50)).await.unwrap();
+
+        let refus = resoudre(&pool, &etat, compte, session, CENTRE, mains_nues(), jets(10, 50)).await.unwrap_err();
+        let reste = refus.cooldown_restant_ms.expect("recharge");
+        assert!(reste > 2_500 && reste <= COOLDOWN_ATTAQUE_MS, "reste = {reste}");
+        assert_eq!(COOLDOWN_ATTAQUE_MS, 3_000);
+    }
+
+    #[tokio::test]
+    async fn les_mains_nues_gagnent_le_bonus_de_kills_de_l_affixe() {
+        let (pool, compte) = base_prete().await;
+        stats(&pool, compte).await;
+        sqlx::query("UPDATE character_stats SET bonus_degats_contact = 4 WHERE account_id = ?")
+            .bind(compte).execute(&pool).await.unwrap();
+
+        let etat = combat_avec(&[(1, 100.0, 100.0)]).await;
+        let r = resoudre(&pool, &etat, compte, Uuid::new_v4(), CENTRE, mains_nues(), jets(10, 50))
+            .await
+            .unwrap();
+
+        assert_eq!(r.cibles[0].degats, 4);
+    }
+
+    #[tokio::test]
+    async fn les_mains_nues_sont_refusees_quand_une_arme_est_equipee() {
+        let (pool, compte) = base_prete().await;
+        equiper_arme(&pool, compte, "épée de bois", "armes").await;
+        let etat = combat_avec(&[(1, 100.0, 100.0)]).await;
+        let session = Uuid::new_v4();
+
+        let refus = resoudre(&pool, &etat, compte, session, CENTRE, mains_nues(), jets(10, 50)).await.unwrap_err();
+        assert!(refus.message.contains("arme équipée"), "{}", refus.message);
+        // Rien n'est dépensé.
+        assert!(etat.lock().await.verifier_cooldown(session, 0).is_ok());
+        assert_eq!(etat.lock().await.monstres[&1].hp, 10);
+    }
+
+    #[tokio::test]
+    async fn chaque_frappe_use_l_arme_d_un_point_de_durabilite() {
+        let (pool, compte) = base_prete().await;
+        let epee = equiper_arme(&pool, compte, "épée de bois", "armes").await;
+        let etat = combat_avec(&[(1, 100.0, 100.0)]).await;
+        etat.lock().await.monstres.get_mut(&1).unwrap().hp = 1000;
+        let session = Uuid::new_v4();
+        let d = demande(Arme::Contact, 115.0, 115.0);
+
+        let depart = durabilite(&pool, epee).await.unwrap();
+
+        for frappe in 1..=3 {
+            etat.lock().await.oublier_joueur(session); // la recharge est testée ailleurs
+            let r = resoudre(&pool, &etat, compte, session, CENTRE, d, jets(10, 50)).await.unwrap();
+
+            let usure = r.usure.expect("la frappe use l'arme");
+            assert_eq!((usure.perte, usure.detruit), (regles::DURABILITE_PAR_FRAPPE, false));
+            assert_eq!(usure.restante, depart - frappe);
+            assert_eq!(durabilite(&pool, epee).await, Some(depart - frappe));
+        }
+
+        // Une frappe qui rate use quand même l'arme.
+        etat.lock().await.oublier_joueur(session);
+        etat.lock().await.monstres.get_mut(&1).unwrap().def = 1000;
+        let r = resoudre(&pool, &etat, compte, session, CENTRE, d, jets(1, 50)).await.unwrap();
+        assert!(!r.cibles[0].touche);
+        assert_eq!(durabilite(&pool, epee).await, Some(depart - 4));
+    }
+
+    #[tokio::test]
+    async fn une_attaque_refusee_n_use_pas_l_arme() {
+        let (pool, compte) = base_prete().await;
+        let epee = equiper_arme(&pool, compte, "épée de bois", "armes").await;
+        let session = Uuid::new_v4();
+        let d = demande(Arme::Contact, 115.0, 115.0);
+        let depart = durabilite(&pool, epee).await.unwrap();
+
+        // Aucune cible.
+        let vide = combat_avec(&[]).await;
+        assert!(resoudre(&pool, &vide, compte, session, CENTRE, d, jets(10, 50)).await.is_err());
+
+        // En recharge.
+        let etat = combat_avec(&[(1, 100.0, 100.0)]).await;
+        etat.lock().await.monstres.get_mut(&1).unwrap().hp = 1000;
+        resoudre(&pool, &etat, compte, session, CENTRE, d, jets(10, 50)).await.unwrap();
+        assert!(resoudre(&pool, &etat, compte, session, CENTRE, d, jets(10, 50)).await.is_err());
+
+        // Une seule frappe a été comptée.
+        assert_eq!(durabilite(&pool, epee).await, Some(depart - 1));
+    }
+
+    #[tokio::test]
+    async fn a_zero_de_durabilite_l_arme_disparait_et_les_mains_nues_redeviennent_possibles() {
+        let (pool, compte) = base_prete().await;
+        let epee = equiper_arme(&pool, compte, "épée de bois", "armes").await;
+        sqlx::query("UPDATE equipment SET durability = 1 WHERE stuff_id = ?")
+            .bind(epee).execute(&pool).await.unwrap();
+        let etat = combat_avec(&[(1, 100.0, 100.0)]).await;
+        etat.lock().await.monstres.get_mut(&1).unwrap().hp = 1000;
+        let session = Uuid::new_v4();
+
+        // La dernière frappe porte, puis l'arme se brise.
+        let r = resoudre(&pool, &etat, compte, session, CENTRE, demande(Arme::Contact, 115.0, 115.0), jets(10, 50))
+            .await
+            .unwrap();
+        assert!(r.cibles[0].touche && r.cibles[0].degats > 0);
+        let usure = r.usure.as_ref().unwrap();
+        assert!(usure.detruit && usure.restante == 0);
+        assert!(resume(&r).contains("se brise"), "{}", resume(&r));
+
+        // Disparue de l'inventaire et de l'équipement.
+        let presente: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM stuff WHERE stuff_id = ?")
+            .bind(epee).fetch_one(&pool).await.unwrap();
+        assert_eq!(presente, 0);
+        assert!(durabilite(&pool, epee).await.is_none());
+        assert_eq!(stats(&pool, compte).await["degats_contact"].as_f64().unwrap(), 0.0);
+
+        // Plus d'arme : l'attaque d'arme est refusée, les mains nues sont permises.
+        etat.lock().await.oublier_joueur(session);
+        let refus = resoudre(&pool, &etat, compte, session, CENTRE, demande(Arme::Contact, 115.0, 115.0), jets(10, 50))
+            .await
+            .unwrap_err();
+        assert!(refus.message.contains("Aucune arme"));
+
+        let r = resoudre(&pool, &etat, compte, session, CENTRE, mains_nues(), jets(10, 50)).await.unwrap();
+        assert!(r.mains_nues && r.cibles[0].degats >= 1);
+    }
+
+    #[tokio::test]
+    async fn tuer_un_monstre_retarde_la_prochaine_horde() {
+        let (pool, compte) = base_prete().await;
+        equiper_arme(&pool, compte, "épée de bois", "armes").await;
+        let etat = combat_avec(&[(1, 100.0, 100.0)]).await;
+        etat.lock().await.monstres.get_mut(&1).unwrap().hp = 1;
+        etat.lock().await.prochaine_horde_ms = 0;
+
+        let r = resoudre(&pool, &etat, compte, Uuid::new_v4(), CENTRE, demande(Arme::Contact, 115.0, 115.0), jets(10, 50))
+            .await
+            .unwrap();
+        assert!(r.cibles[0].mort);
+
+        let combat = etat.lock().await;
+        assert!(combat.prochaine_horde_ms >= regles::DELAI_REAPPARITION_MS, "horde dans {} ms", combat.prochaine_horde_ms);
+        assert!(!combat.horde_attendue(1, combat.maintenant_ms()));
+    }
+
+    #[tokio::test]
+    async fn la_requete_json_accepte_les_mains_nues_et_signale_l_usure() {
+        let (pool, compte) = base_prete().await;
+        let world = World::new();
+        let session = Uuid::new_v4();
+        world.set_position(session, Position::new(100, 100, 0)).await;
+        world.enregistrer_compte(session, compte).await;
+        world.combat.lock().await.ajouter(&[NouveauMonstre { niv: 1, x: 100.0, y: 100.0 }], 0);
+        world.combat.lock().await.monstres.get_mut(&1).unwrap().hp = 1000;
+
+        let envoyer = |corps: &'static [u8]| {
+            let (world, pool) = (world.clone(), pool.clone());
+            async move {
+                serde_json::from_slice::<Value>(&traiter(&world, &pool, session, compte, corps).await).unwrap()
+            }
+        };
+
+        // Mains nues : acceptées sans arme.
+        let r = envoyer(br#"{"action":"attack","arme":"mains_nues","x":115,"y":115}"#).await;
+        assert_eq!(r["ok"], true, "{r}");
+        assert_eq!(r["mains_nues"], true);
+        assert_eq!(r["arme"], "mains_nues");
+        assert!(r["usure"].is_null());
+        assert_eq!(r["cooldown_ms"], 3000);
+
+        // Avec une arme équipée : l'arme s'use, les mains nues sont refusées.
+        let epee = equiper_arme(&pool, compte, "épée de bois", "armes").await;
+        world.combat.lock().await.oublier_joueur(session);
+        let r = envoyer(br#"{"action":"attack","arme":"mains_nues","x":115,"y":115}"#).await;
+        assert_eq!(r["ok"], false);
+
+        let r = envoyer(br#"{"action":"attack","arme":"arme_contact","x":115,"y":115}"#).await;
+        assert_eq!(r["ok"], true, "{r}");
+        assert_eq!(r["mains_nues"], false);
+        assert_eq!(r["usure"]["perte"], 1);
+        assert_eq!(r["usure"]["detruit"], false);
+        // Bois, Commun, rang G : 500 de durabilité, moins la frappe.
+        assert_eq!(durabilite(&pool, epee).await, Some(499));
     }
 }

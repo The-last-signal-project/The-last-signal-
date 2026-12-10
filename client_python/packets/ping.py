@@ -9,3 +9,9 @@ class PingPacket(Packet):
             PacketType.PING,
             payload,
         )
+    @classmethod
+    def from_payload(cls, payload):
+
+        return cls(
+            payload.decode("utf-8")
+        )

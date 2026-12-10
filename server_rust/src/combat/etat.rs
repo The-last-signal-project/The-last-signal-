@@ -8,7 +8,8 @@ use serde_json::{Value, json};
 use uuid::Uuid;
 
 use crate::combat::regles::{
-    self, COOLDOWN_ATTAQUE_MS, Cible, MONSTRES_MAX, NouveauMonstre, TAILLE_MONSTRE,
+    self, COOLDOWN_ATTAQUE_MS, Cible, DELAI_REAPPARITION_MS, MONSTRES_MAX,
+    MONSTRES_MAX_PAR_JOUEUR, NouveauMonstre, TAILLE_MONSTRE,
 };
 
 #[derive(Debug, Clone, PartialEq)]
@@ -105,6 +106,30 @@ impl EtatCombat {
         crees
     }
 
+    /// Nombre de monstres qu'une horde peut encore ajouter : 6 par joueur
+    /// présent, 60 au plus, moins ceux qui sont déjà en vie.
+    pub fn place_pour_horde(&self, nb_joueurs: usize) -> usize {
+        let plafond = (MONSTRES_MAX_PAR_JOUEUR * nb_joueurs).min(MONSTRES_MAX);
+
+        plafond.saturating_sub(self.monstres.len())
+    }
+
+    /// Une horde est attendue : l'échéance est passée, il y a un joueur et de
+    /// la place.
+    pub fn horde_attendue(&self, nb_joueurs: usize, maintenant_ms: u64) -> bool {
+        nb_joueurs > 0
+            && maintenant_ms >= self.prochaine_horde_ms
+            && self.place_pour_horde(nb_joueurs) > 0
+    }
+
+    /// Un monstre vient d'être tué : la prochaine horde attend au moins le
+    /// délai de réapparition.
+    pub fn monstre_tue(&mut self, maintenant_ms: u64) {
+        self.prochaine_horde_ms = self
+            .prochaine_horde_ms
+            .max(maintenant_ms + DELAI_REAPPARITION_MS);
+    }
+
     /// Centres des monstres vivants, pour le ciblage.
     pub fn cibles(&self) -> Vec<Cible> {
         self.monstres
@@ -190,6 +215,47 @@ mod tests {
 
         // Plein : plus rien n'apparaît.
         assert!(etat.ajouter(&[nouveau(2)], 0).is_empty());
+    }
+
+    #[test]
+    fn le_nombre_de_monstres_est_limite_par_joueur_present() {
+        let mut etat = EtatCombat::new();
+
+        // Personne : aucune place.
+        assert_eq!(etat.place_pour_horde(0), 0);
+        assert_eq!(etat.place_pour_horde(1), regles::MONSTRES_MAX_PAR_JOUEUR);
+        assert_eq!(etat.place_pour_horde(3), 3 * regles::MONSTRES_MAX_PAR_JOUEUR);
+        // Jamais plus que le plafond absolu.
+        assert_eq!(etat.place_pour_horde(1000), MONSTRES_MAX);
+
+        // La place diminue avec les monstres vivants.
+        etat.ajouter(&[nouveau(1), nouveau(1)], 0);
+        assert_eq!(etat.place_pour_horde(1), regles::MONSTRES_MAX_PAR_JOUEUR - 2);
+
+        let lot: Vec<NouveauMonstre> = (0..regles::MONSTRES_MAX_PAR_JOUEUR).map(|_| nouveau(1)).collect();
+        etat.ajouter(&lot, 0);
+        assert_eq!(etat.place_pour_horde(1), 0);
+        assert!(!etat.horde_attendue(1, u64::MAX));
+    }
+
+    #[test]
+    fn un_monstre_tue_retarde_la_prochaine_horde() {
+        let mut etat = EtatCombat::new();
+        etat.prochaine_horde_ms = 5_000;
+
+        // Tué à 4 s : la horde prévue à 5 s est repoussée à 4 + 15 = 19 s.
+        etat.monstre_tue(4_000);
+        assert_eq!(etat.prochaine_horde_ms, 4_000 + DELAI_REAPPARITION_MS);
+        assert!(!etat.horde_attendue(1, 18_999));
+        assert!(etat.horde_attendue(1, 19_000));
+
+        // Une horde déjà plus lointaine n'est jamais avancée.
+        etat.prochaine_horde_ms = 100_000;
+        etat.monstre_tue(10_000);
+        assert_eq!(etat.prochaine_horde_ms, 100_000);
+
+        // Sans joueur, rien n'est attendu.
+        assert!(!etat.horde_attendue(0, u64::MAX));
     }
 
     #[test]

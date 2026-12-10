@@ -1452,7 +1452,7 @@ class Game(QMainWindow):
         painter.drawRect(QRectF(x, y, w, 50))
 
         if objet is None:
-            titre = "[C] Aucune arme équipée  (E : équipement)"
+            titre = "[C] Mains nues  (aucune arme équipée)"
         else:
             titre = f"[C] {NOMS_ARMES[combat.arme]} : {objet.get('nom', '?')}"
 
