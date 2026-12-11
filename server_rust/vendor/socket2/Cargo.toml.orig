@@ -1,6 +1,6 @@
 [package]
 name          = "socket2"
-version       = "0.6.5"
+version       = "0.6.6"
 authors       = [
   "Alex Crichton <alex@alexcrichton.com>",
   "Thomas de Zeeuw <thomasdezeeuw@gmail.com>"
@@ -50,7 +50,7 @@ targets = [
 features = ["all"]
 
 [target.'cfg(any(unix, target_os = "wasi"))'.dependencies]
-libc = "0.2.172"
+libc = "0.2.190"
 
 [target.'cfg(windows)'.dependencies.windows-sys]
 version = ">=0.60, <0.62"
