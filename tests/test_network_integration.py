@@ -144,7 +144,7 @@ class TestClientServerNetworkIntegration:
             response = client.receive_packet()
             assert response is not None
             assert response.packet_type == PacketType.PING
-            assert response.payload == b"PONG"
+            assert response.payload == "PONG"
 
             if client.socket:
                 client.socket.close()
