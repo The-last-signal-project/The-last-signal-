@@ -1139,7 +1139,7 @@ fn test_python_reference_vectors_all_22_packet_types() {
             .collect();
 
         assert!(
-            (1..=22).contains(&packet_type),
+            (1..=41).contains(&packet_type),
             "Type de paquet hors plage : {packet_type}"
         );
 
@@ -1160,7 +1160,7 @@ fn test_python_reference_vectors_all_22_packet_types() {
         count += 1;
     }
 
-    assert_eq!(count, 22, "Il faut exactement 22 vecteurs de référence");
+    assert_eq!(count, 41, "Il faut exactement 41 vecteurs de référence");
 }
 
 #[test]
@@ -1188,7 +1188,7 @@ fn test_encrypt_decrypt_round_trip_all_22_packet_types() {
         .map(|i| ((i * 37 + 11) & 0xFF) as u8)
         .collect();
 
-    for packet_type in 1u8..=22 {
+    for packet_type in 1u8..=42 {
         let ciphertext =
             encrypt(&key, packet_type, &plaintext).unwrap();
 
