@@ -10,13 +10,24 @@
 # See Cargo.toml.orig for the original contents.
 
 [package]
-edition = "2018"
+edition = "2021"
+rust-version = "1.80.0"
 name = "openssl-macros"
-version = "0.1.1"
+version = "0.1.2"
+build = false
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
 description = "Internal macros used by the openssl crate."
-license = "MIT/Apache-2.0"
+readme = false
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/rust-openssl/rust-openssl"
 
 [lib]
+name = "openssl_macros"
+path = "src/lib.rs"
 proc-macro = true
 
 [dependencies.proc-macro2]
@@ -26,5 +37,5 @@ version = "1"
 version = "1"
 
 [dependencies.syn]
-version = "2"
+version = "3"
 features = ["full"]
