@@ -1,14 +1,14 @@
 # Documentation Problems
 
-Generated: 2026-12-14 12:56:48
+Generated: 2026-12-14 14:05:49
 
 ## Summary
 
 |Type|Count|
 |---|---:|
 |Errors|472|
-|Warnings|8747|
-|**Total**|**9224**|
+|Warnings|8751|
+|**Total**|**9228**|
 
 ---
 
@@ -14071,6 +14071,30 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** titles
 - **Message :** CONTRIBUTING.md:413 titre dupliqué (déjà présent dans CONTRIBUTING.md:297).
+
+---
+
+# Docu instal.md
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 21 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 73 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 119 > 120 caractères.
+
+## Warning
+
+- **Module :** titles
+- **Message :** Docu instal.md:3 titre sans ligne vide avant.
 
 ---
 

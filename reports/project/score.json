@@ -1,5 +1,5 @@
 {
-    "generated": "2026-12-14T12:56:47.898124",
+    "generated": "2026-12-14T14:05:48.210596",
     "score": 64,
     "status": "Bon",
     "scores": {
@@ -11,7 +11,7 @@
         "rust": 0,
         "organization": 95
     },
-    "problem_count": 9224,
+    "problem_count": 9228,
     "details": {
         "markdown": {
             "score": 45,
@@ -949,6 +949,24 @@
                     "file": "LINUX_COMMANDS_ENG.md",
                     "severity": "warning",
                     "message": "Ligne 3 > 120 caractères.",
+                    "module": "markdown"
+                },
+                {
+                    "file": "Docu instal.md",
+                    "severity": "warning",
+                    "message": "Ligne 21 > 120 caractères.",
+                    "module": "markdown"
+                },
+                {
+                    "file": "Docu instal.md",
+                    "severity": "warning",
+                    "message": "Ligne 73 > 120 caractères.",
+                    "module": "markdown"
+                },
+                {
+                    "file": "Docu instal.md",
+                    "severity": "warning",
+                    "message": "Ligne 119 > 120 caractères.",
                     "module": "markdown"
                 },
                 {
@@ -11301,6 +11319,12 @@
                     "file": "LINUX_COMMANDS_ENG.md",
                     "severity": "warning",
                     "message": "LINUX_COMMANDS_ENG.md:6 titre sans ligne vide avant.",
+                    "module": "titles"
+                },
+                {
+                    "file": "Docu instal.md",
+                    "severity": "warning",
+                    "message": "Docu instal.md:3 titre sans ligne vide avant.",
                     "module": "titles"
                 },
                 {

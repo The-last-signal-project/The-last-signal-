@@ -924,6 +924,24 @@
         "module": "markdown"
     },
     {
+        "file": "Docu instal.md",
+        "severity": "warning",
+        "message": "Ligne 21 > 120 caractères.",
+        "module": "markdown"
+    },
+    {
+        "file": "Docu instal.md",
+        "severity": "warning",
+        "message": "Ligne 73 > 120 caractères.",
+        "module": "markdown"
+    },
+    {
+        "file": "Docu instal.md",
+        "severity": "warning",
+        "message": "Ligne 119 > 120 caractères.",
+        "module": "markdown"
+    },
+    {
         "file": "VERSIONING.md",
         "severity": "warning",
         "message": "Ligne 11 > 120 caractères.",
@@ -11259,6 +11277,12 @@
         "file": "LINUX_COMMANDS_ENG.md",
         "severity": "warning",
         "message": "LINUX_COMMANDS_ENG.md:6 titre sans ligne vide avant.",
+        "module": "titles"
+    },
+    {
+        "file": "Docu instal.md",
+        "severity": "warning",
+        "message": "Docu instal.md:3 titre sans ligne vide avant.",
         "module": "titles"
     },
     {

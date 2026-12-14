@@ -1,6 +1,6 @@
 Documentation Quality Report
 
-**Date :** 2026-12-14 12:56:47
+**Date :** 2026-12-14 14:05:48
 
 # 64/100
 
@@ -17910,6 +17910,32 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## ⚠️ Warning
 - **Module :** titles
 - **Message :** CONTRIBUTING.md:413 titre dupliqué (déjà présent dans CONTRIBUTING.md:297).
+
+- **module :** titles
+
+# 📄 Docu instal.md
+
+## ⚠️ Warning
+- **Module :** markdown
+- **Message :** Ligne 21 > 120 caractères.
+
+- **module :** markdown
+
+## ⚠️ Warning
+- **Module :** markdown
+- **Message :** Ligne 73 > 120 caractères.
+
+- **module :** markdown
+
+## ⚠️ Warning
+- **Module :** markdown
+- **Message :** Ligne 119 > 120 caractères.
+
+- **module :** markdown
+
+## ⚠️ Warning
+- **Module :** titles
+- **Message :** Docu instal.md:3 titre sans ligne vide avant.
 
 - **module :** titles
 
