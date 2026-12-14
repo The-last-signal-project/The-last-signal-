@@ -1,6 +1,6 @@
 Documentation Quality Report
 
-**Date :** 2026-12-14 14:05:48
+**Date :** 2026-12-14 14:48:22
 
 # 64/100
 
@@ -17891,7 +17891,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** CONTRIBUTING.md:206 titre dupliqué (déjà présent dans README.md:443).
+- **Message :** CONTRIBUTING.md:206 titre dupliqué (déjà présent dans README.md:448).
 
 - **module :** titles
 
@@ -17987,19 +17987,25 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** markdown
-- **Message :** Ligne 318 > 120 caractères.
+- **Message :** Ligne 323 > 120 caractères.
 
 - **module :** markdown
 
 ## ⚠️ Warning
 - **Module :** markdown
-- **Message :** Ligne 364 > 120 caractères.
+- **Message :** Ligne 369 > 120 caractères.
 
 - **module :** markdown
 
 ## ⚠️ Warning
 - **Module :** markdown
-- **Message :** Ligne 547 > 120 caractères.
+- **Message :** Ligne 552 > 120 caractères.
+
+- **module :** markdown
+
+## ⚠️ Warning
+- **Module :** markdown
+- **Message :** Espace en fin de ligne (201).
 
 - **module :** markdown
 
@@ -18017,7 +18023,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** README.md:474 saut de niveau H1 → H3.
+- **Message :** README.md:479 saut de niveau H1 → H3.
 
 - **module :** titles
 
@@ -18035,13 +18041,13 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** README.md:504 titre dupliqué (déjà présent dans README_ESP.md:444).
+- **Message :** README.md:509 titre dupliqué (déjà présent dans README_ESP.md:444).
 
 - **module :** titles
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** README.md:524 titre dupliqué (déjà présent dans README_ESP.md:460).
+- **Message :** README.md:529 titre dupliqué (déjà présent dans README_ESP.md:460).
 
 - **module :** titles
 
@@ -18379,7 +18385,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** docs/CODING_RULES.md:374 titre dupliqué (déjà présent dans README.md:443).
+- **Message :** docs/CODING_RULES.md:374 titre dupliqué (déjà présent dans README.md:448).
 
 - **module :** titles
 
@@ -19343,19 +19349,19 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** docs/README.md:45 titre dupliqué (déjà présent dans README.md:362).
+- **Message :** docs/README.md:45 titre dupliqué (déjà présent dans README.md:367).
 
 - **module :** titles
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** docs/README.md:72 titre dupliqué (déjà présent dans README.md:461).
+- **Message :** docs/README.md:72 titre dupliqué (déjà présent dans README.md:466).
 
 - **module :** titles
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** docs/README.md:178 titre dupliqué (déjà présent dans README.md:532).
+- **Message :** docs/README.md:178 titre dupliqué (déjà présent dans README.md:537).
 
 - **module :** titles
 
@@ -20177,7 +20183,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** docs/gdd/02_UNIVERS.md:3 titre dupliqué (déjà présent dans README.md:362).
+- **Message :** docs/gdd/02_UNIVERS.md:3 titre dupliqué (déjà présent dans README.md:367).
 
 - **module :** titles
 
@@ -22397,7 +22403,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** docs/gdd/README.md:36 titre dupliqué (déjà présent dans README.md:362).
+- **Message :** docs/gdd/README.md:36 titre dupliqué (déjà présent dans README.md:367).
 
 - **module :** titles
 

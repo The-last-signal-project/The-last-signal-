@@ -1010,19 +1010,19 @@
     {
         "file": "README.md",
         "severity": "warning",
-        "message": "Ligne 318 > 120 caractères.",
+        "message": "Ligne 323 > 120 caractères.",
         "module": "markdown"
     },
     {
         "file": "README.md",
         "severity": "warning",
-        "message": "Ligne 364 > 120 caractères.",
+        "message": "Ligne 369 > 120 caractères.",
         "module": "markdown"
     },
     {
         "file": "README.md",
         "severity": "warning",
-        "message": "Ligne 547 > 120 caractères.",
+        "message": "Ligne 552 > 120 caractères.",
         "module": "markdown"
     },
     {
@@ -4827,6 +4827,12 @@
         "file": "CHANGELOG_ENG.md",
         "severity": "warning",
         "message": "Espace en fin de ligne (150).",
+        "module": "markdown"
+    },
+    {
+        "file": "README.md",
+        "severity": "warning",
+        "message": "Espace en fin de ligne (201).",
         "module": "markdown"
     },
     {
@@ -8762,7 +8768,7 @@
     {
         "file": "README.md",
         "severity": "warning",
-        "message": "README.md:474 saut de niveau H1 → H3.",
+        "message": "README.md:479 saut de niveau H1 → H3.",
         "module": "titles"
     },
     {
@@ -17708,13 +17714,13 @@
     {
         "file": "README.md",
         "severity": "warning",
-        "message": "README.md:504 titre dupliqué (déjà présent dans README_ESP.md:444).",
+        "message": "README.md:509 titre dupliqué (déjà présent dans README_ESP.md:444).",
         "module": "titles"
     },
     {
         "file": "README.md",
         "severity": "warning",
-        "message": "README.md:524 titre dupliqué (déjà présent dans README_ESP.md:460).",
+        "message": "README.md:529 titre dupliqué (déjà présent dans README_ESP.md:460).",
         "module": "titles"
     },
     {
@@ -17852,7 +17858,7 @@
     {
         "file": "CONTRIBUTING.md",
         "severity": "warning",
-        "message": "CONTRIBUTING.md:206 titre dupliqué (déjà présent dans README.md:443).",
+        "message": "CONTRIBUTING.md:206 titre dupliqué (déjà présent dans README.md:448).",
         "module": "titles"
     },
     {
@@ -17984,7 +17990,7 @@
     {
         "file": "docs/CODING_RULES.md",
         "severity": "warning",
-        "message": "docs/CODING_RULES.md:374 titre dupliqué (déjà présent dans README.md:443).",
+        "message": "docs/CODING_RULES.md:374 titre dupliqué (déjà présent dans README.md:448).",
         "module": "titles"
     },
     {
@@ -18104,19 +18110,19 @@
     {
         "file": "docs/README.md",
         "severity": "warning",
-        "message": "docs/README.md:45 titre dupliqué (déjà présent dans README.md:362).",
+        "message": "docs/README.md:45 titre dupliqué (déjà présent dans README.md:367).",
         "module": "titles"
     },
     {
         "file": "docs/README.md",
         "severity": "warning",
-        "message": "docs/README.md:72 titre dupliqué (déjà présent dans README.md:461).",
+        "message": "docs/README.md:72 titre dupliqué (déjà présent dans README.md:466).",
         "module": "titles"
     },
     {
         "file": "docs/README.md",
         "severity": "warning",
-        "message": "docs/README.md:178 titre dupliqué (déjà présent dans README.md:532).",
+        "message": "docs/README.md:178 titre dupliqué (déjà présent dans README.md:537).",
         "module": "titles"
     },
     {
@@ -19148,7 +19154,7 @@
     {
         "file": "docs/gdd/README.md",
         "severity": "warning",
-        "message": "docs/gdd/README.md:36 titre dupliqué (déjà présent dans README.md:362).",
+        "message": "docs/gdd/README.md:36 titre dupliqué (déjà présent dans README.md:367).",
         "module": "titles"
     },
     {
@@ -19172,7 +19178,7 @@
     {
         "file": "docs/gdd/02_UNIVERS.md",
         "severity": "warning",
-        "message": "docs/gdd/02_UNIVERS.md:3 titre dupliqué (déjà présent dans README.md:362).",
+        "message": "docs/gdd/02_UNIVERS.md:3 titre dupliqué (déjà présent dans README.md:367).",
         "module": "titles"
     },
     {
