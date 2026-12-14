@@ -10,7 +10,7 @@
 //!
 //! Déroulement :
 //!   1. l'arme doit être équipée et en état ; un arc se bande au moins
-//!      `CHARGE_MIN_MS` ; la recharge (3 s) doit être terminée ;
+//!      `CHARGE_MIN_MS` ; la recharge (0,5 s) doit être terminée ;
 //!   2. cibles : les monstres à portée les plus proches du curseur ; sans
 //!      cible, rien n'est dépensé ;
 //!   3. une attaque magique retire le niveau du joueur en mana ;
@@ -40,7 +40,7 @@ use crate::gameplay::equipement::{self, Usure};
 use crate::gameplay::stuff_manager::Inventaire;
 use crate::gameplay::tresor::{ArtefactTire, Tresor};
 use crate::network::packet::PacketType;
-use crate::world::world::World;
+use crate::world::world::{Position, World};
 
 // ============================================================
 // TYPES
@@ -355,6 +355,159 @@ pub async fn resoudre(
     })
 }
 
+async fn ressusciter(world: &World, pool: &SqlitePool, session: Uuid, account_id: i64) -> Value {
+    match character_stats::relever_si_ko(pool, account_id).await {
+        Ok(true) => {
+            let position = {
+                let mut rng = rand::rng();
+                Position::new(rng.random_range(0..100), rng.random_range(0..100), 0)
+            };
+            world.set_position(session, position).await;
+            world.broadcast_player_state(session, position);
+            json!({ "action": "respawn", "ok": true })
+        }
+        Ok(false) => json!({ "action": "respawn", "ok": false, "message": "Vous n'êtes pas mort" }),
+        Err(e) => {
+            error!("COMBAT: résurrection impossible : {}", e);
+            json!({ "action": "respawn", "ok": false, "message": "Erreur serveur" })
+        }
+    }
+}
+
+/// Boule de feu : 1d20 + attaque magique contre la DEF de chaque monstre du
+/// rayon, puis dégâts magiques (et critique) sur ceux qui sont touchés.
+async fn boule_de_feu(
+    world: &World,
+    pool: &SqlitePool,
+    session: Uuid,
+    account_id: i64,
+    cible: (f64, f64),
+) -> Value {
+    let echec = |message: &str| json!({ "action": "fireball", "ok": false, "message": message });
+
+    let Some(p) = world.get_position(session).await else {
+        return echec("Joueur absent de la carte");
+    };
+    let centre = (
+        f64::from(p.x) + regles::TAILLE_JOUEUR / 2.0,
+        f64::from(p.y) + regles::TAILLE_JOUEUR / 2.0,
+    );
+    let (Ok(stats), Ok(rang)) = (
+        character_stats::snapshot(pool, account_id).await,
+        character_stats::rang_feu(pool, account_id).await,
+    ) else {
+        return echec("Erreur serveur");
+    };
+    let nombre = |cle: &str| stats[cle].as_f64().unwrap_or(0.0);
+    if nombre("hp") <= 0.0 {
+        return echec("Vous êtes à terre");
+    }
+    if nombre("mp") < regles::BOULE_COUT_MANA {
+        return echec("Pas assez de mana (5 requis)");
+    }
+
+    // L'épicentre est ramené dans la portée.
+    let (dx, dy) = (cible.0 - centre.0, cible.1 - centre.1);
+    let distance = dx.hypot(dy);
+    let portee = Arme::Magique.portee_px(nombre("portee"));
+    let k = if distance > portee { portee / distance } else { 1.0 };
+    let (x, y) = (centre.0 + dx * k, centre.1 + dy * k);
+    let rayon = regles::rayon_boule(rang);
+    let base = regles::BOULE_DEGATS_BASE + nombre("degats_magique") as i64;
+    let attaque = nombre("att_magique");
+    let jets = Jets::tirer();
+    let critique = regles::est_critique(jets.d100, nombre("taux_critique"));
+
+    let touches: Vec<(u64, i64, i64, i64, f64, f64, bool)> = {
+        let mut combat = world.combat.lock().await;
+        let maintenant = combat.maintenant_ms();
+        if let Err(reste) = combat.verifier_cooldown(session, maintenant) {
+            return json!({ "action": "fireball", "ok": false, "message": "Recharge en cours",
+                           "cooldown_restant_ms": reste });
+        }
+        if !combat.monstres.values().any(|m| {
+            let c = m.centre();
+            (c.0 - x).hypot(c.1 - y) <= rayon
+        }) {
+            return echec("Aucune cible dans l'explosion");
+        }
+        // Verrou gardé : le mana est pris avant d'infliger les dégâts.
+        if !matches!(
+            character_stats::depenser_mana(pool, account_id, regles::BOULE_COUT_MANA).await,
+            Ok(true)
+        ) {
+            return echec("Pas assez de mana (5 requis)");
+        }
+        combat.demarrer_cooldown(session, maintenant);
+
+        let mut touches = Vec::new();
+        for m in combat.monstres.values_mut() {
+            let c = m.centre();
+            let d = (c.0 - x).hypot(c.1 - y);
+            if d <= rayon {
+                let touche = regles::touche(jets.d20, attaque, m.def as f64);
+                let mut degats = 0;
+                if touche {
+                    degats = regles::degats_boule(base, d, rang);
+                    if critique {
+                        degats = regles::degats_critique(degats, nombre("critique"));
+                    }
+                    m.hp = (m.hp - degats).max(0);
+                }
+                touches.push((m.id, m.niv, degats, m.hp, c.0, c.1, touche));
+            }
+        }
+        for t in touches.iter().filter(|t| t.3 <= 0) {
+            combat.monstres.remove(&t.0);
+            combat.monstre_tue(maintenant);
+        }
+        touches
+    };
+
+    diffuser(world, PacketType::CombatEvent,
+        &json!({ "type": "boule_de_feu", "x": x, "y": y, "rayon": rayon }));
+
+    let niv_avant = nombre("niv") as i64;
+    let (mut niv, mut affixes, mut tues, mut butin) = (niv_avant, 0, 0, Vec::new());
+
+    for (id, niv_monstre, degats, hp, mx, my, touche) in &touches {
+        diffuser(world, PacketType::CombatEvent, &json!({
+            "type": if *touche { "monstre_touche" } else { "monstre_rate" },
+            "monstre": id, "degats": degats,
+            "critique": *touche && critique, "hp": hp, "x": mx, "y": my,
+        }));
+        if *hp > 0 {
+            continue;
+        }
+        tues += 1;
+        diffuser(world, PacketType::CombatEvent, &json!({
+            "type": "monstre_mort", "monstre": id, "session": session.to_string(), "x": mx, "y": my,
+        }));
+        match character_stats::add_xp(pool, account_id, regles::xp_monstre(*niv_monstre, niv)).await {
+            Ok(r) => {
+                niv = r.niv;
+                affixes += r.affixes_gagnes;
+            }
+            Err(e) => error!("COMBAT: XP impossible : {}", e),
+        }
+        if let Err(e) = character_stats::enregistrer_kill(pool, account_id).await {
+            error!("COMBAT: bonus de kill impossible : {}", e);
+        }
+        if let Some(a) = tirer_butin(pool, account_id).await {
+            butin.push(json_butin(&a));
+        }
+    }
+
+    json!({
+        "action": "fireball", "ok": true,
+        "message": format!("Boule de feu : jet {} + {}, {} touché(s), {} tué(s)",
+            jets.d20, attaque as i64, touches.iter().filter(|t| t.6).count(), tues),
+        "cooldown_ms": COOLDOWN_ATTAQUE_MS,
+        "niv": niv, "niveaux_gagnes": niv - niv_avant,
+        "affixes_gagnes": affixes, "butin": butin,
+    })
+}
+
 /// Butin d'un monstre : une rareté tirée selon `regles::BUTIN`, puis un objet
 /// dans la table de cette rareté du trésor, ajouté à l'inventaire du tueur.
 pub async fn tirer_butin(pool: &SqlitePool, account_id: i64) -> Option<ArtefactTire> {
@@ -461,6 +614,19 @@ async fn executer(
     payload: &[u8],
 ) -> Value {
     let echec = |message: &str| json!({ "action": "attack", "ok": false, "message": message });
+
+    if let Ok(v) = serde_json::from_slice::<Value>(payload) {
+        match v["action"].as_str() {
+            Some("respawn") => return ressusciter(world, pool, session, account_id).await,
+            Some("fireball") => {
+                let (Some(x), Some(y)) = (v["x"].as_f64(), v["y"].as_f64()) else {
+                    return json!({ "action": "fireball", "ok": false, "message": "Requête invalide" });
+                };
+                return boule_de_feu(world, pool, session, account_id, (x, y)).await;
+            }
+            _ => {}
+        }
+    }
 
     let Ok(requete) = serde_json::from_slice::<Requete>(payload) else {
         return echec("Requête invalide");
@@ -611,6 +777,12 @@ mod tests {
     /// Centre du joueur de tous les tests.
     const CENTRE: (f64, f64) = (115.0, 115.0);
 
+    /// Les affixes sont tirés au sort : les tests en imposent un.
+    async fn fixer_affixe(pool: &SqlitePool, compte: i64, nom: &str) {
+        sqlx::query("UPDATE character_stats SET affixs = json_array(?) WHERE account_id = ?")
+            .bind(nom).bind(compte).execute(pool).await.unwrap();
+    }
+
     async fn base_prete() -> (SqlitePool, i64) {
         let pool = SqlitePoolOptions::new()
             .max_connections(1)
@@ -728,7 +900,7 @@ mod tests {
             .await
             .unwrap();
         assert!(r.cibles[0].critique);
-        assert_eq!(r.cibles[0].degats, 5);
+        assert_eq!(r.cibles[0].degats, 12);
 
         // d100 = 95 : pas de critique, dégâts de l'arme seuls.
         let etat = combat_avec(&[(1, 100.0, 100.0)]).await;
@@ -759,7 +931,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn la_recharge_de_3_secondes_bloque_la_seconde_attaque() {
+    async fn la_recharge_d_une_demi_seconde_bloque_la_seconde_attaque() {
         let (pool, compte) = base_prete().await;
         equiper_arme(&pool, compte, "épée de bois", "armes").await;
         let etat = combat_avec(&[(1, 100.0, 100.0)]).await;
@@ -770,7 +942,7 @@ mod tests {
 
         let refus = resoudre(&pool, &etat, compte, session, CENTRE, d, jets(10, 50)).await.unwrap_err();
         let reste = refus.cooldown_restant_ms.expect("recharge");
-        assert!(reste > 2_500 && reste <= 3_000, "reste = {reste}");
+        assert!(reste > 0 && reste <= 500, "reste = {reste}");
         assert!(refus.message.contains("Recharge"));
 
         // Un autre joueur n'est pas concerné par la recharge du premier.
@@ -903,6 +1075,8 @@ mod tests {
     async fn tuer_un_monstre_donne_xp_bonus_de_degats_et_butin() {
         let (pool, compte) = base_prete().await;
         equiper_arme(&pool, compte, "épée de bois", "armes").await;
+        stats(&pool, compte).await;
+        fixer_affixe(&pool, compte, "Massacre").await;
         // Monstre de niveau 3 (30 PV) réduit à 3 PV : le coup de 3 le tue.
         let etat = combat_avec(&[(3, 100.0, 100.0)]).await;
         etat.lock().await.monstres.get_mut(&1).unwrap().hp = 3;
@@ -962,7 +1136,7 @@ mod tests {
     async fn un_kill_peut_faire_passer_de_niveau() {
         let (pool, compte) = base_prete().await;
         equiper_arme(&pool, compte, "épée de bois", "armes").await;
-        stats(&pool, compte).await;
+        let ancien_max = stats(&pool, compte).await["hp_max"].as_f64().unwrap();
         // Il manque 5 XP pour le niveau 2 (100 XP) ; un kill de niveau 1 en donne 10.
         sqlx::query("UPDATE character_stats SET xp = 95, hp = 5, mp = 1 WHERE account_id = ?")
             .bind(compte).execute(&pool).await.unwrap();
@@ -982,7 +1156,7 @@ mod tests {
         // Récupération : +20 % de la vie et du mana maximaux.
         let apres = stats(&pool, compte).await;
         let hp_max = apres["hp_max"].as_f64().unwrap();
-        assert!((apres["hp"].as_f64().unwrap() - (5.0 + 0.2 * hp_max)).abs() < 1e-6);
+        assert!((apres["hp"].as_f64().unwrap() - (5.0 + 0.2 * ancien_max) * hp_max / ancien_max).abs() < 1e-6);
     }
 
     #[test]
@@ -1049,7 +1223,7 @@ mod tests {
 
         // Réponse de l'attaquant.
         assert_eq!(reponse["ok"], true, "{reponse}");
-        assert_eq!(reponse["cooldown_ms"], 3000);
+        assert_eq!(reponse["cooldown_ms"], 500);
         assert_eq!(reponse["cibles"][0]["mort"], true);
         assert_eq!(reponse["xp"], 10);
         assert!(reponse["message"].as_str().unwrap().contains("tué"));
@@ -1062,11 +1236,37 @@ mod tests {
             .collect();
         assert_eq!(types, vec!["attaque", "monstre_touche", "monstre_mort"]);
 
-        // Recharge de 3 s : la seconde attaque est refusée avec le temps restant.
+        // Recharge de 0,5 s : la seconde attaque est refusée avec le temps restant.
         let corps = br#"{"action":"attack","arme":"arme_contact","x":115,"y":115}"#;
         let refus: Value = serde_json::from_slice(&traiter(&world, &pool, session, compte, corps).await).unwrap();
         assert_eq!(refus["ok"], false);
         assert!(refus["message"].as_str().unwrap().contains("Aucune cible") || refus["cooldown_restant_ms"].as_u64().is_some());
+    }
+
+    #[tokio::test]
+    async fn la_boule_de_feu_fait_un_jet_et_un_kill_augmente_la_portee() {
+        let (pool, compte) = base_prete().await;
+        stats(&pool, compte).await;
+        fixer_affixe(&pool, compte, "Portée").await;
+        let avant = stats(&pool, compte).await;
+        let world = World::new();
+        let session = Uuid::new_v4();
+        world.set_position(session, Position::new(100, 100, 0)).await;
+        world.enregistrer_compte(session, compte).await;
+        {
+            let mut combat = world.combat.lock().await;
+            combat.ajouter(&[NouveauMonstre { niv: 1, x: 100.0, y: 100.0 }], 0);
+            let m = combat.monstres.get_mut(&1).unwrap();
+            (m.hp, m.def) = (1, 0); // toujours touché et tué
+        }
+
+        let corps = br#"{"action":"fireball","x":115,"y":115}"#;
+        let r: Value = serde_json::from_slice(&traiter(&world, &pool, session, compte, corps).await).unwrap();
+
+        assert_eq!(r["ok"], true, "{r}");
+        assert!(r["message"].as_str().unwrap().contains("jet"));
+        let apres = stats(&pool, compte).await;
+        assert_eq!(apres["portee"].as_f64().unwrap(), avant["portee"].as_f64().unwrap() + 1.0);
     }
 
     #[tokio::test]
@@ -1143,7 +1343,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn les_mains_nues_ont_aussi_la_recharge_de_3_secondes() {
+    async fn les_mains_nues_ont_aussi_la_recharge_d_une_demi_seconde() {
         let (pool, compte) = base_prete().await;
         let etat = combat_avec(&[(1, 100.0, 100.0)]).await;
         let session = Uuid::new_v4();
@@ -1152,8 +1352,8 @@ mod tests {
 
         let refus = resoudre(&pool, &etat, compte, session, CENTRE, mains_nues(), jets(10, 50)).await.unwrap_err();
         let reste = refus.cooldown_restant_ms.expect("recharge");
-        assert!(reste > 2_500 && reste <= COOLDOWN_ATTAQUE_MS, "reste = {reste}");
-        assert_eq!(COOLDOWN_ATTAQUE_MS, 3_000);
+        assert!(reste > 0 && reste <= COOLDOWN_ATTAQUE_MS, "reste = {reste}");
+        assert_eq!(COOLDOWN_ATTAQUE_MS, 500);
     }
 
     #[tokio::test]
@@ -1260,7 +1460,7 @@ mod tests {
             .bind(epee).fetch_one(&pool).await.unwrap();
         assert_eq!(presente, 0);
         assert!(durabilite(&pool, epee).await.is_none());
-        assert_eq!(stats(&pool, compte).await["degats_contact"].as_f64().unwrap(), 0.0);
+        assert_eq!(stats(&pool, compte).await["degats_contact"].as_f64().unwrap(), 1.0);
 
         // Plus d'arme : l'attaque d'arme est refusée, les mains nues sont permises.
         etat.lock().await.oublier_joueur(session);
@@ -1314,7 +1514,7 @@ mod tests {
         assert_eq!(r["mains_nues"], true);
         assert_eq!(r["arme"], "mains_nues");
         assert!(r["usure"].is_null());
-        assert_eq!(r["cooldown_ms"], 3000);
+        assert_eq!(r["cooldown_ms"], 500);
 
         // Avec une arme équipée : l'arme s'use, les mains nues sont refusées.
         let epee = equiper_arme(&pool, compte, "épée de bois", "armes").await;

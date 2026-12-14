@@ -4,7 +4,7 @@ monstres, effets visuels et journal.
 
 Aucune dépendance à Qt : la fenêtre de jeu (game.py) lui transmet la souris,
 les paquets du serveur et dessine ce qu'il expose. Le serveur décide de tout
-(jets de dés, dégâts, recharge de 3 s) ; ce module ne fait que préparer les
+(jets de dés, dégâts, recharge de 0,5 s) ; ce module ne fait que préparer les
 requêtes COMBAT_REQUEST et mémoriser les réponses.
 
 Commandes :
@@ -35,7 +35,7 @@ MAINS_NUES = "mains_nues"
 
 # Mêmes valeurs que le serveur (combat/regles.rs) : l'affichage seulement,
 # le serveur reste seul juge.
-COOLDOWN_S = 3.0
+COOLDOWN_S = 0.5
 CHARGE_MIN_S = 0.6
 RAYON_CURSEUR = 40
 
@@ -285,7 +285,7 @@ class CombatClient:
 
             return False
 
-        self.cooldown_fin = self.horloge() + donnees.get("cooldown_ms", 3000) / 1000.0
+        self.cooldown_fin = self.horloge() + donnees.get("cooldown_ms", 500) / 1000.0
         self.ecrire(donnees.get("message", "Attaque"))
 
         for butin in donnees.get("butin") or []:
@@ -328,7 +328,18 @@ class CombatClient:
         x, y = donnees.get("x", 0), donnees.get("y", 0)
         moi = session_locale is not None and donnees.get("session") == session_locale
 
-        if genre == "attaque":
+        if genre == "boule_de_feu":
+            self.effets.append(Effet(
+                "explosion", x, y, maintenant, maintenant + 0.5,
+                couleur=ORANGE, x2=donnees.get("rayon", 50),
+            ))
+        elif genre == "soin" and moi:
+            self.ecrire("Affixe Soin : PV rendus")
+            return True
+        elif genre == "mana" and moi:
+            self.ecrire("Affixe Mana : mana rendu")
+            return True
+        elif genre == "attaque":
             self.effets.append(Effet(
                 "trait", donnees.get("px", 0), donnees.get("py", 0),
                 maintenant, maintenant + DUREE_TRAIT_S,
@@ -369,7 +380,7 @@ class CombatClient:
         elif genre == "joueur_esquive" and moi:
             self._texte(position_locale[0], position_locale[1] - 10, "esquivé", BLEU)
         elif genre == "joueur_ko" and moi:
-            self.ecrire("Vous êtes à terre ! Relevé avec la moitié de vos PV")
+            self.ecrire("Vous êtes mort(e)")
             return True
 
         return False

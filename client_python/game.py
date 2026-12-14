@@ -8,7 +8,9 @@ import uuid
 
 from PySide6.QtCore import QPointF, QRectF, Qt, QTimer
 from PySide6.QtGui import QBrush, QColor, QKeyEvent, QPainter, QPen
-from PySide6.QtWidgets import QApplication, QMainWindow
+from PySide6.QtWidgets import (
+    QApplication, QFrame, QLabel, QMainWindow, QPushButton, QVBoxLayout,
+)
 
 from .client import Client
 from .combat_client import COOLDOWN_S, NOMS_ARMES, RAYON_CURSEUR, CombatClient
@@ -65,7 +67,9 @@ class Game(QMainWindow):
     # =============================================================
 
     PLAYER_SIZE = 30
-    PLAYER_SPEED = 5
+    # Pixels par image (16 ms) pour 1 point de vitesse : 10 de vitesse = 5 px.
+    PIXELS_PAR_VITESSE = 0.5
+    reste_deplacement = 0.0
 
     WORLD_WIDTH = 1000
     WORLD_HEIGHT = 700
@@ -277,6 +281,62 @@ class Game(QMainWindow):
     # RÉSEAU
     # =============================================================
 
+    # ----- mort ----------------------------------------------------
+
+    mort = False
+    ecran_mort = None
+
+    def maj_mort(self) -> None:
+        """Affiche ou masque l'écran de mort selon les PV."""
+
+        d = self.stats_data
+        mort = d is not None and d.get("hp", 1) <= 0
+
+        if mort == self.mort:
+            return
+
+        self.mort = mort
+
+        if self.ecran_mort is None:
+            cadre = QFrame(self)
+            cadre.setGeometry(0, 0, self.WORLD_WIDTH, self.WORLD_HEIGHT)
+            cadre.setStyleSheet(
+                "QFrame{background:rgba(60,0,0,210);}"
+                "QLabel{background:transparent;color:white;font-size:40px;}"
+                "QPushButton{background:#333;color:white;font-size:18px;padding:10px;}"
+            )
+            boite = QVBoxLayout(cadre)
+            boite.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            boite.addWidget(QLabel("Vous êtes mort(e)"), alignment=Qt.AlignmentFlag.AlignCenter)
+
+            for texte, action in (("Ressusciter", self.ressusciter),):
+                bouton = QPushButton(texte)
+                bouton.setFixedWidth(240)
+                bouton.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+                bouton.clicked.connect(action)
+                boite.addWidget(bouton, alignment=Qt.AlignmentFlag.AlignCenter)
+
+            self.ecran_mort = cadre
+
+        self.keys.clear()
+        self.combat.annuler_charge()
+        self.ecran_mort.setVisible(mort)
+        self.ecran_mort.raise_()
+
+    def ressusciter(self) -> None:
+        self.send_combat_request({"action": "respawn"})
+
+    def draw_xp_bar(self, painter: QPainter) -> None:
+        d = self.stats_data
+
+        if d is None:
+            return
+
+        self._draw_bar(
+            painter, 300, self.WORLD_HEIGHT - 24, 400, f"Niv {d['niv']}  XP",
+            d.get("xp", 0), d.get("xp_suivant", 100), QColor(130, 80, 200),
+        )
+
     def network_loop(self) -> None:
         """
         Attend les paquets envoyés par le serveur.
@@ -468,7 +528,12 @@ class Game(QMainWindow):
 
         if packet_type == PacketType.COMBAT_RESPONSE:
 
-            if self.combat.gerer_reponse(self.decode_json(packet.payload)):
+            reponse = self.decode_json(packet.payload)
+
+            if reponse.get("action") == "respawn":
+                self.request_stats()
+
+            elif self.combat.gerer_reponse(reponse):
                 self.request_stats()  # mana, XP, niveau, dégâts...
 
             self.update()
@@ -725,6 +790,15 @@ class Game(QMainWindow):
         dx = 0
         dy = 0
 
+        # La vitesse vient des stats du serveur (10 tant qu'elles manquent).
+        vitesse = (self.stats_data or {}).get("vitesse", 10)
+        self.reste_deplacement += vitesse * self.PIXELS_PAR_VITESSE
+        pas = int(self.reste_deplacement)
+        self.reste_deplacement -= pas
+
+        if self.mort:
+            self.keys.clear()
+
         # ---------------------------------------------------------
         # HAUT
         # ---------------------------------------------------------
@@ -734,7 +808,7 @@ class Game(QMainWindow):
             or Qt.Key.Key_W in self.keys
         ):
 
-            dy -= self.PLAYER_SPEED
+            dy -= pas
 
         # ---------------------------------------------------------
         # BAS
@@ -743,7 +817,7 @@ class Game(QMainWindow):
         
         if Qt.Key.Key_S in self.keys:
 
-            dy += self.PLAYER_SPEED
+            dy += pas
 
         # ---------------------------------------------------------
         # GAUCHE
@@ -754,7 +828,7 @@ class Game(QMainWindow):
             or Qt.Key.Key_A in self.keys
         ):
 
-            dx -= self.PLAYER_SPEED
+            dx -= pas
 
         # ---------------------------------------------------------
         # DROITE
@@ -762,7 +836,7 @@ class Game(QMainWindow):
 
         if Qt.Key.Key_D in self.keys:
 
-            dx += self.PLAYER_SPEED
+            dx += pas
 
         # ---------------------------------------------------------
         # DÉPLACEMENT
@@ -770,10 +844,12 @@ class Game(QMainWindow):
 
         if dx != 0 or dy != 0:
 
-            self.move_player(
-                dx,
-                dy,
-            )
+            # Par petits pas : un joueur rapide ne traverse pas les murs
+            # et s'arrête contre eux.
+            while dx or dy:
+                sx, sy = max(-5, min(5, dx)), max(-5, min(5, dy))
+                self.move_player(sx, sy)
+                dx, dy = dx - sx, dy - sy
 
         # ---------------------------------------------------------
         # MESSAGE À L'ÉCRAN
@@ -1274,6 +1350,7 @@ class Game(QMainWindow):
             return
 
         self.stats_data = nouvelles
+        self.maj_mort()
 
         self.update()
 
@@ -1344,7 +1421,12 @@ class Game(QMainWindow):
         ]
 
         if d.get("affixs"):
-            lines.append("Affixs : " + ", ".join(d["affixs"]))
+            lines.append("Affixs : " + ", ".join(
+                nom if d["affixs"].count(nom) == 1 else f"{nom} x{d['affixs'].count(nom)}"
+                for nom in dict.fromkeys(d["affixs"])
+            ))
+        if d.get("competences"):
+            lines.append("[R] " + ", ".join(d["competences"]))
 
         return lines
 
@@ -1398,7 +1480,12 @@ class Game(QMainWindow):
 
             progression = effet.progression(maintenant)
 
-            if effet.genre == "trait":
+            if effet.genre == "explosion":
+                painter.setPen(Qt.NoPen)
+                painter.setBrush(QBrush(self._couleur(effet.couleur, int(160 * (1 - progression)))))
+                painter.drawEllipse(QPointF(effet.x, effet.y), effet.x2, effet.x2)
+
+            elif effet.genre == "trait":
 
                 painter.setPen(QPen(self._couleur(effet.couleur, int(255 * (1 - progression))), 3))
                 painter.drawLine(QPointF(effet.x, effet.y), QPointF(effet.x2, effet.y2))
@@ -1445,7 +1532,7 @@ class Game(QMainWindow):
         objet = combat.arme_courante(self.stats_data)
 
         x, w = 350, 300
-        y = self.WORLD_HEIGHT - 62
+        y = self.WORLD_HEIGHT - 82
 
         painter.setPen(QPen(Qt.white, 1))
         painter.setBrush(QBrush(QColor(0, 0, 0, 190)))
@@ -1944,7 +2031,13 @@ class Game(QMainWindow):
 
             return
 
-        if event.isAutoRepeat():
+        if event.isAutoRepeat() or self.mort:
+            return
+
+        # R : boule de feu vers le curseur
+        if event.key() == Qt.Key.Key_R:
+            x, y = self.combat.curseur
+            self.send_combat_request({"action": "fireball", "x": x, "y": y})
             return
 
         # O : ouvre le marché
@@ -2104,6 +2197,10 @@ class Game(QMainWindow):
         )
 
         self.draw_stats_panel(
+            painter
+        )
+
+        self.draw_xp_bar(
             painter
         )
 

@@ -1171,8 +1171,8 @@ mod tests {
 
         crate::gameplay::character_stats::add_xp(&pool, compte, 100).await.unwrap();
         let (hp, hp_max, ..) = jauges(&pool, compte).await;
-        assert_eq!(hp_max, 44.0);
-        assert!(hp > 30.0 && hp <= 44.0, "hp = {hp}");
+        assert_eq!(hp_max, 44.5); // CON +1
+        assert!(hp > 30.0 && hp <= 44.5, "hp = {hp}");
     }
 
     // ----- points d'armure, dégâts par catégorie, affixe, passage de niveau -----
@@ -1192,7 +1192,7 @@ mod tests {
 
         assert_eq!(nombre(&s, "points_armure"), 0.0);
         for cle in ["degats_contact", "degats_distance", "degats_feu", "degats_magique"] {
-            assert_eq!(nombre(&s, cle), 0.0, "{cle}");
+            assert_eq!(nombre(&s, cle), 1.0, "{cle}");
         }
         // DEF de base : 10 + DEX (Épéiste : 14).
         assert_eq!(nombre(&s, "DEF"), 10.0 + nombre(&s, "DEX"));
@@ -1209,9 +1209,9 @@ mod tests {
         let s = stats(&pool, compte).await;
 
         assert_eq!(nombre(&s, "degats_contact"), 3.0);
-        assert_eq!(nombre(&s, "degats_distance"), 0.0);
-        assert_eq!(nombre(&s, "degats_feu"), 0.0);
-        assert_eq!(nombre(&s, "degats_magique"), 0.0);
+        assert_eq!(nombre(&s, "degats_distance"), 1.0);
+        assert_eq!(nombre(&s, "degats_feu"), 1.0);
+        assert_eq!(nombre(&s, "degats_magique"), 1.0);
         // Une arme ne donne pas de points d'armure ni de DEF.
         assert_eq!(nombre(&s, "points_armure"), 0.0);
         assert_eq!(nombre(&s, "DEF"), nombre(&sans, "DEF"));
@@ -1224,7 +1224,7 @@ mod tests {
         // Une arme cassée ne donne plus rien.
         sqlx::query("UPDATE equipment SET durability = 0 WHERE stuff_id = ?")
             .bind(epee).execute(&pool).await.unwrap();
-        assert_eq!(nombre(&stats(&pool, compte).await, "degats_contact"), 0.0);
+        assert_eq!(nombre(&stats(&pool, compte).await, "degats_contact"), 1.0);
     }
 
     #[tokio::test]
@@ -1260,7 +1260,7 @@ mod tests {
             .await.unwrap().stats["DEF"] as f64;
         assert_eq!(nombre(&s, "DEF"), nombre(&avant, "DEF") + def_du_casque + 4.0);
         // Une armure ne donne pas de dégâts.
-        assert_eq!(nombre(&s, "degats_contact"), 0.0);
+        assert_eq!(nombre(&s, "degats_contact"), 1.0);
 
         // Le niveau multiplie les points : niveau 2 = 16 points, +8 DEF.
         sqlx::query("UPDATE equipment SET niveau = 2, ameliorations_argent = 10 WHERE stuff_id = ?")
@@ -1291,7 +1291,10 @@ mod tests {
         let s = stats(&pool, compte).await;
 
         // Un seul affixe, donné au compte autorisé à la création.
-        assert_eq!(s["affixs"], serde_json::json!([AFFIXE_MASSACRE]));
+        assert_eq!(s["affixs"].as_array().unwrap().len(), 1);
+        // Affixe tiré au sort : on impose Massacre pour la suite.
+        sqlx::query("UPDATE character_stats SET affixs = '[\"Massacre\"]' WHERE account_id = ?")
+            .bind(compte).execute(&pool).await.unwrap();
 
         // Chaque kill : +1 dégât de contact, distance, armes à feu ET magique.
         for kill in 1..=3 {
@@ -1324,7 +1327,7 @@ mod tests {
         let s = stats(&pool, 50).await;
         assert_eq!(s["affixs"], serde_json::json!([]));
         assert_eq!(enregistrer_kill(&pool, 50).await.unwrap(), 0);
-        assert_eq!(nombre(&stats(&pool, 50).await, "degats_contact"), 0.0);
+        assert_eq!(nombre(&stats(&pool, 50).await, "degats_contact"), 1.0);
     }
 
     #[tokio::test]
@@ -1345,18 +1348,27 @@ mod tests {
 
         let apres = stats(&pool, compte).await;
         // +20 % de HP_max, de MP_max et de bouff_max.
-        assert!((nombre(&apres, "hp") - (1.0 + 0.2 * hp_max)).abs() < 1e-6);
-        assert!((nombre(&apres, "mp") - (1.0 + 0.2 * mp_max)).abs() < 1e-6);
+        assert!((nombre(&apres, "hp") - (1.0 + 0.2 * hp_max) * nombre(&apres, "hp_max") / hp_max).abs() < 1e-6);
+        assert!((nombre(&apres, "mp") - (1.0 + 0.2 * mp_max) * nombre(&apres, "mp_max") / mp_max).abs() < 1e-6);
         assert!((nombre(&apres, "bouff") - (1.0 + 0.2 * 20.0)).abs() < 1e-6);
         // Taux de critique + 0,1 %.
         assert!((nombre(&apres, "taux_critique") - nombre(&avant, "taux_critique") - 0.1).abs() < 1e-6);
-        // Compte autorisé : un exemplaire de l'affixe de plus (1 à la création + 1).
-        let affixs = apres["affixs"].to_string();
-        assert_eq!(compter_affixe(&affixs, AFFIXE_MASSACRE), 2);
+        // Compte autorisé : un affixe de plus, un par niveau.
+        assert_eq!(apres["affixs"].as_array().unwrap().len(), 2);
+        let niveaux = (apres["niv"].as_i64().unwrap() - 1) as f64;
+        for cle in ["degats_contact", "degats_distance", "degats_feu", "degats_magique"] {
+            assert!(apres[cle].as_f64().unwrap() >= niveaux + 1.0, "{cle}");
+        }
+        for cle in ["FOR", "DEX", "CON", "INT", "SAG", "CHA"] {
+            assert!(apres[cle].as_f64().unwrap() >= niveaux + 1.0, "{cle}");
+        }
+        sqlx::query("UPDATE character_stats SET affixs = '[\"Massacre\",\"Massacre\"]' WHERE account_id = ?")
+            .bind(compte).execute(&pool).await.unwrap();
+        assert_eq!(compter_affixe(r#"["Massacre","Massacre"]"#, AFFIXE_MASSACRE), 2);
 
         // Chaque exemplaire compte : un kill donne maintenant +2 à chaque catégorie.
         assert_eq!(crate::gameplay::character_stats::enregistrer_kill(&pool, compte).await.unwrap(), 2);
-        assert_eq!(nombre(&stats(&pool, compte).await, "degats_magique"), 2.0);
+        assert_eq!(nombre(&stats(&pool, compte).await, "degats_magique"), 3.0);
     }
 
     #[tokio::test]
@@ -1440,7 +1452,7 @@ mod tests {
         let stats_restantes: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM equipment_stats")
             .fetch_one(&pool).await.unwrap();
         assert_eq!(stats_restantes, 0);
-        assert_eq!(nombre(&stats(&pool, compte).await, "degats_contact"), 0.0);
+        assert_eq!(nombre(&stats(&pool, compte).await, "degats_contact"), 1.0);
         assert!(etat(&pool, compte).await.unwrap().objets.is_empty());
 
         // Un objet détruit ne peut plus être usé.

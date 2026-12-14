@@ -39,14 +39,111 @@ pub fn class_base(class: &str) -> ClassBase {
     }
 }
 
-/// Comptes (account_id) autorises a recevoir l'affixe : les deux createurs.
-const COMPTES_AUTORISES: [i64; 2] = [1, 2];
 
 /// L'UNIQUE affixe du jeu : a chaque kill, les degats de chaque categorie
 /// (contact, distance, armes a feu, magique) augmentent de 1 par exemplaire
 /// de l'affixe. Les comptes autorises en recoivent un a la creation du
 /// personnage, puis un de plus a chaque passage de niveau.
+const COMPTES_AUTORISES: [i64; 2] = [1, 2];
+/// « Mana » : +1 point de mana par minute et par exemplaire.
+pub const AFFIXE_MANA: &str = "Mana";
 pub const AFFIXE_MASSACRE: &str = "Massacre";
+
+/// Affixes « Feu » (boule de feu) et « Soin » (+1 PV par minute). Jamais plus
+/// de 2 exemplaires : le doublon double l'effet.
+pub const AFFIXE_FEU: &str = "Feu";
+pub const AFFIXE_SOIN: &str = "Soin";
+pub const RANG_MAX_AFFIXE: i64 = 2;
+/// « Portée » : +1 de portée par kill et par exemplaire.
+pub const AFFIXE_PORTEE: &str = "Portée";
+
+pub const COMPETENCE_BOULE_DE_FEU: &str = "Boule de feu niv 1";
+
+/// Rang (0, 1 ou 2) de l'affixe « Feu » du personnage.
+pub async fn rang_feu(pool: &SqlitePool, account_id: i64) -> Result<i64, sqlx::Error> {
+    let affixs: Option<String> =
+        sqlx::query_scalar("SELECT affixs FROM character_stats WHERE account_id = ?")
+            .bind(account_id)
+            .fetch_optional(pool)
+            .await?;
+    Ok(affixs.map_or(0, |a| compter_affixe(&a, AFFIXE_FEU)).min(RANG_MAX_AFFIXE))
+}
+
+/// Soin d'une minute. Retourne vrai si des PV ont été rendus (jamais à un mort).
+pub async fn soigner(pool: &SqlitePool, account_id: i64) -> Result<bool, sqlx::Error> {
+    let r = sqlx::query(
+        "UPDATE character_stats SET hp = MIN(hp_max_ref, hp + MIN(?1, \
+             (SELECT COUNT(*) FROM json_each(affixs) WHERE value = ?2))) \
+         WHERE account_id = ?3 AND hp > 0 AND hp < hp_max_ref \
+           AND EXISTS (SELECT 1 FROM json_each(affixs) WHERE value = ?2)",
+    )
+    .bind(RANG_MAX_AFFIXE)
+    .bind(AFFIXE_SOIN)
+    .bind(account_id)
+    .execute(pool)
+    .await?;
+    Ok(r.rows_affected() > 0)
+}
+
+/// Tire un affixe au hasard. « Feu », « Soin » et « Portée » s'arrêtent à 2
+/// exemplaires ; « Massacre » s'empile sans limite.
+fn tirer_affixe(deja: &[String]) -> String {
+    let mut choix = vec![AFFIXE_MASSACRE];
+    choix.extend([AFFIXE_FEU, AFFIXE_SOIN, AFFIXE_PORTEE, AFFIXE_MANA].into_iter().filter(|nom| {
+        (deja.iter().filter(|a| a == nom).count() as i64) < RANG_MAX_AFFIXE
+    }));
+    choix[rand::RngExt::random_range(&mut rand::rng(), 0..choix.len())].to_string()
+}
+
+/// Un personnage de niveau N a exactement N affixes : un au niveau 1, puis un
+/// tiré à chaque niveau. S'il en a trop (ancien système), tout est retiré au sort.
+async fn completer_affixes(pool: &SqlitePool, account_id: i64) -> Result<(), sqlx::Error> {
+    let r = sqlx::query("SELECT niv, affixs FROM character_stats WHERE account_id = ?")
+        .bind(account_id)
+        .fetch_one(pool)
+        .await?;
+    let niv = r.get::<i64, _>("niv").max(1) as usize;
+    let avant: String = r.get("affixs");
+    let mut affixs: Vec<String> = serde_json::from_str(&avant).unwrap_or_default();
+    if affixs.len() == niv {
+        return Ok(());
+    }
+    if affixs.len() > niv {
+        affixs.clear();
+    }
+    while affixs.len() < niv {
+        let nouveau = tirer_affixe(&affixs);
+        affixs.push(nouveau);
+    }
+    // Sans effet si la liste a changé entre-temps.
+    sqlx::query("UPDATE character_stats SET affixs = ? WHERE account_id = ? AND affixs = ?")
+        .bind(json!(affixs).to_string())
+        .bind(account_id)
+        .bind(avant)
+        .execute(pool)
+        .await?;
+    Ok(())
+}
+
+/// Mana d'une minute (affixe « Mana »). Vrai si du mana a été rendu.
+pub async fn regenerer_mana(pool: &SqlitePool, account_id: i64) -> Result<bool, sqlx::Error> {
+    let r = sqlx::query(
+        "UPDATE character_stats SET mp = MIN(mp_max_ref, mp + MIN(?1, \
+             (SELECT COUNT(*) FROM json_each(affixs) WHERE value = ?2))) \
+         WHERE account_id = ?3 AND hp > 0 AND mp < mp_max_ref \
+           AND EXISTS (SELECT 1 FROM json_each(affixs) WHERE value = ?2)",
+    )
+    .bind(RANG_MAX_AFFIXE)
+    .bind(AFFIXE_MANA)
+    .bind(account_id)
+    .execute(pool)
+    .await?;
+    Ok(r.rows_affected() > 0)
+}
+
+/// Aucune catégorie de dégâts ne descend sous cette valeur.
+pub const DEGATS_MIN: i64 = 1;
+pub const DEGATS_PAR_NIVEAU: i64 = 1;
 
 /// Nombre d'exemplaires de `nom` dans la liste d'affixes (JSON).
 pub fn compter_affixe(affixs_json: &str, nom: &str) -> i64 {
@@ -116,9 +213,22 @@ pub async fn snapshot(pool: &SqlitePool, account_id: i64) -> Result<Value, sqlx:
     .execute(pool)
     .await?;
 
+    // L'affixe « Vitesse » n'existe plus : retiré des personnages qui l'ont reçu.
+    sqlx::query(
+        "UPDATE character_stats \
+         SET affixs = (SELECT json_group_array(value) FROM json_each(affixs) WHERE value <> 'Vitesse') \
+         WHERE account_id = ? \
+           AND EXISTS (SELECT 1 FROM json_each(affixs) WHERE value = 'Vitesse')",
+    )
+    .bind(account_id)
+    .execute(pool)
+    .await?;
+
     if COMPTES_AUTORISES.contains(&account_id) {
-        sqlx::query("UPDATE character_stats SET affixs = ? WHERE account_id = ? AND affixs = '[]'")
-            .bind(json!([AFFIXE_MASSACRE]).to_string())
+        completer_affixes(pool, account_id).await?;
+    } else {
+        // Réservés aux comptes 1 et 2 : retirés aux autres.
+        sqlx::query("UPDATE character_stats SET affixs = '[]' WHERE account_id = ? AND affixs <> '[]'")
             .bind(account_id)
             .execute(pool)
             .await?;
@@ -202,23 +312,27 @@ pub async fn snapshot(pool: &SqlitePool, account_id: i64) -> Result<Value, sqlx:
         "portee": r.get::<i64, _>("portee") as f64 + bonus("portee"),
         "precision": r.get::<i64, _>("precision_base") as f64 + sag / 2.0 + bonus("precision"),
         "taux_critique": r.get::<f64, _>("taux_critique"),
-        "critique": r.get::<f64, _>("critique"),
+        // 1 au niveau 1, puis +1 par niveau.
+        "critique": r.get::<i64, _>("niv") as f64 + r.get::<f64, _>("critique"),
         "foudre": r.get::<i64, _>("res_foudre"),
         "poison": r.get::<i64, _>("res_poison"),
         "feu": r.get::<i64, _>("res_feu"),
         "glace": r.get::<i64, _>("res_glace"),
         "affixs": affixs,
+        "competences": [COMPETENCE_BOULE_DE_FEU],
         "equipement": portes,
     });
 
     // Degats par categorie : bonus des kills + armes equipees. Ils sont
     // separes des jets d'attaque (att_*) ci-dessus. (Deuxieme bloc : un seul
     // json! aurait trop de cles pour la limite de recursion de la macro.)
+    // +1 de dégâts dans chaque catégorie par niveau au-dessus du premier.
+    let bonus_niveau = (r.get::<i64, _>("niv") - 1).max(0) * DEGATS_PAR_NIVEAU;
     let degats = json!({
-        "degats_contact": r.get::<i64, _>("bonus_degats_contact") + apports.degats_contact,
-        "degats_distance": r.get::<i64, _>("bonus_degats_distance") + apports.degats_distance,
-        "degats_feu": r.get::<i64, _>("bonus_degats_feu") + apports.degats_feu,
-        "degats_magique": r.get::<i64, _>("bonus_degats_magique") + apports.degats_magique,
+        "degats_contact": (r.get::<i64, _>("bonus_degats_contact") + apports.degats_contact).max(DEGATS_MIN) + bonus_niveau,
+        "degats_distance": (r.get::<i64, _>("bonus_degats_distance") + apports.degats_distance).max(DEGATS_MIN) + bonus_niveau,
+        "degats_feu": (r.get::<i64, _>("bonus_degats_feu") + apports.degats_feu).max(DEGATS_MIN) + bonus_niveau,
+        "degats_magique": (r.get::<i64, _>("bonus_degats_magique") + apports.degats_magique).max(DEGATS_MIN) + bonus_niveau,
     });
 
     if let (Some(cible), Some(ajout)) = (stats.as_object_mut(), degats.as_object()) {
@@ -257,12 +371,13 @@ pub async fn add_xp(
         gains += 1;
     }
 
-    // Un exemplaire de l'affixe par niveau gagne, pour les comptes autorises.
+    // Un affixe tiré au sort par niveau gagne, pour les comptes autorises.
     let affixes_gagnes = if COMPTES_AUTORISES.contains(&account_id) { gains } else { 0 };
     let mut affixs: Vec<String> =
         serde_json::from_str(&r.get::<String, _>("affixs")).unwrap_or_default();
     for _ in 0..affixes_gagnes {
-        affixs.push(AFFIXE_MASSACRE.to_string());
+        let nouveau = tirer_affixe(&affixs);
+        affixs.push(nouveau);
     }
 
     sqlx::query(
@@ -270,6 +385,9 @@ pub async fn add_xp(
         UPDATE character_stats SET
             niv = ?, xp = ?,
             points_competence = points_competence + ?,
+            -- +1 dans chaque caractéristique par niveau gagné
+            stat_for = stat_for + ?, stat_dex = stat_dex + ?, stat_con = stat_con + ?,
+            stat_int = stat_int + ?, stat_sag = stat_sag + ?, stat_cha = stat_cha + ?,
             hp = MIN(?, hp + ? * 0.20 * ?),
             mp = MIN(?, mp + ? * 0.20 * ?),
             bouff = MIN(20, bouff + ? * 0.20 * 20),
@@ -280,6 +398,7 @@ pub async fn add_xp(
     )
     .bind(niv).bind(xp)
     .bind(gains) // 1 point de competence par niveau (a ajuster)
+    .bind(gains).bind(gains).bind(gains).bind(gains).bind(gains).bind(gains)
     .bind(hp_max).bind(gains as f64).bind(hp_max)
     .bind(mp_max).bind(gains as f64).bind(mp_max)
     .bind(gains as f64)
@@ -305,6 +424,17 @@ pub async fn enregistrer_kill(pool: &SqlitePool, account_id: i64) -> Result<i64,
             .await?;
 
     let exemplaires = affixs.map_or(0, |a| compter_affixe(&a, AFFIXE_MASSACRE));
+
+    sqlx::query(
+        "UPDATE character_stats SET portee = portee + MIN(?1, \
+             (SELECT COUNT(*) FROM json_each(affixs) WHERE value = ?2)) \
+         WHERE account_id = ?3",
+    )
+    .bind(RANG_MAX_AFFIXE)
+    .bind(AFFIXE_PORTEE)
+    .bind(account_id)
+    .execute(pool)
+    .await?;
 
     if exemplaires > 0 {
         sqlx::query(
@@ -341,11 +471,10 @@ pub async fn appliquer_degats(
     .await
 }
 
-/// Un personnage a 0 PV est remis a 50 % de sa vie maximale. Retourne vrai s'il
-/// a ete releve.
+/// Un personnage a 0 PV retrouve tous ses PV. Retourne vrai s'il a ete releve.
 pub async fn relever_si_ko(pool: &SqlitePool, account_id: i64) -> Result<bool, sqlx::Error> {
     let resultat = sqlx::query(
-        "UPDATE character_stats SET hp = MAX(1, hp_max_ref * 0.5) WHERE account_id = ? AND hp <= 0",
+        "UPDATE character_stats SET hp = hp_max_ref WHERE account_id = ? AND hp <= 0",
     )
     .bind(account_id)
     .execute(pool)

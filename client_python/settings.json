@@ -1,7 +1,10 @@
 {
-  "last_bg": "background3.jpg",
+  "last_bg": "background1.jpg",
   "bg_seen": [
-    "background3.jpg"
+    "background3.jpg",
+    "background.jpg",
+    "background2.jpg",
+    "background1.jpg"
   ],
   "lang": "fr"
 }

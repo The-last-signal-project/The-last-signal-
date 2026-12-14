@@ -29,9 +29,9 @@ use crate::world::treasure_zone::{ENCLOSURE, WORLD_HEIGHT, WORLD_WIDTH};
 // RÉGLAGES
 // ============================================================
 
-/// Temps de recharge entre deux attaques d'un joueur (3 secondes, toutes
+/// Temps de recharge entre deux attaques d'un joueur (0,5 seconde, toutes
 /// armes et mains nues comprises).
-pub const COOLDOWN_ATTAQUE_MS: u64 = 3_000;
+pub const COOLDOWN_ATTAQUE_MS: u64 = 500;
 
 /// Valeur de `arme` dans la requête d'attaque pour frapper sans arme.
 pub const MAINS_NUES: &str = "mains_nues";
@@ -50,6 +50,23 @@ pub const CHARGE_MIN_MS: u64 = 600;
 
 /// Rayon (pixels) autour du curseur dans lequel les monstres sont visés.
 pub const RAYON_CURSEUR: f64 = 40.0;
+
+/// Boule de feu niveau 1.
+pub const BOULE_DEGATS_BASE: i64 = 10;
+pub const BOULE_RAYON: f64 = 50.0;
+pub const BOULE_COUT_MANA: f64 = 5.0;
+
+/// Rayon de l'explosion : +50 % par rang de l'affixe « Feu ».
+pub fn rayon_boule(rang_feu: i64) -> f64 {
+    BOULE_RAYON * (1.0 + 0.5 * rang_feu as f64)
+}
+
+/// Dégâts à `distance` de l'épicentre : avec « Feu », +50 % par rang au centre,
+/// bonus qui diminue linéairement jusqu'à 0 au bord.
+pub fn degats_boule(base: i64, distance: f64, rang_feu: i64) -> i64 {
+    let proximite = (1.0 - distance / rayon_boule(rang_feu)).clamp(0.0, 1.0);
+    (base as f64 * (1.0 + 0.5 * rang_feu as f64 * proximite)).round() as i64
+}
 
 pub const TAILLE_MONSTRE: f64 = 30.0;
 pub const TAILLE_JOUEUR: f64 = 30.0;
@@ -292,10 +309,9 @@ pub fn est_critique(d100: i64, taux_critique: f64) -> bool {
     d100 as f64 >= 101.0 - taux_critique
 }
 
-/// Dégâts d'un coup critique : les dégâts de l'arme + la stat « critique »
-/// du personnage (0 tant que rien ne l'augmente).
+/// Dégâts d'un coup critique : (dégâts normaux + stat « critique ») x 2.
 pub fn degats_critique(degats: i64, critique: f64) -> i64 {
-    degats + critique.round().max(0.0) as i64
+    (degats + critique.round().max(0.0) as i64) * 2
 }
 
 /// XP donnée par un monstre au joueur qui le tue.
@@ -509,8 +525,8 @@ mod tests {
 
     #[test]
     fn les_reglages_de_recharge_et_d_apparition() {
-        // Recharge des attaques : 3 secondes.
-        assert_eq!(COOLDOWN_ATTAQUE_MS, 3_000);
+        // Recharge des attaques : 0,5 seconde.
+        assert_eq!(COOLDOWN_ATTAQUE_MS, 500);
         // Hordes plus espacées (30 s au lieu de 10 s), délai après un kill, plafond par joueur.
         assert_eq!(INTERVALLE_HORDE_MS, 30_000);
         assert_eq!(DELAI_REAPPARITION_MS, 15_000);
@@ -579,13 +595,13 @@ mod tests {
 
     #[test]
     fn un_critique_ajoute_la_stat_critique_aux_degats() {
-        assert_eq!(degats_critique(10, 5.0), 15);
-        assert_eq!(degats_critique(3, 2.0), 5);
-        assert_eq!(degats_critique(0, 5.0), 5);
+        assert_eq!(degats_critique(10, 5.0), 30);
+        assert_eq!(degats_critique(3, 2.0), 10);
+        assert_eq!(degats_critique(0, 5.0), 10);
         // Stat critique à 0 (valeur de départ) : le coup critique ne change rien.
-        assert_eq!(degats_critique(10, 0.0), 10);
+        assert_eq!(degats_critique(10, 0.0), 20);
         // Jamais de malus.
-        assert_eq!(degats_critique(10, -3.0), 10);
+        assert_eq!(degats_critique(10, -3.0), 20);
     }
 
     #[test]
@@ -743,5 +759,22 @@ mod tests {
             (x, y) = avancer(x, y, (5000.0, 5000.0), 0.1);
         }
         assert!(x <= f64::from(WORLD_WIDTH) - TAILLE_MONSTRE && y <= f64::from(WORLD_HEIGHT) - TAILLE_MONSTRE);
+    }
+}
+
+#[cfg(test)]
+mod tests_boule_de_feu {
+    use super::*;
+
+    #[test]
+    fn le_bonus_feu_diminue_avec_la_distance() {
+        assert_eq!(rayon_boule(0), 50.0);
+        assert_eq!(rayon_boule(1), 75.0);
+        assert_eq!(rayon_boule(2), 100.0);
+        assert_eq!(degats_boule(10, 0.0, 0), 10);
+        assert_eq!(degats_boule(10, 0.0, 1), 15);
+        assert_eq!(degats_boule(10, 37.5, 1), 13);
+        assert_eq!(degats_boule(10, 75.0, 1), 10);
+        assert_eq!(degats_boule(10, 0.0, 2), 20);
     }
 }

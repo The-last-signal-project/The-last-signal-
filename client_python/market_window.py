@@ -216,6 +216,9 @@ def _table(colonnes: list[str]) -> QTableWidget:
 # FENÊTRE
 # =================================================================
 
+from .finance_tabs import BanqueOnglet, BourseOnglet
+
+
 class MarketDialog(QDialog):
     """Fenêtre du marché : onglets Acheter et Vendre."""
 
@@ -296,6 +299,10 @@ class MarketDialog(QDialog):
 
         self.onglets.addTab(self._construire_acheter(), "Acheter")
         self.onglets.addTab(self._construire_vendre(), "Vendre")
+        self.banque = BanqueOnglet(self.send)
+        self.bourse = BourseOnglet(self.send)
+        self.onglets.addTab(self.banque, "Banque")
+        self.onglets.addTab(self.bourse, "Wall Street")
         self.onglets.currentChanged.connect(self._onglet_change)
 
         racine.addWidget(self.onglets)
@@ -533,6 +540,13 @@ class MarketDialog(QDialog):
 
         action = data.get("action", "")
 
+        if action.startswith(("bank_", "bourse_")):
+            if data.get("balance") is not None:
+                self.lbl_argent.setText(f"Argent : {format_nombre(data['balance'])}")
+            onglet = self.banque if action.startswith("bank_") else self.bourse
+            onglet.recevoir(data)
+            return
+
         self._en_attente.discard(action)
 
         if not self._en_attente:
@@ -746,6 +760,10 @@ class MarketDialog(QDialog):
 
         if index == 1:
             self._demander_vente()
+
+        page = self.onglets.widget(index)
+        if page in (self.banque, self.bourse):
+            page.actualiser()
 
     def _demander_vente(self) -> None:
         """Recharge l'inventaire vendable et les ventes en cours."""

@@ -151,7 +151,7 @@ impl EtatCombat {
         }
     }
 
-    /// Démarre les 3 secondes de recharge du joueur.
+    /// Démarre la recharge (0,5 s) du joueur.
     pub fn demarrer_cooldown(&mut self, joueur: Uuid, maintenant_ms: u64) {
         self.cooldowns.insert(joueur, maintenant_ms + COOLDOWN_ATTAQUE_MS);
     }
@@ -259,16 +259,16 @@ mod tests {
     }
 
     #[test]
-    fn la_recharge_dure_trois_secondes_par_joueur() {
+    fn la_recharge_dure_une_demi_seconde_par_joueur() {
         let mut etat = EtatCombat::new();
         let (a, b) = (Uuid::new_v4(), Uuid::new_v4());
 
         assert!(etat.verifier_cooldown(a, 0).is_ok());
 
         etat.demarrer_cooldown(a, 1_000);
-        assert_eq!(etat.verifier_cooldown(a, 1_000), Err(3_000));
-        assert_eq!(etat.verifier_cooldown(a, 3_500), Err(500));
-        assert!(etat.verifier_cooldown(a, 4_000).is_ok());
+        assert_eq!(etat.verifier_cooldown(a, 1_000), Err(500));
+        assert_eq!(etat.verifier_cooldown(a, 1_200), Err(300));
+        assert!(etat.verifier_cooldown(a, 1_500).is_ok());
 
         // Chaque joueur a sa propre recharge.
         assert!(etat.verifier_cooldown(b, 1_000).is_ok());

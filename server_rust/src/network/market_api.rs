@@ -65,6 +65,11 @@ pub async fn traiter(
     account_id: i64,
     payload: &[u8],
 ) -> Vec<u8> {
+    // Banque et Wall Street partagent les paquets du marché.
+    if let Some(reponse) = crate::network::finance_api::traiter(&pool, account_id, payload).await {
+        return serde_json::to_vec(&reponse).unwrap_or_default();
+    }
+
     let reponse = match serde_json::from_slice::<Requete>(payload) {
         Ok(requete) => executer(pool, account_id, requete).await,
         Err(e) => {

@@ -12,8 +12,7 @@
 //! Un coup de monstre : 1d20 + attaque contre la DEF du joueur ; s'il est
 //! supérieur ou égal, le joueur perd `niveau`d4 PV. Un 20 naturel touche
 //! toujours et double les dégâts. Chaque coup reçu use UNE pièce d'armure.
-//! À 0 PV, le joueur est relevé avec la moitié de sa vie maximale, à une
-//! nouvelle position.
+//! À 0 PV, le joueur est mort jusqu'à ce qu'il demande à ressusciter.
 
 use std::time::Duration;
 
@@ -152,7 +151,7 @@ pub struct IssueCoup {
     pub critique: bool,
     /// Vie restante du joueur.
     pub hp: f64,
-    /// Le joueur est tombé à 0 PV (il a été relevé).
+    /// Le joueur est tombé à 0 PV.
     pub ko: bool,
     /// Pièce d'armure usée par ce coup (une seule), s'il y en avait une.
     pub usure: Option<Usure>,
@@ -191,7 +190,7 @@ pub async fn appliquer_coup(
     let degats = regles::degats_coup_monstre(degats, d20);
 
     let hp = character_stats::appliquer_degats(pool, account_id, degats as f64).await?;
-    let ko = hp <= 0.0 && character_stats::relever_si_ko(pool, account_id).await?;
+    let ko = hp <= 0.0;
 
     // Une seule perte de durabilité par événement de dégâts. Un échec ici ne
     // doit pas annuler le coup déjà subi.
@@ -210,6 +209,11 @@ async fn resoudre_coup(world: &World, pool: &SqlitePool, coup: CoupMonstre) {
     let Some(account_id) = world.compte_de(coup.joueur).await else {
         return;
     };
+
+    // Tué par un autre monstre pendant ce même tick.
+    if est_mort(pool, account_id).await {
+        return;
+    }
 
     // Jets tirés avant tout `await` (le générateur n'est pas `Send`).
     let (d20, degats) = {
@@ -248,27 +252,26 @@ async fn resoudre_coup(world: &World, pool: &SqlitePool, coup: CoupMonstre) {
     );
 
     if issue.ko {
-        // Relevé à la moitié de sa vie, à une nouvelle position.
-        let position = {
-            let mut rng = rand::rng();
-            Position::new(rng.random_range(0..100), rng.random_range(0..100), 0)
-        };
-
-        world.set_position(coup.joueur, position).await;
-        world.broadcast_player_state(coup.joueur, position);
-
         diffuser(
             world,
             PacketType::CombatEvent,
-            &json!({
-                "type": "joueur_ko",
-                "session": coup.joueur.to_string(),
-                "x": position.x,
-                "y": position.y,
-            }),
+            &json!({ "type": "joueur_ko", "session": coup.joueur.to_string() }),
         );
     }
 }
+
+async fn est_mort(pool: &SqlitePool, account_id: i64) -> bool {
+    matches!(
+        sqlx::query_scalar::<_, f64>("SELECT hp FROM character_stats WHERE account_id = ?")
+            .bind(account_id)
+            .fetch_optional(pool)
+            .await,
+        Ok(Some(hp)) if hp <= 0.0
+    )
+}
+
+/// Toutes les minutes : soin de l'affixe « Soin ».
+const TICKS_PAR_SOIN: u64 = 60_000 / TICK_MS;
 
 // ============================================================
 // LA TÂCHE
@@ -322,6 +325,38 @@ async fn un_tick(world: &World, pool: &SqlitePool, numero_tick: u64) {
             })
             .collect()
     };
+
+    // Les morts ne sont ni visés ni soignés.
+    let mut vivants = Vec::new();
+    for (session, position) in joueurs {
+        if let Some(account_id) = world.compte_de(session).await {
+            if est_mort(pool, account_id).await {
+                continue;
+            }
+            if numero_tick % TICKS_PAR_SOIN == 0 {
+                match character_stats::soigner(pool, account_id).await {
+                    Ok(true) => diffuser(
+                        world,
+                        PacketType::CombatEvent,
+                        &json!({ "type": "soin", "session": session.to_string() }),
+                    ),
+                    Ok(false) => {}
+                    Err(e) => error!("COMBAT: soin impossible : {}", e),
+                }
+                match character_stats::regenerer_mana(pool, account_id).await {
+                    Ok(true) => diffuser(
+                        world,
+                        PacketType::CombatEvent,
+                        &json!({ "type": "mana", "session": session.to_string() }),
+                    ),
+                    Ok(false) => {}
+                    Err(e) => error!("COMBAT: mana impossible : {}", e),
+                }
+            }
+        }
+        vivants.push((session, position));
+    }
+    let joueurs = vivants;
 
     // Les niveaux des joueurs ne sont lus en base que si une horde est attendue.
     let horde_attendue = {
@@ -787,18 +822,44 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn a_zero_pv_le_joueur_est_releve_a_la_moitie_de_sa_vie() {
+    async fn a_zero_pv_le_joueur_est_mort_puis_ressuscite_et_se_soigne() {
         let (pool, compte) = base_prete().await;
+        character_stats::snapshot(&pool, compte).await.unwrap();
+        sqlx::query("UPDATE character_stats SET affixs = '[\"Soin\"]' WHERE account_id = ?")
+            .bind(compte).execute(&pool).await.unwrap();
 
         let issue = appliquer_coup(&pool, compte, 99, 1, 500).await.unwrap();
         assert!(issue.touche && issue.ko && issue.hp == 0.0);
 
+        // Mort : il le reste jusqu'à la résurrection (tous ses PV : 22).
         let stats = character_stats::snapshot(&pool, compte).await.unwrap();
-        assert_eq!(stats["hp"].as_f64().unwrap(), 11.0); // 50 % de 22
+        assert_eq!(stats["hp"].as_f64().unwrap(), 0.0);
+        assert!(!character_stats::soigner(&pool, compte).await.unwrap());
+        assert!(character_stats::relever_si_ko(&pool, compte).await.unwrap());
+        // Affixe Mana : +1 par minute.
+        sqlx::query("UPDATE character_stats SET mp = 1, affixs = '[\"Mana\"]' WHERE account_id = ?")
+            .bind(compte).execute(&pool).await.unwrap();
+        assert!(character_stats::regenerer_mana(&pool, compte).await.unwrap());
+        let mp: f64 = sqlx::query_scalar("SELECT mp FROM character_stats WHERE account_id = ?")
+            .bind(compte).fetch_one(&pool).await.unwrap();
+        assert_eq!(mp, 2.0);
+        sqlx::query("UPDATE character_stats SET affixs = '[\"Soin\"]' WHERE account_id = ?")
+            .bind(compte).execute(&pool).await.unwrap();
+        let stats = character_stats::snapshot(&pool, compte).await.unwrap();
+        assert_eq!(stats["hp"].as_f64().unwrap(), 22.0);
+        // Affixe Soin : +1 PV sur un personnage blessé.
+        sqlx::query("UPDATE character_stats SET hp = 11 WHERE account_id = ?")
+            .bind(compte)
+            .execute(&pool)
+            .await
+            .unwrap();
+        assert!(character_stats::soigner(&pool, compte).await.unwrap());
+        let stats = character_stats::snapshot(&pool, compte).await.unwrap();
+        assert_eq!(stats["hp"].as_f64().unwrap(), 12.0);
 
         // Un coup qui ne tue pas ne relève personne.
         let issue = appliquer_coup(&pool, compte, 99, 1, 2).await.unwrap();
-        assert!(issue.touche && !issue.ko && issue.hp == 9.0);
+        assert!(issue.touche && !issue.ko && issue.hp == 10.0);
     }
 }
 

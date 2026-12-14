@@ -893,9 +893,52 @@ sous_loot.insert(
 sous_loot.insert(
     "armure".to_string(),
     HashMap::from([
+        ("casques".to_string(), 50.0),
+        ("plastron".to_string(), 50.0),
+        ("jambières".to_string(), 50.0),
+        ("bottes".to_string(), 50.0),
+        
+        
+        
+        
+    ]),
+);
+sous_loot.insert(
+    "casques".to_string(),
+    HashMap::from([
         ("casque de bois".to_string(), 50.0),
         ("casque de pierre".to_string(), 50.0),
         ("casque de fer".to_string(), 50.0),
+        
+        
+    ]),
+);
+sous_loot.insert(
+    "jambières".to_string(),
+    HashMap::from([
+        ("jambières de bois".to_string(), 50.0),
+        ("jambières de pierre".to_string(), 50.0),
+        ("jambières de fer".to_string(), 50.0),
+        
+        
+    ]),
+);
+sous_loot.insert(
+    "bottes".to_string(),
+    HashMap::from([
+        ("bottes de bois".to_string(), 50.0),
+        ("bottes de pierre".to_string(), 50.0),
+        ("bottes de fer".to_string(), 50.0),
+        
+        
+    ]),
+);
+sous_loot.insert(
+    "plastron".to_string(),
+    HashMap::from([
+        ("plastron de bois".to_string(), 50.0),
+        ("plastron de pierre".to_string(), 50.0),
+        ("plastron de fer".to_string(), 50.0),
         
         
     ]),

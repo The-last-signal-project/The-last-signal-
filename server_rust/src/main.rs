@@ -23,6 +23,7 @@ const NOMBRE_CONFIGURATIONS: u32 = 14 * 2 * 2; // niveaux × admin × militaire
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let _guard = ServerLogger::init();
+    println!("VERSION 3 : 1 affixe au niveau 1 ; par niveau +1 affixe et +1 FOR DEX CON INT SAG CHA ; dégâts minimum 1, +1 par niveau, critique = (dégâts + crit) x2, banque et Wall Street");
 
     let database_url = std::env::var("DATABASE_URL")?;
     let database_path = std::env::var("DATABASE_PATH")?;
