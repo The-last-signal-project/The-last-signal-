@@ -1,6 +1,6 @@
 Documentation Quality Report
 
-**Date :** 2026-12-13 17:47:43
+**Date :** 2026-12-14 05:17:00
 
 # 64/100
 
@@ -29967,13 +29967,13 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** server_rust/vendor/autocfg/README.md:104 titre dupliqué (déjà présent dans server_rust/vendor/byteorder/README.md:59).
+- **Message :** server_rust/vendor/autocfg/README.md:108 titre dupliqué (déjà présent dans server_rust/vendor/byteorder/README.md:59).
 
 - **module :** titles
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** server_rust/vendor/autocfg/README.md:112 titre dupliqué (déjà présent dans server_rust/vendor/cc/README.md:14).
+- **Message :** server_rust/vendor/autocfg/README.md:116 titre dupliqué (déjà présent dans server_rust/vendor/cc/README.md:14).
 
 - **module :** titles
 

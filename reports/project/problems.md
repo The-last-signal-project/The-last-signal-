@@ -1,6 +1,6 @@
 # Documentation Problems
 
-Generated: 2026-12-13 17:47:44
+Generated: 2026-12-14 05:17:01
 
 ## Summary
 
@@ -24809,12 +24809,12 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/autocfg/README.md:104 titre dupliqué (déjà présent dans server_rust/vendor/byteorder/README.md:59).
+- **Message :** server_rust/vendor/autocfg/README.md:108 titre dupliqué (déjà présent dans server_rust/vendor/byteorder/README.md:59).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/autocfg/README.md:112 titre dupliqué (déjà présent dans server_rust/vendor/cc/README.md:14).
+- **Message :** server_rust/vendor/autocfg/README.md:116 titre dupliqué (déjà présent dans server_rust/vendor/cc/README.md:14).
 
 ---
 
