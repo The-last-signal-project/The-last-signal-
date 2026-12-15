@@ -11,9 +11,9 @@
 
 [package]
 edition = "2018"
-rust-version = "1.65.0"
+rust-version = "1.71.0"
 name = "tracing"
-version = "0.1.44"
+version = "0.1.45"
 authors = [
     "Eliza Weisman <eliza@buoyant.io>",
     "Tokio Contributors <team@tokio.rs>",
@@ -221,7 +221,7 @@ optional = true
 version = "0.2.9"
 
 [dependencies.tracing-attributes]
-version = "0.1.31"
+version = "0.1.32"
 optional = true
 
 [dependencies.tracing-core]
