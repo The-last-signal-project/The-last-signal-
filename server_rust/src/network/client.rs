@@ -9,6 +9,7 @@ use sqlx::SqlitePool;
 use uuid::Uuid;
 use crate::auth::user_manager::UserManager;
 use crate::auth::session_manager::SessionManager;
+use crate::database::database_manager::DatabaseManager;
 use log::{
     debug,
     error,
@@ -735,22 +736,61 @@ async fn mark_disconnected(&self) {
         self.spawned
     }
 
-    /// Fait entrer le joueur dans le monde : position de départ aléatoire, puis
-    /// diffusion de son état à tous (lui compris). Sans effet s'il a déjà spawné.
+    async fn load_spawn_position(&self) -> Position {
+        if let Some(account_id) = self.account_id() {
+            match DatabaseManager::from_pool(self.pool.clone())
+                .load_player_position(account_id)
+                .await
+            {
+                Ok(Some((x, y, z))) => return Position::new(x, y, z),
+                Ok(None) => {}
+                Err(e) => {
+                    error!(
+                        "Impossible de charger la position du compte [{}] : {}",
+                        account_id, e
+                    );
+                }
+            }
+        }
+
+        let mut rng = rand::rng();
+        Position::new(rng.random_range(0..100), rng.random_range(0..100), 0)
+    }
+
+    async fn save_current_position(&self) {
+        let Some(account_id) = self
+            .world
+            .compte_de(self.session_id)
+            .await
+            .or_else(|| self.account_id())
+        else {
+            return;
+        };
+
+        let Some(position) = self.world.get_position(self.session_id).await else {
+            return;
+        };
+
+        if let Err(e) = DatabaseManager::from_pool(self.pool.clone())
+            .save_player_position(account_id, position.x, position.y, position.z)
+            .await
+        {
+            error!(
+                "Impossible de sauvegarder la position du compte [{}] : {}",
+                account_id, e
+            );
+        }
+    }
+
+    /// Fait entrer le joueur dans le monde : restaure sa dernière position
+    /// sauvegardée (ou choisit une position de départ aléatoire), puis diffuse
+    /// son état à tous (lui compris). Sans effet s'il a déjà spawné.
     pub async fn spawn(&mut self) -> bool {
         if self.spawned {
             return false;
         }
 
-        let spawn_position = {
-            let mut rng = rand::rng();
-
-            Position::new(
-                rng.random_range(0..100),
-                rng.random_range(0..100),
-                0,
-            )
-        };
+        let spawn_position = self.load_spawn_position().await;
 
         self.world
             .set_position(self.session_id, spawn_position)
@@ -777,8 +817,10 @@ async fn mark_disconnected(&self) {
 
     async fn cleanup_session(&mut self) {
         if self.spawned {
+            self.save_current_position().await;
             self.world.remove_player(self.session_id).await;
             self.world.broadcast_player_remove(self.session_id);
+            self.spawned = false;
         }
 
         self.mark_disconnected().await;

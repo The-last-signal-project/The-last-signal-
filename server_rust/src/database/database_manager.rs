@@ -94,8 +94,56 @@ impl DatabaseManager {
         Ok(pool)
     }
 
+    /// Construit un gestionnaire à partir d'un pool SQLite existant.
+    pub fn from_pool(pool: SqlitePool) -> Self {
+        Self { pool }
+    }
+
     pub fn pool(&self) -> &SqlitePool {
         &self.pool
+    }
+
+    /// Enregistre ou met à jour la dernière position connue d'un compte.
+    pub async fn save_player_position(
+        &self,
+        account_id: i64,
+        x: i32,
+        y: i32,
+        z: i32,
+    ) -> Result<(), sqlx::Error> {
+        sqlx::query(
+            r#"
+            INSERT INTO player_positions (account_id, x, y, z, updated_at)
+            VALUES (?1, ?2, ?3, ?4, CURRENT_TIMESTAMP)
+            ON CONFLICT(account_id) DO UPDATE SET
+                x = excluded.x,
+                y = excluded.y,
+                z = excluded.z,
+                updated_at = excluded.updated_at
+            "#,
+        )
+        .bind(account_id)
+        .bind(x)
+        .bind(y)
+        .bind(z)
+        .execute(&self.pool)
+        .await?;
+
+        Ok(())
+    }
+
+    /// Charge la position enregistrée d'un compte, ou `None` si aucune
+    /// sauvegarde n'existe encore.
+    pub async fn load_player_position(
+        &self,
+        account_id: i64,
+    ) -> Result<Option<(i32, i32, i32)>, sqlx::Error> {
+        sqlx::query_as::<_, (i32, i32, i32)>(
+            "SELECT x, y, z FROM player_positions WHERE account_id = ?1",
+        )
+        .bind(account_id)
+        .fetch_optional(&self.pool)
+        .await
     }
 
     pub async fn ping(&self) -> Result<(), sqlx::Error> {
