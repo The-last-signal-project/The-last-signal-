@@ -4,7 +4,7 @@
 
 ## 🌐 **Idiomas de la documentación**
 
-🇫🇷 [**Français**]➡️[Version Francaise](../README.md)
+🇫🇷 **[Français]➡️[Version Francaise](../README.md)**<br>
 🇬🇧 **[English]— ➡️[Version Anglaise](../docs_ENG/README_ENG.md)**<br>
 🇪🇸 **Español** Actualmente está consultando la versión en español
 🇯🇵 **日本語** — Próximamente
