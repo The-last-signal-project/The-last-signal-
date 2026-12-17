@@ -1,4 +1,4 @@
--- 0024_create_player_positions.sql
+-- 0025_create_player_positions.sql
 -- Dernière position connue de chaque personnage (une ligne par compte).
 
 CREATE TABLE IF NOT EXISTS player_positions (
