@@ -2,7 +2,6 @@
 //! Actions `bank_*` et `bourse_*` ; le compte est celui de la connexion.
 
 use log::error;
-use rand::RngExt;
 use serde_json::{Value, json};
 use sqlx::{Row, SqlitePool};
 
@@ -10,13 +9,6 @@ use crate::auth::session_manager::is_admin_role;
 use crate::gameplay::bank_manager::BankManager;
 use crate::gameplay::wallet_manager::WalletManager;
 
-/// Le cours change une fois par période.
-const PERIODE_COURS_SECS: i64 = 60;
-/// Variation maximale par période, en pour cent.
-const VARIATION_MAX: i64 = 5;
-const COURS_MIN: i64 = 10;
-const COURS_MAX: i64 = 10_000;
-const QUANTITE_MAX: i64 = 1_000_000;
 
 fn erreur(message: &str) -> sqlx::Error {
     sqlx::Error::Protocol(message.into())
@@ -64,7 +56,7 @@ async fn executer(
     };
 
     let message = match action {
-        "bank_info" | "bourse_info" => String::new(),
+        "bank_info" => String::new(),
         "bank_borrow" => {
             let role: Option<String> = sqlx::query_scalar(
                 "SELECT r.role_name FROM accounts a JOIN roles r ON r.role_id = a.role_id \
@@ -93,11 +85,9 @@ async fn executer(
             let (verse, _) = banque.retirer_investissement(account_id, id).await?;
             format!("{verse} retiré(s)")
         }
-        "bourse_buy" | "bourse_sell" => {
-            let titre = requete["titre"].as_str().ok_or_else(|| erreur("Titre invalide"))?;
-            let quantite = entier("quantite")?;
-            actualiser_cours(pool).await?;
-            echanger(pool, account_id, titre, quantite, action == "bourse_buy").await?
+        a if a.starts_with("bourse_") => {
+            crate::network::bourse::actualiser(pool).await?;
+            crate::network::bourse::agir(pool, account_id, a, requete).await?
         }
         _ => return Err(erreur("Action inconnue")),
     };
@@ -108,10 +98,41 @@ async fn executer(
             Some(id) => banque.valeur_investissement(id).await?.to_string(),
             None => "0".to_string(),
         };
-        json!({ "dette": banque.dette_totale(account_id).await?.to_string(), "investi": investi })
+        // Prêts et investissement déjà existants du compte (y compris ceux créés
+        // ailleurs, par exemple par le débordement du portefeuille).
+        let prets: Vec<Value> = sqlx::query(
+            "SELECT id, principal, rate_percent, amount_due FROM loans WHERE account_id = ? ORDER BY id",
+        )
+        .bind(account_id)
+        .fetch_all(pool)
+        .await?
+        .iter()
+        .map(|l| json!({
+            "id": l.get::<i64, _>("id"),
+            "emprunte": l.get::<i64, _>("principal"),
+            "taux": l.get::<i64, _>("rate_percent"),
+            "reste": l.get::<String, _>("amount_due"),
+        }))
+        .collect();
+        let placement = sqlx::query(
+            "SELECT principal, created_at FROM investments WHERE account_id = ? AND closed_at IS NULL",
+        )
+        .bind(account_id)
+        .fetch_optional(pool)
+        .await?
+        .map(|l| json!({
+            "capital": l.get::<String, _>("principal"),
+            "depuis": l.get::<i64, _>("created_at"),
+        }));
+        json!({
+            "dette": banque.dette_totale(account_id).await?.to_string(),
+            "investi": investi,
+            "prets": prets,
+            "placement": placement,
+        })
     } else {
-        actualiser_cours(pool).await?;
-        json!({ "titres": cotations(pool, account_id).await? })
+        crate::network::bourse::actualiser(pool).await?;
+        crate::network::bourse::vue(pool, account_id).await?
     };
     reponse["balance"] = json!(balance);
     reponse["message"] = json!(message);
@@ -123,122 +144,6 @@ async fn investissement_ouvert(pool: &SqlitePool, account_id: i64) -> Result<Opt
         .bind(account_id)
         .fetch_optional(pool)
         .await
-}
-
-/// Applique les variations des périodes écoulées (au plus 100 d'un coup).
-async fn actualiser_cours(pool: &SqlitePool) -> Result<(), sqlx::Error> {
-    let mut tx = pool.begin().await?;
-    // Écriture d'abord : verrou pris avant la lecture.
-    sqlx::query("UPDATE actions_bourse SET cours = cours").execute(&mut *tx).await?;
-
-    let lignes = sqlx::query(
-        "SELECT titre, cours, (CAST(strftime('%s','now') AS INTEGER) - maj_at) / ? AS periodes \
-         FROM actions_bourse",
-    )
-    .bind(PERIODE_COURS_SECS)
-    .fetch_all(&mut *tx)
-    .await?;
-
-    for ligne in lignes {
-        let periodes: i64 = ligne.get("periodes");
-        if periodes <= 0 {
-            continue;
-        }
-        let mut cours: i64 = ligne.get("cours");
-        let mut ancien = cours;
-        for _ in 0..periodes.min(100) {
-            let pct = rand::rng().random_range(-VARIATION_MAX..=VARIATION_MAX);
-            ancien = cours;
-            cours = ((cours as f64 * (100 + pct) as f64 / 100.0).round() as i64)
-                .clamp(COURS_MIN, COURS_MAX);
-        }
-        sqlx::query(
-            "UPDATE actions_bourse SET cours = ?, ancien = ?, maj_at = maj_at + ? WHERE titre = ?",
-        )
-        .bind(cours)
-        .bind(ancien)
-        .bind(periodes * PERIODE_COURS_SECS)
-        .bind(ligne.get::<String, _>("titre"))
-        .execute(&mut *tx)
-        .await?;
-    }
-    tx.commit().await
-}
-
-async fn echanger(
-    pool: &SqlitePool,
-    account_id: i64,
-    titre: &str,
-    quantite: i64,
-    achat: bool,
-) -> Result<String, sqlx::Error> {
-    if quantite > QUANTITE_MAX {
-        return Err(erreur("Quantité trop grande"));
-    }
-    let mut tx = pool.begin().await?;
-    sqlx::query("UPDATE actions_bourse SET cours = cours WHERE titre = ?")
-        .bind(titre)
-        .execute(&mut *tx)
-        .await?;
-    let cours: i64 = sqlx::query_scalar("SELECT cours FROM actions_bourse WHERE titre = ?")
-        .bind(titre)
-        .fetch_optional(&mut *tx)
-        .await?
-        .ok_or_else(|| erreur("Titre inconnu"))?;
-    let total = cours * quantite;
-
-    if achat {
-        WalletManager::debiter_tx(&mut tx, account_id, total).await?;
-        sqlx::query(
-            "INSERT INTO titres_detenus (account_id, titre, quantite) VALUES (?, ?, ?) \
-             ON CONFLICT(account_id, titre) DO UPDATE SET quantite = quantite + excluded.quantite",
-        )
-        .bind(account_id)
-        .bind(titre)
-        .bind(quantite)
-        .execute(&mut *tx)
-        .await?;
-    } else {
-        let r = sqlx::query(
-            "UPDATE titres_detenus SET quantite = quantite - ?1 \
-             WHERE account_id = ?2 AND titre = ?3 AND quantite >= ?1",
-        )
-        .bind(quantite)
-        .bind(account_id)
-        .bind(titre)
-        .execute(&mut *tx)
-        .await?;
-        if r.rows_affected() == 0 {
-            return Err(erreur("Vous n'avez pas assez d'actions"));
-        }
-        WalletManager::crediter_tx(&mut tx, account_id, total).await?;
-    }
-    tx.commit().await?;
-    let verbe = if achat { "achetée(s)" } else { "vendue(s)" };
-    Ok(format!("{quantite} action(s) {titre} {verbe} pour {total}"))
-}
-
-async fn cotations(pool: &SqlitePool, account_id: i64) -> Result<Vec<Value>, sqlx::Error> {
-    let lignes = sqlx::query(
-        "SELECT a.titre, a.cours, a.ancien, COALESCE(t.quantite, 0) AS quantite \
-         FROM actions_bourse a \
-         LEFT JOIN titres_detenus t ON t.titre = a.titre AND t.account_id = ? \
-         ORDER BY a.rowid",
-    )
-    .bind(account_id)
-    .fetch_all(pool)
-    .await?;
-    Ok(lignes
-        .iter()
-        .map(|l| {
-            json!({
-                "titre": l.get::<String, _>("titre"),
-                "cours": l.get::<i64, _>("cours"),
-                "ancien": l.get::<i64, _>("ancien"),
-                "quantite": l.get::<i64, _>("quantite"),
-            })
-        })
-        .collect())
 }
 
 #[cfg(test)]
@@ -263,23 +168,35 @@ mod tests {
             sqlx::query(sql).execute(&pool).await.unwrap();
         }
 
+        // Un investissement existant avant toute action (débordement, etc.).
+        sqlx::query("INSERT INTO investments (account_id, principal) VALUES (1, '777')")
+            .execute(&pool).await.unwrap();
+        let r = appel(&pool, r#"{"action":"bank_info"}"#).await;
+        assert_eq!(r["investi"], "777", "{r}");
+        assert_eq!(r["placement"]["capital"], "777");
+        let r = appel(&pool, r#"{"action":"bank_withdraw"}"#).await;
+        assert_eq!(r["balance"].as_i64(), Some(777), "{r}");
+        sqlx::query("UPDATE wallets SET balance = 0 WHERE account_id = 1").execute(&pool).await.unwrap();
+
         let r = appel(&pool, r#"{"action":"bank_borrow","montant":1000}"#).await;
         assert_eq!((r["ok"].as_bool(), r["balance"].as_i64()), (Some(true), Some(1000)), "{r}");
         assert_ne!(r["dette"], "0");
+        assert_eq!(r["prets"][0]["emprunte"], 1000);
 
         let r = appel(&pool, r#"{"action":"bourse_buy","titre":"F corp","quantite":3}"#).await;
-        assert_eq!(r["balance"].as_i64(), Some(700), "{r}");
+        assert_eq!(r["balance"].as_i64(), Some(699), "{r}");
         assert_eq!(r["titres"][0]["quantite"], 3);
+        assert_eq!(r["titres"][0]["historique"].as_array().unwrap().len(), 1);
 
         let r = appel(&pool, r#"{"action":"bourse_sell","titre":"F corp","quantite":4}"#).await;
         assert_eq!(r["ok"], false);
         let r = appel(&pool, r#"{"action":"bourse_sell","titre":"F corp","quantite":3}"#).await;
-        assert_eq!(r["balance"].as_i64(), Some(1000), "{r}");
+        assert_eq!(r["balance"].as_i64(), Some(998), "{r}");
 
         let r = appel(&pool, r#"{"action":"bank_invest","montant":500}"#).await;
         assert_eq!(r["investi"], "500", "{r}");
         let r = appel(&pool, r#"{"action":"bank_withdraw"}"#).await;
-        assert_eq!(r["balance"].as_i64(), Some(1000), "{r}");
+        assert_eq!(r["balance"].as_i64(), Some(998), "{r}");
         assert!(traiter(&pool, 1, br#"{"action":"search"}"#).await.is_none());
     }
 }

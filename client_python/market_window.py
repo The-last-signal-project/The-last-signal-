@@ -231,7 +231,7 @@ class MarketDialog(QDialog):
 
         self.setWindowTitle("Marché  (Échap pour fermer)")
         self.setWindowModality(Qt.ApplicationModal)
-        self.resize(980, 660)
+        self.resize(1000, 900)
 
         # Données reçues
         self._ventes: list[dict] = []
@@ -531,6 +531,8 @@ class MarketDialog(QDialog):
         """À l'ouverture : première recherche (sans filtre) et solde."""
 
         self.rechercher()
+        self.banque.actualiser()     # prêts et placements déjà existants
+        self.bourse.actualiser()
 
     # -------------------------------------------------------------
     # RÉPONSES DU SERVEUR
