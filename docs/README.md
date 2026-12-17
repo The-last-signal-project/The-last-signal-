@@ -5,7 +5,7 @@
 
 🇫🇷 **[Français](../README.md)** — You are currently viewing the French version.<br>
 🇬🇧 **[English](../docs_ENG/README_ENG.md)**<br>
-🇪🇸 **Español** — Coming soon<br>
+🇪🇸 **[Espanol](../docs_ESP/README_Esp.md)**<br>
 🇯🇵 **日本語** — Coming soon
 
 
