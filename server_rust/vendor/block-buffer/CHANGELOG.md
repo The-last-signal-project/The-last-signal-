@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.12.3 (2026-12-18)
+### Changed
+- Use `BlockSizes` bound instead of `ArraySize` in the `Sealed` trait methods ([#1643])
+
+[#1643]: https://github.com/RustCrypto/utils/pull/1643
+
 ## 0.12.2 (2026-12-07)
 ### Changed
 - Marked `Sealed::get_pos` as `unsafe` ([#1631])
