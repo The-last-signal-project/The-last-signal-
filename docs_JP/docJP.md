@@ -4,10 +4,10 @@
 
 ## 🌐 **ドキュメントの言語**
 
-🇫🇷 **[Français] ➡️[Version Francaise](../README.md)**
+🇫🇷 **[Français] ➡️[Version Francaise](../README.md)**<br>
 🇬🇧 **[English]— ➡️[Version Anglaise](../docs_ENG/README_ENG.md)**<br>
 🇪🇸 **[Español]— ➡️[Version Español](../docs_ESP/README_Esp.md)**<br>
-🇯🇵 **日本語** — 現在、日本語版をご覧になっています。**
+🇯🇵 **日本語** — 現在、日本語版をご覧になっています。**<br>
 
 > プロジェクト公式ドキュメント
 
