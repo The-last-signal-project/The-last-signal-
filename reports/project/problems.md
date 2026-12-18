@@ -1,14 +1,14 @@
 # Documentation Problems
 
-Generated: 2026-12-18 22:36:01
+Generated: 2026-12-18 22:47:33
 
 ## Summary
 
 |Type|Count|
 |---|---:|
-|Errors|472|
-|Warnings|8919|
-|**Total**|**9396**|
+|Errors|473|
+|Warnings|8921|
+|**Total**|**9399**|
 
 ---
 
@@ -14939,7 +14939,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** CONTRIBUTING.md:206 titre dupliqué (déjà présent dans README.md:448).
+- **Message :** CONTRIBUTING.md:206 titre dupliqué (déjà présent dans README.md:455).
 
 ## Warning
 
@@ -14987,37 +14987,37 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 48 > 120 caractères.
+- **Message :** Ligne 55 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 171 > 120 caractères.
+- **Message :** Ligne 178 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 173 > 120 caractères.
+- **Message :** Ligne 180 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 323 > 120 caractères.
+- **Message :** Ligne 330 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 369 > 120 caractères.
+- **Message :** Ligne 376 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 552 > 120 caractères.
+- **Message :** Ligne 559 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Espace en fin de ligne (201).
+- **Message :** Espace en fin de ligne (208).
 
 ## Error
 
@@ -15027,12 +15027,12 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** README.md:81 saut de niveau H1 → H3.
+- **Message :** README.md:88 saut de niveau H1 → H3.
 
 ## Warning
 
 - **Module :** titles
-- **Message :** README.md:479 saut de niveau H1 → H3.
+- **Message :** README.md:486 saut de niveau H1 → H3.
 
 ---
 
@@ -15046,37 +15046,37 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 117 > 120 caractères.
+- **Message :** Ligne 126 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 119 > 120 caractères.
+- **Message :** Ligne 128 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 180 > 120 caractères.
+- **Message :** Ligne 189 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 252 > 120 caractères.
+- **Message :** Ligne 261 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 272 > 120 caractères.
+- **Message :** Ligne 281 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 300 > 120 caractères.
+- **Message :** Ligne 309 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Espace en fin de ligne (87).
+- **Message :** Espace en fin de ligne (96).
 
 ## Error
 
@@ -15096,12 +15096,12 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** README_ENG.md:104 titre dupliqué (déjà présent dans README.md:158).
+- **Message :** README_ENG.md:113 titre dupliqué (déjà présent dans README.md:165).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** README_ENG.md:111 titre dupliqué (déjà présent dans README.md:165).
+- **Message :** README_ENG.md:120 titre dupliqué (déjà présent dans README.md:172).
 
 ---
 
@@ -15115,32 +15115,32 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 37 > 120 caractères.
+- **Message :** Ligne 41 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 179 > 120 caractères.
+- **Message :** Ligne 183 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 251 > 120 caractères.
+- **Message :** Ligne 255 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 271 > 120 caractères.
+- **Message :** Ligne 275 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 299 > 120 caractères.
+- **Message :** Ligne 303 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 483 > 120 caractères.
+- **Message :** Ligne 487 > 120 caractères.
 
 ## Error
 
@@ -15150,7 +15150,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** README_ESP.md:414 saut de niveau H1 → H3.
+- **Message :** README_ESP.md:418 saut de niveau H1 → H3.
 
 ## Warning
 
@@ -15160,12 +15160,12 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** README_ESP.md:444 titre dupliqué (déjà présent dans README.md:509).
+- **Message :** README_ESP.md:448 titre dupliqué (déjà présent dans README.md:516).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** README_ESP.md:460 titre dupliqué (déjà présent dans README.md:529).
+- **Message :** README_ESP.md:464 titre dupliqué (déjà présent dans README.md:536).
 
 ---
 
@@ -15214,17 +15214,17 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** README_JP.md:106 titre dupliqué (déjà présent dans README.md:158).
+- **Message :** README_JP.md:106 titre dupliqué (déjà présent dans README.md:165).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** README_JP.md:449 titre dupliqué (déjà présent dans README.md:509).
+- **Message :** README_JP.md:449 titre dupliqué (déjà présent dans README.md:516).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** README_JP.md:465 titre dupliqué (déjà présent dans README.md:529).
+- **Message :** README_JP.md:465 titre dupliqué (déjà présent dans README.md:536).
 
 ---
 
@@ -15350,7 +15350,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** docs/CODING_RULES.md:374 titre dupliqué (déjà présent dans README.md:448).
+- **Message :** docs/CODING_RULES.md:374 titre dupliqué (déjà présent dans README.md:455).
 
 ## Warning
 
@@ -15370,6 +15370,35 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** titles
 - **Message :** docs/DATABASE.md: contient 0 titres H1 (1 attendu).
+
+---
+
+# docs/Docu instalation.md
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 21 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 73 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 119 > 120 caractères.
+
+## Warning
+
+- **Module :** titles
+- **Message :** docs/Docu instalation.md:3 titre sans ligne vide avant.
+
+## Warning
+
+- **Module :** titles
+- **Message :** docs/Docu instalation.md:2 titre dupliqué (déjà présent dans docs_JP/Docu instalation JP.md:1).
 
 ---
 
@@ -16165,17 +16194,17 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** docs/README.md:44 titre dupliqué (déjà présent dans README.md:367).
+- **Message :** docs/README.md:44 titre dupliqué (déjà présent dans README.md:374).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** docs/README.md:71 titre dupliqué (déjà présent dans README.md:466).
+- **Message :** docs/README.md:71 titre dupliqué (déjà présent dans README.md:473).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** docs/README.md:177 titre dupliqué (déjà présent dans README.md:537).
+- **Message :** docs/README.md:177 titre dupliqué (déjà présent dans README.md:544).
 
 ---
 
@@ -16874,7 +16903,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** docs/gdd/02_UNIVERS.md:3 titre dupliqué (déjà présent dans README.md:367).
+- **Message :** docs/gdd/02_UNIVERS.md:3 titre dupliqué (déjà présent dans README.md:374).
 
 ## Warning
 
@@ -18850,7 +18879,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** docs/gdd/README.md:36 titre dupliqué (déjà présent dans README.md:367).
+- **Message :** docs/gdd/README.md:36 titre dupliqué (déjà présent dans README.md:374).
 
 ## Warning
 
@@ -18941,7 +18970,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** docs_ENG/CODING_RULES_ENG.md:292 titre dupliqué (déjà présent dans README_ENG.md:71).
+- **Message :** docs_ENG/CODING_RULES_ENG.md:292 titre dupliqué (déjà présent dans README_ENG.md:80).
 
 ---
 
@@ -18956,6 +18985,30 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** titles
 - **Message :** docs_ENG/DATABASE_ENG.md: contient 0 titres H1 (1 attendu).
+
+---
+
+# docs_ENG/Docu instalation ENG.md
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 118 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Espace en fin de ligne (26).
+
+## Warning
+
+- **Module :** titles
+- **Message :** docs_ENG/Docu instalation ENG.md:2 titre sans ligne vide avant.
+
+## Warning
+
+- **Module :** titles
+- **Message :** docs_ENG/Docu instalation ENG.md:1 titre dupliqué (déjà présent dans docs_JP/Docu instalation JP.md:1).
 
 ---
 
@@ -23188,7 +23241,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** docs_ESP/CODING_RULES_ESP.md:292 titre dupliqué (déjà présent dans README_ESP.md:71).
+- **Message :** docs_ESP/CODING_RULES_ESP.md:292 titre dupliqué (déjà présent dans README_ESP.md:75).
 
 ---
 
@@ -23203,6 +23256,50 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** titles
 - **Message :** docs_ESP/DATABASE_ESP.md: contient 0 titres H1 (1 attendu).
+
+---
+
+# docs_ESP/Docu instalation ESP.md
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 20 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 72 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 110 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 118 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 128 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Espace en fin de ligne (26).
+
+## Warning
+
+- **Module :** titles
+- **Message :** docs_ESP/Docu instalation ESP.md:2 titre sans ligne vide avant.
+
+## Warning
+
+- **Module :** titles
+- **Message :** docs_ESP/Docu instalation ESP.md:1 titre dupliqué (déjà présent dans docs_JP/Docu instalation JP.md:1).
 
 ---
 
@@ -23273,12 +23370,12 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** docs_ESP/README_Esp.md:72 titre dupliqué (déjà présent dans README_ESP.md:401).
+- **Message :** docs_ESP/README_Esp.md:72 titre dupliqué (déjà présent dans README_ESP.md:405).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** docs_ESP/README_Esp.md:178 titre dupliqué (déjà présent dans README_ESP.md:468).
+- **Message :** docs_ESP/README_Esp.md:178 titre dupliqué (déjà présent dans README_ESP.md:472).
 
 ---
 
@@ -24178,6 +24275,20 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ---
 
+# docs_JP/Docu instalation JP.md
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Espace en fin de ligne (26).
+
+## Warning
+
+- **Module :** titles
+- **Message :** docs_JP/Docu instalation JP.md:2 titre sans ligne vide avant.
+
+---
+
 # docs_JP/LAUNCH_JP.md
 
 ## Warning
@@ -24188,7 +24299,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** docs_JP/LAUNCH_JP.md:19 titre dupliqué (déjà présent dans README.md:158).
+- **Message :** docs_JP/LAUNCH_JP.md:19 titre dupliqué (déjà présent dans README.md:165).
 
 ---
 
@@ -25147,97 +25258,17 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 19 > 120 caractères.
+- **Message :** Contenu très faible.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 44 > 120 caractères.
+- **Message :** Ligne 1 > 120 caractères.
 
-## Warning
+## Error
 
-- **Module :** markdown
-- **Message :** Ligne 73 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 74 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 75 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 79 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 85 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 86 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 87 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 88 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 89 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 90 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 91 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 92 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 93 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 94 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 95 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 99 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 103 > 120 caractères.
+- **Module :** titles
+- **Message :** lychee/out.md: contient 0 titres H1 (1 attendu).
 
 ---
 
