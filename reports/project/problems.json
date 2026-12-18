@@ -870,24 +870,6 @@
         "module": "markdown"
     },
     {
-        "file": "Docu instal.md",
-        "severity": "warning",
-        "message": "Ligne 21 > 120 caractères.",
-        "module": "markdown"
-    },
-    {
-        "file": "Docu instal.md",
-        "severity": "warning",
-        "message": "Ligne 73 > 120 caractères.",
-        "module": "markdown"
-    },
-    {
-        "file": "Docu instal.md",
-        "severity": "warning",
-        "message": "Ligne 119 > 120 caractères.",
-        "module": "markdown"
-    },
-    {
         "file": "CHANGELOG_ENG.md",
         "severity": "warning",
         "message": "Ligne 15 > 120 caractères.",
@@ -11388,12 +11370,6 @@
         "module": "titles"
     },
     {
-        "file": "Docu instal.md",
-        "severity": "warning",
-        "message": "Docu instal.md:3 titre sans ligne vide avant.",
-        "module": "titles"
-    },
-    {
         "file": "CHANGELOG_ENG.md",
         "severity": "warning",
         "message": "CHANGELOG_ENG.md:84 titre sans ligne vide avant.",
@@ -14588,13 +14564,13 @@
     {
         "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
         "severity": "warning",
-        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:29 titre sans ligne vide avant.",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:26 titre sans ligne vide avant.",
         "module": "titles"
     },
     {
         "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
         "severity": "warning",
-        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:54 titre sans ligne vide avant.",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:35 titre sans ligne vide avant.",
         "module": "titles"
     },
     {
@@ -14618,7 +14594,13 @@
     {
         "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
         "severity": "warning",
-        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:83 titre sans ligne vide avant.",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:78 titre sans ligne vide avant.",
+        "module": "titles"
+    },
+    {
+        "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
+        "severity": "warning",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:89 titre sans ligne vide avant.",
         "module": "titles"
     },
     {
@@ -37106,49 +37088,49 @@
     {
         "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
         "severity": "warning",
-        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:14 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:81).",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:14 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:15).",
         "module": "titles"
     },
     {
         "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
         "severity": "warning",
-        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:20 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:20 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:81).",
         "module": "titles"
     },
     {
         "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
         "severity": "warning",
-        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:23 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:15).",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:26 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).",
         "module": "titles"
     },
     {
         "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
         "severity": "warning",
-        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:29 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:29 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:15).",
         "module": "titles"
     },
     {
         "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
         "severity": "warning",
-        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:35 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:15).",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:35 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).",
         "module": "titles"
     },
     {
         "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
         "severity": "warning",
-        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:42 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:18).",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:41 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:15).",
         "module": "titles"
     },
     {
         "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
         "severity": "warning",
-        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:54 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:48 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:18).",
         "module": "titles"
     },
     {
         "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
         "severity": "warning",
-        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:60 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:81).",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:60 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).",
         "module": "titles"
     },
     {
@@ -37160,31 +37142,37 @@
     {
         "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
         "severity": "warning",
-        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:72 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:15).",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:72 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:81).",
         "module": "titles"
     },
     {
         "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
         "severity": "warning",
-        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:77 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:18).",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:78 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:15).",
         "module": "titles"
     },
     {
         "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
         "severity": "warning",
-        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:83 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:15).",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:83 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:18).",
         "module": "titles"
     },
     {
         "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
         "severity": "warning",
-        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:87 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:89 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:15).",
         "module": "titles"
     },
     {
         "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
         "severity": "warning",
-        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:90 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:18).",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:93 titre dupliqué (déjà présent dans CHANGELOG_ENG.md:9).",
+        "module": "titles"
+    },
+    {
+        "file": "server_rust/vendor/block-buffer/CHANGELOG.md",
+        "severity": "warning",
+        "message": "server_rust/vendor/block-buffer/CHANGELOG.md:96 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/CHANGELOG.md:18).",
         "module": "titles"
     },
     {
