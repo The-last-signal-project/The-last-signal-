@@ -22,7 +22,8 @@
 Would you like to get early access to the next release?
 
 It's simple! Just check out our installation guide:
-➡️ [Installation Guide](docs_ENG/Docu instalation ENG.md)
+➡️ [Installation Guide](docs_ENG/Docu%20instalation ENG.md)<br>
+
 
 ---
 
