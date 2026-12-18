@@ -1,192 +1,146 @@
-# 📚 The Last Signal Online
+# THE LAST SIGNAL V1
+## Guía de instalación para Windows
 
-<img width="1408" height="768" alt="Gemini_Generated_Image_tig9jktig9jktig9" src="https://github.com/user-attachments/assets/b8f7d28b-d2b1-4b1b-96b1-6382d06b9b5d" />
+¡Bienvenido a **The Last Signal**!
 
-## 🌐 **Idiomas de la documentación**
-
-🇫🇷 [**Français**](../README.md)
-
-🇬🇧 [**English**](../docs_ENG/README_ENG.md)
-
-🇪🇸 **Español**
-
-🇯🇵 **日本語** — Próximamente
-
-> Documentación oficial del proyecto
-
-Bienvenido a la documentación oficial de **The Last Signal Online**.
-
-Esta documentación está organizada como una **wiki** para facilitar la navegación entre los diferentes documentos del proyecto.
+Esta guía te ayudará a descargar, instalar e iniciar el juego en Windows.
 
 ---
 
-## 🗂 Documentación
+## 1. Requisitos del sistema
 
-## 🎮 Diseño del juego (Game Design)
+Antes de empezar, asegúrate de disponer de:
 
-> Define la visión, las mecánicas y las reglas del juego.
+- Windows 10 o Windows 11 (64 bits).
+- Una conexión a Internet.
+- Varios GB de espacio libre en el disco.
+- Permisos de administrador.
+- `winget` (Administrador de paquetes de Windows).
 
-| Documento | Descripción |
-|-----------|-------------|
-| 📖 [Game Design Document (GDD)](gdd/README.md) | Punto de entrada de todo el diseño del juego. |
-
----
-
-## 🏗 Documentación técnica
-
-> Describe el funcionamiento interno del motor y de la arquitectura.
-
-| Documento | Descripción |
-|-----------|-------------|
-| 🏗 [Technical Design Document (TDD)](tdd/README.md) | Arquitectura técnica general. |
-| 🖥 [Arquitectura](ARCHITECTURE.md) | Organización del código y de los módulos. |
-| 🗄 [Base de datos](DATABASE.md) | Estructura de PostgreSQL. |
-| 🌐 [Red](NETWORK.md) | Comunicación Cliente ↔ Servidor. |
+> **Advertencia:** La instalación de Visual Studio Build Tools puede requerir varios GB de espacio en disco y un reinicio de Windows.
 
 ---
 
-## 🌍 Universo
+## 2. Descarga del proyecto
 
-| Documento | Descripción |
-|-----------|-------------|
-| 📚 [Lore](lore/README.md) | Universo, argumento e historia. |
-| 🎮 [Jugabilidad](gameplay/README.md) | Mecánicas del juego. |
+1. Visita el repositorio oficial:  
+   https://github.com/The-last-signal-project/The-last-signal-
 
----
+2. Haz clic en el botón **Code**.
+3. Selecciona **Download ZIP**.
+4. Extrae el archivo descargado en una carpeta de tu elección.
+5. Abre la carpeta del proyecto.
 
-## 📅 Gestión del proyecto
-
-| Documento | Descripción |
-|-----------|-------------|
-| 📅 [Hoja de ruta](ROADMAP.md) | Planificación del desarrollo. |
-| 👥 [Equipo](TEAM.md) | Organización del estudio. |
-| 💻 [Normas de desarrollo](CODING_RULES.md) | Convenciones de Git, Python, Rust… |
-
----
-
-## 📜 Historial
-
-| Documento | Descripción |
-|-----------|-------------|
-| 📝 [Registro de cambios](CHANGELOG.md) | Historial de versiones del proyecto. |
-
----
-
-# 📊 Estado del proyecto
-
-| Módulo | Estado |
-|---------|:----:|
-| 📚 Documentación | 🟡 En curso |
-| 🐍 Cliente Python | 🟡 En proceso de reestructuración |
-| 🦀 Servidor Rust | ⚪ No iniciado |
-| 🌐 Red | ⚪ No iniciada |
-| 🗄 Base de datos | ⚪ No iniciada |
-| 🎮 Jugabilidad | 🟢 Prototipo |
-| 🌍 Mundo | 🟢 Prototipo |
-
----
-
-# 📂 Estructura de la documentación
+Deberías encontrar los siguientes archivos y carpetas:
 
 ```text
-docs/
-│
-├── README.md
-│
-├── gdd/
-│   ├── README.md
-│   ├── 01_VISION.md
-│   ├── 02_UNIVERSO.md
-│   ├── 03_ESCENARIO.md
-│   ├── 04_CRONOLOGIA.md
-│   ├── 05_FACCIONES.md
-│   ├── 06_REGIONES.md
-│   ├── 07_CIUDADES.md
-│   ├── 08_MAZMORRAS.md
-│   ├── 09_PERSONAJES.md
-│   ├── 10_CREACION_PERSONAJE.md
-│   ├── 11_PROGRESION.md
-│   ├── 12_ESTADISTICAS.md
-│   ├── 13_HABILIDADES.md
-│   ├── 14_CLASES.md
-│   ├── 15_JUGABILIDAD.md
-│   ├── 16_COMBATE.md
-│   ├── 17_IA.md
-│   ├── 18_MONSTRUOS.md
-│   ├── 19_JEFES.md
-│   ├── 20_INVENTARIO.md
-│   ├── 21_EQUIPAMIENTO.md
-│   ├── 22_OBJETOS.md
-│   ├── 23_BANCO.md
-│   ├── 24_COFRES.md
-│   ├── 25_ECONOMIA.md
-│   ├── 26_COMERCIO.md
-│   ├── 27_CASA_DE_SUBASTAS.md
-│   ├── 28_MONEDAS.md
-│   ├── 29_PROFESIONES.md
-│   ├── 30_CRAFTEO.md
-│   ├── 31_RECOLECCION.md
-│   ├── 32_MAPA.md
-│   ├── 33_BIOMAS.md
-│   ├── 34_CLIMA.md
-│   ├── 35_DIA_NOCHE.md
-│   ├── 36_GUILDAS.md
-│   ├── 37_GRUPOS.md
-│   ├── 38_CHAT.md
-│   ├── 39_PVE.md
-│   ├── 40_PVP.md
-│   ├── 41_MISIONES.md
-│   ├── 42_EVENTOS.md
-│   ├── 43_LOGROS.md
-│   ├── 44_HUD.md
-│   ├── 45_MENUS.md
-│   ├── 46_ACCESIBILIDAD.md
-│   ├── 47_MUSICA.md
-│   ├── 48_AMBIENTES.md
-│   ├── 49_EFECTOS_SONOROS.md
-│   ├── 50_DIRECCION_ARTISTICA.md
-│   ├── 51_ARTE_CONCEPTUAL.md
-│   ├── 52_MODELOS_3D.md
-│   ├── 53_ANIMACIONES.md
-│   ├── 54_EXTENSIONES.md
-│   └── 55_IDEAS.md
-│
-├── tdd/
-├── lore/
-├── gameplay/
-├── ARCHITECTURE.md
-├── DATABASE.md
-├── NETWORK.md
-├── ROADMAP.md
-├── TEAM.md
-└── CODING_RULES.md
+The-last-signal/
+├── client_python/
+├── server_rust/
+├── requirements.txt
+├── start.ps1
+└── install_windows.bat
 ```
 
 ---
 
-# 🚀 Objetivo del proyecto
+## 3. Instalación de las dependencias
 
-Crear **The Last Signal Online**, un MMORPG de supervivencia postapocalíptico que ofrece:
+El proyecto incluye un instalador automático para Windows.
 
-- 🌍 Un mundo persistente
-- 👥 Varios cientos de jugadores simultáneos
-- ⚔️ PvE y PvP
-- 🏰 Gremios
-- 💰 Economía entre jugadores
-- 🛠 Artesanía
-- 📖 Una historia en constante evolución
+1. Abre la carpeta del proyecto.
+2. Busca el archivo `install_windows.bat`.
+3. Haz clic derecho sobre el archivo.
+4. Selecciona **Ejecutar como administrador**.
+5. Autoriza las instalaciones si Windows solicita permiso.
+6. Espera hasta que finalice la instalación.
+
+El instalador se encarga de instalar y configurar:
+
+- **Python 3.14**: entorno de ejecución del cliente del juego.
+- **Rust y Cargo**: compilación del servidor.
+- **Visual Studio Build Tools**: herramientas de compilación de C++.
+- **Git**: gestión del código fuente.
+- **Dependencias de Python**: bibliotecas necesarias para el juego.
+- **Entorno virtual**: instalación aislada de las dependencias.
+- **Compilación del servidor Rust**.
+
+La instalación puede tardar varios minutos.
+
+No cierres la ventana mientras el proceso esté en ejecución.
+
+> Si Windows necesita reiniciarse para terminar de instalar las herramientas, reinicia el ordenador y vuelve a ejecutar el instalador.
 
 ---
 
-# 👥 Equipo
+## 4. Iniciar The Last Signal
 
-| Nombre | Función |
-|--------|---------|
-| Morgan Piva | Director y fundador |
-| Cyril Capiez | Subdirector y desarrollador principal |
+Una vez finalizada la instalación, puedes iniciar el juego.
+
+### Método 1: Desde el instalador
+
+Si el instalador te ofrece iniciar el juego, selecciona **Sí**.
+
+### Método 2: Inicio manual
+
+1. Abre la carpeta del proyecto.
+2. Abre una terminal de PowerShell en esa carpeta.
+3. Ejecuta el siguiente comando:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\start.ps1
+```
+
+El script inicia el servidor local y, a continuación, ejecuta el cliente del juego.
 
 ---
 
-<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/d96d0663-e01c-4911-841e-838f23e0e7cb" />
+## 5. Solución de problemas
 
-> **Versión de la documentación:** 1.0.0
+### No se encuentra Python
+
+Reinicia Windows y vuelve a ejecutar el instalador.
+
+### No se encuentra Rust o Cargo
+
+Asegúrate de que Rust esté instalado. Si es necesario, reinicia el ordenador y vuelve a ejecutar el instalador.
+
+### Error de compilación de C++
+
+Asegúrate de que Visual Studio Build Tools esté instalado con la carga de trabajo **Desarrollo para el escritorio con C++**.
+
+### El juego no se inicia
+
+Comprueba que todas las dependencias se hayan instalado correctamente.
+
+Revisa los mensajes que aparecen en la terminal para identificar el error.
+
+Si el problema persiste, informa de ello en la sección [Problemas del proyecto](https://github.com/The-last-signal-project/The-last-signal-/issues).
+
+---
+
+## 6. Acerca de V1
+
+V1 es una versión de prueba inicial de The Last Signal.
+
+Algunas funciones pueden estar incompletas o cambiar en futuras actualizaciones.
+
+**Importante:** El proceso de inicio actual utiliza un servidor local. Esto no significa que haya un servidor público disponible.
+
+---
+
+## 7. Soporte y comunidad
+
+¿Has encontrado algún problema o quieres informar de un error?
+
+Visita el repositorio oficial:
+
+[The Last Signal — GitHub](https://github.com/The-last-signal-project/The-last-signal-)
+
+También puedes visitar la sección de [Incidencias](https://github.com/The-last-signal-project/The-last-signal-/issues).
+
+---
+
+**The Last Signal — Guía de instalación V1**
+
+*¡Gracias por participar en las primeras pruebas del proyecto!*
