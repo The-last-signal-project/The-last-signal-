@@ -129,7 +129,7 @@ jobs:
              git config user.name github-actions
              git config user.email github-actions@github.com
              git remote set-url origin \
-              git@github.com:The-last-signal-project/The-last-signal-.git
+              git@github.com:${{ github.repository }}.git
              git remote -v
              
 
@@ -211,7 +211,7 @@ jobs:
              git config user.name github-actions
              git config user.email github-actions@github.com
              git remote set-url origin \
-               git@github.com:The-last-signal-project/The-last-signal-.git
+               git@github.com:${{ github.repository }}.git
              git remote -v
              
              
@@ -250,6 +250,10 @@ jobs:
        
     - name: Check VAULT_KEY
       run: |
+             if [ -z "$VAULT_KEY" ]; then
+               echo "ERREUR: VAULT_KEY est vide ou inaccessible."
+               exit 1
+             fi
              echo "VAULT_KEY présente : ${VAULT_KEY:+oui}"
              echo "Longueur : ${#VAULT_KEY}"
              printf '%s' "$VAULT_KEY" | base64 -d > /dev/null && echo "Base64 valide" || echo "Base64 invalide"
