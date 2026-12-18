@@ -18,6 +18,13 @@
 
 ---
 
+Vous souhaitez jouer en avant-première à la prochaine release ?
+
+C'est simple ! Consultez notre guide d'installation :
+➡️ [Guide d'installation](docs/Docu%20instalation.md)
+
+---
+
 # 🎮 Le projet en quelques mots
 
 **The Last Signal Online** est un MMORPG de survie dans un monde post-apocalyptique persistant.
