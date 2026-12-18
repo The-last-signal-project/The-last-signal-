@@ -1,6 +1,6 @@
 Documentation Quality Report
 
-**Date :** 2026-12-18 08:09:59
+**Date :** 2026-12-18 15:29:14
 
 # 64/100
 
@@ -20495,13 +20495,13 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** markdown
-- **Message :** Ligne 16 > 120 caractères.
+- **Message :** Ligne 15 > 120 caractères.
 
 - **module :** markdown
 
 ## ⚠️ Warning
 - **Module :** markdown
-- **Message :** Ligne 187 > 120 caractères.
+- **Message :** Ligne 186 > 120 caractères.
 
 - **module :** markdown
 
@@ -20513,7 +20513,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** docs/README.md:1 titre dupliqué (déjà présent dans docs_JP/README_JP.md:1).
+- **Message :** docs/README.md:1 titre dupliqué (déjà présent dans docs_JP/docJP.md:1).
 
 - **module :** titles
 
@@ -20525,25 +20525,25 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** docs/README.md:20 titre dupliqué (déjà présent dans docs_ENG/README_ENG.md:18).
+- **Message :** docs/README.md:19 titre dupliqué (déjà présent dans docs_ENG/README_ENG.md:18).
 
 - **module :** titles
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** docs/README.md:45 titre dupliqué (déjà présent dans README.md:367).
+- **Message :** docs/README.md:44 titre dupliqué (déjà présent dans README.md:367).
 
 - **module :** titles
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** docs/README.md:72 titre dupliqué (déjà présent dans README.md:466).
+- **Message :** docs/README.md:71 titre dupliqué (déjà présent dans README.md:466).
 
 - **module :** titles
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** docs/README.md:178 titre dupliqué (déjà présent dans README.md:537).
+- **Message :** docs/README.md:177 titre dupliqué (déjà présent dans README.md:537).
 
 - **module :** titles
 
@@ -23879,7 +23879,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** docs_ENG/README_ENG.md:1 titre dupliqué (déjà présent dans docs_JP/README_JP.md:1).
+- **Message :** docs_ENG/README_ENG.md:1 titre dupliqué (déjà présent dans docs_JP/docJP.md:1).
 
 - **module :** titles
 
@@ -28671,7 +28671,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** docs_ESP/README_Esp.md:1 titre dupliqué (déjà présent dans docs_JP/README_JP.md:1).
+- **Message :** docs_ESP/README_Esp.md:1 titre dupliqué (déjà présent dans docs_JP/docJP.md:1).
 
 - **module :** titles
 
@@ -29647,6 +29647,36 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
+- **Message :** docs_JP/README_JP.md:1 titre dupliqué (déjà présent dans docs_JP/docJP.md:1).
+
+- **module :** titles
+
+## ⚠️ Warning
+- **Module :** titles
+- **Message :** docs_JP/README_JP.md:19 titre dupliqué (déjà présent dans docs_JP/docJP.md:20).
+
+- **module :** titles
+
+## ⚠️ Warning
+- **Module :** titles
+- **Message :** docs_JP/README_JP.md:40 titre dupliqué (déjà présent dans docs_JP/docJP.md:32).
+
+- **module :** titles
+
+## ⚠️ Warning
+- **Module :** titles
+- **Message :** docs_JP/README_JP.md:61 titre dupliqué (déjà présent dans docs_JP/docJP.md:54).
+
+- **module :** titles
+
+## ⚠️ Warning
+- **Module :** titles
+- **Message :** docs_JP/README_JP.md:71 titre dupliqué (déjà présent dans docs_JP/docJP.md:64).
+
+- **module :** titles
+
+## ⚠️ Warning
+- **Module :** titles
 - **Message :** docs_JP/README_JP.md:185 titre dupliqué (déjà présent dans README_JP.md:473).
 
 - **module :** titles
@@ -29676,6 +29706,26 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## ❌ Error
 - **Module :** titles
 - **Message :** docs_JP/TEAM_JP.md: contient 0 titres H1 (1 attendu).
+
+- **module :** titles
+
+# 📄 docs_JP/docJP.md
+
+## ⚠️ Warning
+- **Module :** markdown
+- **Message :** Ligne 3 > 120 caractères.
+
+- **module :** markdown
+
+## ⚠️ Warning
+- **Module :** markdown
+- **Message :** Ligne 189 > 120 caractères.
+
+- **module :** markdown
+
+## ❌ Error
+- **Module :** titles
+- **Message :** docs_JP/docJP.md: contient 5 titres H1 (1 attendu).
 
 - **module :** titles
 
@@ -30515,25 +30565,19 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** markdown
-- **Message :** Ligne 44 > 120 caractères.
+- **Message :** Ligne 46 > 120 caractères.
 
 - **module :** markdown
 
 ## ⚠️ Warning
 - **Module :** markdown
-- **Message :** Ligne 73 > 120 caractères.
+- **Message :** Ligne 77 > 120 caractères.
 
 - **module :** markdown
 
 ## ⚠️ Warning
 - **Module :** markdown
-- **Message :** Ligne 74 > 120 caractères.
-
-- **module :** markdown
-
-## ⚠️ Warning
-- **Module :** markdown
-- **Message :** Ligne 75 > 120 caractères.
+- **Message :** Ligne 78 > 120 caractères.
 
 - **module :** markdown
 
@@ -30545,25 +30589,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** markdown
-- **Message :** Ligne 85 > 120 caractères.
-
-- **module :** markdown
-
-## ⚠️ Warning
-- **Module :** markdown
-- **Message :** Ligne 86 > 120 caractères.
-
-- **module :** markdown
-
-## ⚠️ Warning
-- **Module :** markdown
-- **Message :** Ligne 87 > 120 caractères.
-
-- **module :** markdown
-
-## ⚠️ Warning
-- **Module :** markdown
-- **Message :** Ligne 88 > 120 caractères.
+- **Message :** Ligne 83 > 120 caractères.
 
 - **module :** markdown
 
@@ -30611,6 +30637,24 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** markdown
+- **Message :** Ligne 96 > 120 caractères.
+
+- **module :** markdown
+
+## ⚠️ Warning
+- **Module :** markdown
+- **Message :** Ligne 97 > 120 caractères.
+
+- **module :** markdown
+
+## ⚠️ Warning
+- **Module :** markdown
+- **Message :** Ligne 98 > 120 caractères.
+
+- **module :** markdown
+
+## ⚠️ Warning
+- **Module :** markdown
 - **Message :** Ligne 99 > 120 caractères.
 
 - **module :** markdown
@@ -30618,6 +30662,12 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## ⚠️ Warning
 - **Module :** markdown
 - **Message :** Ligne 103 > 120 caractères.
+
+- **module :** markdown
+
+## ⚠️ Warning
+- **Module :** markdown
+- **Message :** Ligne 107 > 120 caractères.
 
 - **module :** markdown
 
