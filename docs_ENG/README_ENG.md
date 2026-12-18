@@ -5,7 +5,7 @@
 🇫🇷 **Français** — ➡️ [Version française](../docs/README.md)<br>
 🇬🇧 **English** — You are currently viewing the English version.<br>
 🇪🇸 **[Español]— ➡️[Version Español](../docs_ESP/README_Esp.md)**<br>
-🇯🇵 **日本語** — Coming soon
+🇯🇵 **日本語 — ➡️[Version Japonais](../docs_JP/docJP.md)**<br>
 
 > Official project documentation
 
