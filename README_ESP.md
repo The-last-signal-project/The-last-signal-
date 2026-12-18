@@ -17,6 +17,10 @@
 ![Rust](https://img.shields.io/badge/server-Rust-orange)
 
 ---
+¿Te gustaría probar la próxima versión antes de su lanzamiento oficial?
+
+¡Es muy sencillo! Consulta nuestra guía de instalación:
+➡️ [Guía de instalación](<docs_ESP/Docu%20instalation%20ESP.md>)
 
 ## 🎮 Estado actual del proyecto
 
