@@ -17,7 +17,10 @@
 ![Rust](https://img.shields.io/badge/server-Rust-orange)
 
 ---
+次のリリースを正式公開前にプレイしてみませんか？
 
+とても簡単です！インストールガイドをご覧ください：
+➡️ [インストールガイド](<docs_JP/Docu%20instalation%20JP.md>)
 ## 🎮 現在（げんざい）のプロジェクト状況（じょうきょう）
 
 **The Last Signal Online は現在（げんざい）、プロトタイプ段階（だんかい）です。**
