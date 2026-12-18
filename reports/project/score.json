@@ -1,5 +1,5 @@
 {
-    "generated": "2026-12-18T08:09:59.100361",
+    "generated": "2026-12-18T15:29:14.585446",
     "score": 64,
     "status": "Bon",
     "scores": {
@@ -11,7 +11,7 @@
         "rust": 0,
         "organization": 95
     },
-    "problem_count": 9386,
+    "problem_count": 9394,
     "details": {
         "markdown": {
             "score": 45,
@@ -1180,6 +1180,18 @@
                     "module": "markdown"
                 },
                 {
+                    "file": "docs_JP/docJP.md",
+                    "severity": "warning",
+                    "message": "Ligne 3 > 120 caractères.",
+                    "module": "markdown"
+                },
+                {
+                    "file": "docs_JP/docJP.md",
+                    "severity": "warning",
+                    "message": "Ligne 189 > 120 caractères.",
+                    "module": "markdown"
+                },
+                {
                     "file": "docs_JP/README_JP.md",
                     "severity": "warning",
                     "message": "Ligne 2 > 120 caractères.",
@@ -1200,25 +1212,19 @@
                 {
                     "file": "lychee/out.md",
                     "severity": "warning",
-                    "message": "Ligne 44 > 120 caractères.",
+                    "message": "Ligne 46 > 120 caractères.",
                     "module": "markdown"
                 },
                 {
                     "file": "lychee/out.md",
                     "severity": "warning",
-                    "message": "Ligne 73 > 120 caractères.",
+                    "message": "Ligne 77 > 120 caractères.",
                     "module": "markdown"
                 },
                 {
                     "file": "lychee/out.md",
                     "severity": "warning",
-                    "message": "Ligne 74 > 120 caractères.",
-                    "module": "markdown"
-                },
-                {
-                    "file": "lychee/out.md",
-                    "severity": "warning",
-                    "message": "Ligne 75 > 120 caractères.",
+                    "message": "Ligne 78 > 120 caractères.",
                     "module": "markdown"
                 },
                 {
@@ -1230,25 +1236,7 @@
                 {
                     "file": "lychee/out.md",
                     "severity": "warning",
-                    "message": "Ligne 85 > 120 caractères.",
-                    "module": "markdown"
-                },
-                {
-                    "file": "lychee/out.md",
-                    "severity": "warning",
-                    "message": "Ligne 86 > 120 caractères.",
-                    "module": "markdown"
-                },
-                {
-                    "file": "lychee/out.md",
-                    "severity": "warning",
-                    "message": "Ligne 87 > 120 caractères.",
-                    "module": "markdown"
-                },
-                {
-                    "file": "lychee/out.md",
-                    "severity": "warning",
-                    "message": "Ligne 88 > 120 caractères.",
+                    "message": "Ligne 83 > 120 caractères.",
                     "module": "markdown"
                 },
                 {
@@ -1296,6 +1284,24 @@
                 {
                     "file": "lychee/out.md",
                     "severity": "warning",
+                    "message": "Ligne 96 > 120 caractères.",
+                    "module": "markdown"
+                },
+                {
+                    "file": "lychee/out.md",
+                    "severity": "warning",
+                    "message": "Ligne 97 > 120 caractères.",
+                    "module": "markdown"
+                },
+                {
+                    "file": "lychee/out.md",
+                    "severity": "warning",
+                    "message": "Ligne 98 > 120 caractères.",
+                    "module": "markdown"
+                },
+                {
+                    "file": "lychee/out.md",
+                    "severity": "warning",
                     "message": "Ligne 99 > 120 caractères.",
                     "module": "markdown"
                 },
@@ -1303,6 +1309,12 @@
                     "file": "lychee/out.md",
                     "severity": "warning",
                     "message": "Ligne 103 > 120 caractères.",
+                    "module": "markdown"
+                },
+                {
+                    "file": "lychee/out.md",
+                    "severity": "warning",
+                    "message": "Ligne 107 > 120 caractères.",
                     "module": "markdown"
                 },
                 {
@@ -1698,13 +1710,13 @@
                 {
                     "file": "docs/README.md",
                     "severity": "warning",
-                    "message": "Ligne 16 > 120 caractères.",
+                    "message": "Ligne 15 > 120 caractères.",
                     "module": "markdown"
                 },
                 {
                     "file": "docs/README.md",
                     "severity": "warning",
-                    "message": "Ligne 187 > 120 caractères.",
+                    "message": "Ligne 186 > 120 caractères.",
                     "module": "markdown"
                 },
                 {
@@ -6981,6 +6993,12 @@
                     "file": "docs_JP/TEAM_JP.md",
                     "severity": "error",
                     "message": "docs_JP/TEAM_JP.md: contient 0 titres H1 (1 attendu).",
+                    "module": "titles"
+                },
+                {
+                    "file": "docs_JP/docJP.md",
+                    "severity": "error",
+                    "message": "docs_JP/docJP.md: contient 5 titres H1 (1 attendu).",
                     "module": "titles"
                 },
                 {
@@ -18020,6 +18038,36 @@
                 {
                     "file": "docs_JP/README_JP.md",
                     "severity": "warning",
+                    "message": "docs_JP/README_JP.md:1 titre dupliqué (déjà présent dans docs_JP/docJP.md:1).",
+                    "module": "titles"
+                },
+                {
+                    "file": "docs_JP/README_JP.md",
+                    "severity": "warning",
+                    "message": "docs_JP/README_JP.md:19 titre dupliqué (déjà présent dans docs_JP/docJP.md:20).",
+                    "module": "titles"
+                },
+                {
+                    "file": "docs_JP/README_JP.md",
+                    "severity": "warning",
+                    "message": "docs_JP/README_JP.md:40 titre dupliqué (déjà présent dans docs_JP/docJP.md:32).",
+                    "module": "titles"
+                },
+                {
+                    "file": "docs_JP/README_JP.md",
+                    "severity": "warning",
+                    "message": "docs_JP/README_JP.md:61 titre dupliqué (déjà présent dans docs_JP/docJP.md:54).",
+                    "module": "titles"
+                },
+                {
+                    "file": "docs_JP/README_JP.md",
+                    "severity": "warning",
+                    "message": "docs_JP/README_JP.md:71 titre dupliqué (déjà présent dans docs_JP/docJP.md:64).",
+                    "module": "titles"
+                },
+                {
+                    "file": "docs_JP/README_JP.md",
+                    "severity": "warning",
                     "message": "docs_JP/README_JP.md:185 titre dupliqué (déjà présent dans README_JP.md:473).",
                     "module": "titles"
                 },
@@ -18032,7 +18080,7 @@
                 {
                     "file": "docs_ESP/README_Esp.md",
                     "severity": "warning",
-                    "message": "docs_ESP/README_Esp.md:1 titre dupliqué (déjà présent dans docs_JP/README_JP.md:1).",
+                    "message": "docs_ESP/README_Esp.md:1 titre dupliqué (déjà présent dans docs_JP/docJP.md:1).",
                     "module": "titles"
                 },
                 {
@@ -18104,7 +18152,7 @@
                 {
                     "file": "docs_ENG/README_ENG.md",
                     "severity": "warning",
-                    "message": "docs_ENG/README_ENG.md:1 titre dupliqué (déjà présent dans docs_JP/README_JP.md:1).",
+                    "message": "docs_ENG/README_ENG.md:1 titre dupliqué (déjà présent dans docs_JP/docJP.md:1).",
                     "module": "titles"
                 },
                 {
@@ -18134,7 +18182,7 @@
                 {
                     "file": "docs/README.md",
                     "severity": "warning",
-                    "message": "docs/README.md:1 titre dupliqué (déjà présent dans docs_JP/README_JP.md:1).",
+                    "message": "docs/README.md:1 titre dupliqué (déjà présent dans docs_JP/docJP.md:1).",
                     "module": "titles"
                 },
                 {
@@ -18146,25 +18194,25 @@
                 {
                     "file": "docs/README.md",
                     "severity": "warning",
-                    "message": "docs/README.md:20 titre dupliqué (déjà présent dans docs_ENG/README_ENG.md:18).",
+                    "message": "docs/README.md:19 titre dupliqué (déjà présent dans docs_ENG/README_ENG.md:18).",
                     "module": "titles"
                 },
                 {
                     "file": "docs/README.md",
                     "severity": "warning",
-                    "message": "docs/README.md:45 titre dupliqué (déjà présent dans README.md:367).",
+                    "message": "docs/README.md:44 titre dupliqué (déjà présent dans README.md:367).",
                     "module": "titles"
                 },
                 {
                     "file": "docs/README.md",
                     "severity": "warning",
-                    "message": "docs/README.md:72 titre dupliqué (déjà présent dans README.md:466).",
+                    "message": "docs/README.md:71 titre dupliqué (déjà présent dans README.md:466).",
                     "module": "titles"
                 },
                 {
                     "file": "docs/README.md",
                     "severity": "warning",
-                    "message": "docs/README.md:178 titre dupliqué (déjà présent dans README.md:537).",
+                    "message": "docs/README.md:177 titre dupliqué (déjà présent dans README.md:537).",
                     "module": "titles"
                 },
                 {
