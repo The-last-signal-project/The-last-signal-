@@ -1172,19 +1172,25 @@
     {
         "file": "lychee/out.md",
         "severity": "warning",
-        "message": "Ligne 46 > 120 caractères.",
+        "message": "Ligne 44 > 120 caractères.",
         "module": "markdown"
     },
     {
         "file": "lychee/out.md",
         "severity": "warning",
-        "message": "Ligne 77 > 120 caractères.",
+        "message": "Ligne 73 > 120 caractères.",
         "module": "markdown"
     },
     {
         "file": "lychee/out.md",
         "severity": "warning",
-        "message": "Ligne 78 > 120 caractères.",
+        "message": "Ligne 74 > 120 caractères.",
+        "module": "markdown"
+    },
+    {
+        "file": "lychee/out.md",
+        "severity": "warning",
+        "message": "Ligne 75 > 120 caractères.",
         "module": "markdown"
     },
     {
@@ -1196,7 +1202,25 @@
     {
         "file": "lychee/out.md",
         "severity": "warning",
-        "message": "Ligne 83 > 120 caractères.",
+        "message": "Ligne 85 > 120 caractères.",
+        "module": "markdown"
+    },
+    {
+        "file": "lychee/out.md",
+        "severity": "warning",
+        "message": "Ligne 86 > 120 caractères.",
+        "module": "markdown"
+    },
+    {
+        "file": "lychee/out.md",
+        "severity": "warning",
+        "message": "Ligne 87 > 120 caractères.",
+        "module": "markdown"
+    },
+    {
+        "file": "lychee/out.md",
+        "severity": "warning",
+        "message": "Ligne 88 > 120 caractères.",
         "module": "markdown"
     },
     {
@@ -1244,24 +1268,6 @@
     {
         "file": "lychee/out.md",
         "severity": "warning",
-        "message": "Ligne 96 > 120 caractères.",
-        "module": "markdown"
-    },
-    {
-        "file": "lychee/out.md",
-        "severity": "warning",
-        "message": "Ligne 97 > 120 caractères.",
-        "module": "markdown"
-    },
-    {
-        "file": "lychee/out.md",
-        "severity": "warning",
-        "message": "Ligne 98 > 120 caractères.",
-        "module": "markdown"
-    },
-    {
-        "file": "lychee/out.md",
-        "severity": "warning",
         "message": "Ligne 99 > 120 caractères.",
         "module": "markdown"
     },
@@ -1269,12 +1275,6 @@
         "file": "lychee/out.md",
         "severity": "warning",
         "message": "Ligne 103 > 120 caractères.",
-        "module": "markdown"
-    },
-    {
-        "file": "lychee/out.md",
-        "severity": "warning",
-        "message": "Ligne 107 > 120 caractères.",
         "module": "markdown"
     },
     {

@@ -1,6 +1,6 @@
 # Documentation Problems
 
-Generated: 2026-12-18 03:51:11
+Generated: 2026-12-18 08:09:59
 
 ## Summary
 
@@ -25132,17 +25132,22 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 46 > 120 caractères.
+- **Message :** Ligne 44 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 77 > 120 caractères.
+- **Message :** Ligne 73 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 78 > 120 caractères.
+- **Message :** Ligne 74 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 75 > 120 caractères.
 
 ## Warning
 
@@ -25152,7 +25157,22 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 83 > 120 caractères.
+- **Message :** Ligne 85 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 86 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 87 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 88 > 120 caractères.
 
 ## Warning
 
@@ -25192,32 +25212,12 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** markdown
-- **Message :** Ligne 96 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 97 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 98 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
 - **Message :** Ligne 99 > 120 caractères.
 
 ## Warning
 
 - **Module :** markdown
 - **Message :** Ligne 103 > 120 caractères.
-
-## Warning
-
-- **Module :** markdown
-- **Message :** Ligne 107 > 120 caractères.
 
 ---
 
