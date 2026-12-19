@@ -1,6 +1,6 @@
 Documentation Quality Report
 
-**Date :** 2026-12-18 22:47:32
+**Date :** 2026-12-18 23:57:05
 
 # 64/100
 
@@ -19347,25 +19347,25 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** markdown
-- **Message :** Ligne 119 > 120 caractères.
+- **Message :** Ligne 122 > 120 caractères.
 
 - **module :** markdown
 
 ## ⚠️ Warning
 - **Module :** markdown
-- **Message :** Ligne 121 > 120 caractères.
+- **Message :** Ligne 124 > 120 caractères.
 
 - **module :** markdown
 
 ## ⚠️ Warning
 - **Module :** markdown
-- **Message :** Ligne 304 > 120 caractères.
+- **Message :** Ligne 307 > 120 caractères.
 
 - **module :** markdown
 
 ## ⚠️ Warning
 - **Module :** markdown
-- **Message :** Ligne 488 > 120 caractères.
+- **Message :** Ligne 491 > 120 caractères.
 
 - **module :** markdown
 
@@ -19377,7 +19377,13 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** README_JP.md:419 saut de niveau H1 → H3.
+- **Message :** README_JP.md:422 saut de niveau H1 → H3.
+
+- **module :** titles
+
+## ⚠️ Warning
+- **Module :** titles
+- **Message :** README_JP.md:24 titre sans ligne vide avant.
 
 - **module :** titles
 
@@ -19389,19 +19395,19 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** README_JP.md:106 titre dupliqué (déjà présent dans README.md:165).
+- **Message :** README_JP.md:109 titre dupliqué (déjà présent dans README.md:165).
 
 - **module :** titles
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** README_JP.md:449 titre dupliqué (déjà présent dans README.md:516).
+- **Message :** README_JP.md:452 titre dupliqué (déjà présent dans README.md:516).
 
 - **module :** titles
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** README_JP.md:465 titre dupliqué (déjà présent dans README.md:536).
+- **Message :** README_JP.md:468 titre dupliqué (déjà présent dans README.md:536).
 
 - **module :** titles
 
@@ -29743,7 +29749,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 ## ⚠️ Warning
 - **Module :** titles
-- **Message :** docs_JP/README_JP.md:185 titre dupliqué (déjà présent dans README_JP.md:473).
+- **Message :** docs_JP/README_JP.md:185 titre dupliqué (déjà présent dans README_JP.md:476).
 
 - **module :** titles
 
