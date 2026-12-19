@@ -13,7 +13,7 @@
 edition = "2021"
 rust-version = "1.80.0"
 name = "openssl-sys"
-version = "0.9.118"
+version = "0.9.119"
 authors = [
     "Alex Crichton <alex@alexcrichton.com>",
     "Steven Fackler <sfackler@gmail.com>",
@@ -56,7 +56,7 @@ features = [
 optional = true
 
 [dependencies.aws-lc-sys]
-version = "0.41"
+version = "0.47.0"
 features = ["ssl"]
 optional = true
 
@@ -68,7 +68,7 @@ optional = true
 version = "0.2"
 
 [build-dependencies.bindgen]
-version = "0.72.0"
+version = "0.73.0"
 features = ["experimental"]
 optional = true
 
@@ -76,7 +76,7 @@ optional = true
 version = "1.0.61"
 
 [build-dependencies.openssl-src]
-version = "300.2.0"
+version = "400.0.1"
 features = ["legacy"]
 optional = true
 

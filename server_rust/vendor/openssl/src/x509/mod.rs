@@ -553,7 +553,7 @@ impl X509Ref {
 
     /// Returns this certificate's authority issuer name entries, if they exist.
     #[corresponds(X509_get0_authority_issuer)]
-    #[cfg(ossl111d)]
+    #[cfg(any(ossl111d, awslc))]
     pub fn authority_issuer(&self) -> Option<&StackRef<GeneralName>> {
         unsafe {
             let stack = ffi::X509_get0_authority_issuer(self.as_ptr());
@@ -563,7 +563,7 @@ impl X509Ref {
 
     /// Returns this certificate's authority serial number, if it exists.
     #[corresponds(X509_get0_authority_serial)]
-    #[cfg(ossl111d)]
+    #[cfg(any(ossl111d, awslc))]
     pub fn authority_serial(&self) -> Option<&Asn1IntegerRef> {
         unsafe {
             let r = ffi::X509_get0_authority_serial(self.as_ptr());
@@ -790,7 +790,7 @@ impl ToOwned for X509Ref {
     fn to_owned(&self) -> X509 {
         unsafe {
             let r = X509_up_ref(self.as_ptr());
-            assert!(r == 1);
+            crate::util::check_up_ref(r);
             X509::from_ptr(self.as_ptr())
         }
     }

@@ -13,7 +13,7 @@
 edition = "2021"
 rust-version = "1.80.0"
 name = "openssl"
-version = "0.10.82"
+version = "0.10.83"
 authors = ["Steven Fackler <sfackler@gmail.com>"]
 build = "build.rs"
 autolib = false
@@ -63,7 +63,7 @@ version = "2.2.1"
 version = "1.0"
 
 [dependencies.ffi]
-version = "0.9.118"
+version = "0.9.119"
 package = "openssl-sys"
 
 [dependencies.foreign-types]
@@ -73,7 +73,7 @@ version = "0.3.1"
 version = "0.2"
 
 [dependencies.openssl-macros]
-version = "0.1.1"
+version = "0.1.2"
 
 [dev-dependencies.hex]
 version = "0.4"
