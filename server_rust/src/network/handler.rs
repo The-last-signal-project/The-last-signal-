@@ -1312,7 +1312,13 @@ impl PacketHandler {
                 authoritative.x,
                 authoritative.y
             );
-             HandlerResult::Nothing
+
+            // Recalage : seul ce joueur reçoit sa dernière position valide
+            // (le client applique le PLAYER_STATE de son propre UUID).
+            HandlerResult::Response(World::player_state_packet(
+                player_id,
+                authoritative,
+            ))
             }
             }
              }

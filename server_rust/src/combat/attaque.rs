@@ -508,33 +508,43 @@ async fn boule_de_feu(
     })
 }
 
+/// Nombre maximal de tirages pour un même monstre : certaines entrées des
+/// tables de butin ne correspondent à aucun objet de `objets_dispo` (le tirage
+/// renvoie alors un nom de catégorie) et ne peuvent pas être ajoutées.
+const ESSAIS_BUTIN: usize = 20;
+
 /// Butin d'un monstre : une rareté tirée selon `regles::BUTIN`, puis un objet
 /// dans la table de cette rareté du trésor, ajouté à l'inventaire du tueur.
+///
+/// Si l'objet tiré ne peut pas être ajouté, on tire à nouveau (au plus
+/// `ESSAIS_BUTIN` fois) au lieu de laisser le joueur sans butin.
 pub async fn tirer_butin(pool: &SqlitePool, account_id: i64) -> Option<ArtefactTire> {
-    let rarete = {
-        let mut rng = rand::rng();
-        regles::rarete_butin(&mut rng)
-    };
+    for _ in 0..ESSAIS_BUTIN {
+        let rarete = {
+            let mut rng = rand::rng();
+            regles::rarete_butin(&mut rng)
+        };
 
-    let artefact = match Tresor::new().tirer_butin(pool, account_id, rarete).await {
-        Ok(artefact) => artefact,
-        Err(e) => {
-            error!("COMBAT: tirage du butin impossible : {}", e);
-            return None;
+        let artefact = match Tresor::new().tirer_butin(pool, account_id, rarete).await {
+            Ok(artefact) => artefact,
+            Err(e) => {
+                error!("COMBAT: tirage du butin impossible : {}", e);
+                return None;
+            }
+        };
+
+        let ajout = match Inventaire::new(pool.clone(), account_id).await {
+            Ok(mut inventaire) => inventaire.ajouter_artefact(&artefact).await,
+            Err(e) => Err(e),
+        };
+
+        match ajout {
+            Ok(_) => return Some(artefact),
+            Err(e) => warn!("COMBAT: butin « {} » non ajouté, nouveau tirage : {}", artefact.nom, e),
         }
-    };
-
-    let ajout = match Inventaire::new(pool.clone(), account_id).await {
-        Ok(mut inventaire) => inventaire.ajouter_artefact(&artefact).await,
-        Err(e) => Err(e),
-    };
-
-    if let Err(e) = ajout {
-        warn!("COMBAT: butin « {} » non ajouté : {}", artefact.nom, e);
-        return None;
     }
 
-    Some(artefact)
+    None
 }
 
 // ============================================================
@@ -802,6 +812,12 @@ mod tests {
              RETURNING account_id",
         )
         .fetch_one(&pool).await.unwrap();
+
+        // Les affixes sont tirés au sort à la création des stats : on les
+        // neutralise pour que les tests soient déterministes (un test qui en
+        // a besoin impose le sien avec `fixer_affixe`).
+        stats(&pool, compte).await;
+        fixer_affixe(&pool, compte, "Aucun").await;
 
         (pool, compte)
     }

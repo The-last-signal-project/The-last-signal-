@@ -1607,10 +1607,10 @@ mod tests_base {
         let (pool, compte) = base_prete().await;
 
         // Emplacement du catalogue, ou deviné d'après le nom.
-        let casque = donner_armure(&pool, compte, "heaume de fer", Some("casque")).await;
-        let plastron = donner_armure(&pool, compte, "plastron de fer", None).await;
-        let jambieres = donner_armure(&pool, compte, "jambières de fer", None).await;
-        let bottes = donner_armure(&pool, compte, "bottes de fer", None).await;
+        let casque = donner_armure(&pool, compte, "heaume de fer d'essai", Some("casque")).await;
+        let plastron = donner_armure(&pool, compte, "plastron de fer d'essai", None).await;
+        let jambieres = donner_armure(&pool, compte, "jambières de fer d'essai", None).await;
+        let bottes = donner_armure(&pool, compte, "bottes de fer d'essai", None).await;
 
         for (stuff, attendu) in [
             (casque, "amélioration casque"),

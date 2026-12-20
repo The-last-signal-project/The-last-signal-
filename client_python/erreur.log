@@ -407,3 +407,18 @@ Traceback (most recent call last):
                      ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
 KeyboardInterrupt
 
+[20/12/2026 17:29:26] Python 3.13.9 - linux2
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/media/cyril/External4/The-last-signal-/client_python/game_launcher.py", line 74, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/media/cyril/External4/The-last-signal-/client_python/game_launcher.py", line 62, in main
+    client.disconnect(raison)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/media/cyril/External4/The-last-signal-/client_python/client.py", line 196, in disconnect
+    time.sleep(10)
+    ~~~~~~~~~~^^^^
+KeyboardInterrupt
+
