@@ -2,7 +2,9 @@
 saves/
 save.txt
 client_python/save.json
-
+client_python/profiles.json
+client_python/journal.log
+clien_python/erreur.log
 # IDE
 .idea/
 *.iml
@@ -11,8 +13,10 @@ Microsoft/*
 # Local scripts
 *.sh
 *.bat
+*.ps
+*.ps1
 !start.sh
-!start.bat
+!start.ps1
 
 # Secrets
 security/master.key
