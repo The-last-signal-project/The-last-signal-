@@ -566,6 +566,15 @@ impl<S: Schedule> UnownedTask<S> {
     pub(crate) fn shutdown(self) {
         self.into_task().shutdown();
     }
+
+    /// Returns a [task ID] that uniquely identifies this task relative to other
+    /// currently spawned tasks.
+    ///
+    /// [task ID]: crate::task::Id
+    pub(crate) fn id(&self) -> crate::task::Id {
+        // Safety: The header pointer is valid.
+        unsafe { Header::get_id(self.raw.header_ptr()) }
+    }
 }
 
 impl<S: 'static> Drop for Task<S> {
@@ -666,7 +675,7 @@ mod spawn_location {
     #[cfg(test)]
     #[test]
     fn spawn_location_is_zero_sized() {
-        assert_eq!(std::mem::size_of::<SpawnLocation>(), 0);
+        assert_eq!(size_of::<SpawnLocation>(), 0);
     }
 }
 
