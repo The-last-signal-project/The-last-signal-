@@ -1,6 +1,6 @@
 # Documentation Problems
 
-Generated: 2026-12-20 17:48:53
+Generated: 2026-12-20 19:10:55
 
 ## Summary
 
@@ -6008,266 +6008,266 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** rust
 - **Message :** Function 'nom_arme' sans documentation
-- **line :** 544
+- **line :** 554
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'json_butin' sans documentation
-- **line :** 548
+- **line :** 558
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'executer' sans documentation
-- **line :** 609
+- **line :** 619
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Mod 'tests' sans documentation
-- **line :** 770
+- **line :** 780
 - **suggestion :** Ajoutez /// avant cette mod
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'base_prete' sans documentation
-- **line :** 786
+- **line :** 796
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'equiper_arme' sans documentation
-- **line :** 809
+- **line :** 825
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'demande' sans documentation
-- **line :** 838
+- **line :** 854
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'jets' sans documentation
-- **line :** 842
+- **line :** 858
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'combat_avec' sans documentation
-- **line :** 846
-- **suggestion :** Ajoutez /// avant cette function
-
-## Warning
-
-- **Module :** rust
-- **Message :** Function 'stats' sans documentation
-- **line :** 857
-- **suggestion :** Ajoutez /// avant cette function
-
-## Warning
-
-- **Module :** rust
-- **Message :** Function 'une_attaque_qui_touche_inflige_les_degats_de_l_arme' sans documentation
 - **line :** 862
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
+- **Message :** Function 'stats' sans documentation
+- **line :** 873
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
+- **Message :** Function 'une_attaque_qui_touche_inflige_les_degats_de_l_arme' sans documentation
+- **line :** 878
+- **suggestion :** Ajoutez /// avant cette function
+
+## Warning
+
+- **Module :** rust
 - **Message :** Function 'le_critique_ajoute_le_bonus_de_critique' sans documentation
-- **line :** 889
+- **line :** 905
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'une_attaque_qui_ne_touche_pas_ne_fait_aucun_degat_et_ne_lance_pas_le_critique' sans documentation
-- **line :** 915
+- **line :** 931
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'la_recharge_d_une_demi_seconde_bloque_la_seconde_attaque' sans documentation
-- **line :** 934
+- **line :** 950
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'sans_cible_a_portee_rien_n_est_depense' sans documentation
-- **line :** 953
+- **line :** 969
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'il_faut_une_arme_equipee_en_etat_dans_l_emplacement_choisi' sans documentation
-- **line :** 976
+- **line :** 992
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'un_arc_doit_etre_bande_avant_de_tirer' sans documentation
-- **line :** 1003
+- **line :** 1019
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'une_attaque_magique_retire_le_niveau_du_joueur_en_mana' sans documentation
-- **line :** 1026
+- **line :** 1042
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'on_frappe_les_cibles_les_plus_proches_du_curseur' sans documentation
-- **line :** 1057
+- **line :** 1073
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'tuer_un_monstre_donne_xp_bonus_de_degats_et_butin' sans documentation
-- **line :** 1075
+- **line :** 1091
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'l_xp_baisse_quand_le_joueur_est_plus_fort_que_le_monstre' sans documentation
-- **line :** 1117
+- **line :** 1133
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'un_kill_peut_faire_passer_de_niveau' sans documentation
-- **line :** 1136
+- **line :** 1152
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'le_resume_decrit_l_attaque' sans documentation
-- **line :** 1163
+- **line :** 1179
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'la_requete_json_attaque_diffuse_les_evenements_et_repond_a_l_attaquant' sans documentation
-- **line :** 1207
+- **line :** 1223
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'la_boule_de_feu_fait_un_jet_et_un_kill_augmente_la_portee' sans documentation
-- **line :** 1247
+- **line :** 1263
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_requetes_invalides_sont_refusees_proprement' sans documentation
-- **line :** 1273
+- **line :** 1289
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'deux_joueurs_qui_visent_le_meme_monstre_ne_le_tuent_pas_deux_fois' sans documentation
-- **line :** 1301
+- **line :** 1317
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'mains_nues' sans documentation
-- **line :** 1318
+- **line :** 1334
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'durabilite' sans documentation
-- **line :** 1322
+- **line :** 1338
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'sans_arme_equipee_on_attaque_a_mains_nues' sans documentation
-- **line :** 1328
+- **line :** 1344
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_mains_nues_ont_aussi_la_recharge_d_une_demi_seconde' sans documentation
-- **line :** 1346
+- **line :** 1362
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_mains_nues_gagnent_le_bonus_de_kills_de_l_affixe' sans documentation
-- **line :** 1360
+- **line :** 1376
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'les_mains_nues_sont_refusees_quand_une_arme_est_equipee' sans documentation
-- **line :** 1375
+- **line :** 1391
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'chaque_frappe_use_l_arme_d_un_point_de_durabilite' sans documentation
-- **line :** 1389
+- **line :** 1405
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'une_attaque_refusee_n_use_pas_l_arme' sans documentation
-- **line :** 1418
+- **line :** 1434
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'a_zero_de_durabilite_l_arme_disparait_et_les_mains_nues_redeviennent_possibles' sans documentation
-- **line :** 1440
+- **line :** 1456
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'tuer_un_monstre_retarde_la_prochaine_horde' sans documentation
-- **line :** 1477
+- **line :** 1493
 - **suggestion :** Ajoutez /// avant cette function
 
 ## Warning
 
 - **Module :** rust
 - **Message :** Function 'la_requete_json_accepte_les_mains_nues_et_signale_l_usure' sans documentation
-- **line :** 1495
+- **line :** 1511
 - **suggestion :** Ajoutez /// avant cette function
 
 ---
