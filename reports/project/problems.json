@@ -1278,6 +1278,30 @@
         "module": "markdown"
     },
     {
+        "file": "V1 Map/Fiche The Last Signal - Carte 3D.md",
+        "severity": "warning",
+        "message": "Ligne 68 > 120 caractères.",
+        "module": "markdown"
+    },
+    {
+        "file": "V1 Map/Fiche The Last Signal - Carte 3D.md",
+        "severity": "warning",
+        "message": "Ligne 76 > 120 caractères.",
+        "module": "markdown"
+    },
+    {
+        "file": "V1 Map/Fiche The Last Signal - Carte 3D.md",
+        "severity": "warning",
+        "message": "Ligne 80 > 120 caractères.",
+        "module": "markdown"
+    },
+    {
+        "file": "V1 Map/Fiche The Last Signal - Carte 3D.md",
+        "severity": "warning",
+        "message": "Ligne 86 > 120 caractères.",
+        "module": "markdown"
+    },
+    {
         "file": "lychee/out.md",
         "severity": "warning",
         "message": "Ligne 1 > 120 caractères.",
@@ -11595,6 +11619,12 @@
         "file": "docs_JP/Docu instalation JP.md",
         "severity": "warning",
         "message": "docs_JP/Docu instalation JP.md:2 titre sans ligne vide avant.",
+        "module": "titles"
+    },
+    {
+        "file": "V1 Map/Fiche The Last Signal - Carte 3D.md",
+        "severity": "warning",
+        "message": "V1 Map/Fiche The Last Signal - Carte 3D.md:46 titre sans ligne vide avant.",
         "module": "titles"
     },
     {
