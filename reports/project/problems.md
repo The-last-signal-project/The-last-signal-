@@ -1,14 +1,14 @@
 # Documentation Problems
 
-Generated: 2026-12-22 18:18:39
+Generated: 2026-12-22 18:31:44
 
 ## Summary
 
 |Type|Count|
 |---|---:|
 |Errors|473|
-|Warnings|8962|
-|**Total**|**9440**|
+|Warnings|8967|
+|**Total**|**9445**|
 
 ---
 
@@ -15368,6 +15368,35 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 
 - **Module :** titles
 - **Message :** SECURITY.md:86 titre sans ligne vide avant.
+
+---
+
+# V1 Map/Fiche The Last Signal - Carte 3D.md
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 68 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 76 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 80 > 120 caractères.
+
+## Warning
+
+- **Module :** markdown
+- **Message :** Ligne 86 > 120 caractères.
+
+## Warning
+
+- **Module :** titles
+- **Message :** V1 Map/Fiche The Last Signal - Carte 3D.md:46 titre sans ligne vide avant.
 
 ---
 
