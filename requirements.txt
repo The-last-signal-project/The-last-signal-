@@ -12,3 +12,5 @@ interrogate==1.7.0
 cryptography==51.0.1
 markdown==3.11.4
 Pillow==13.0.0
+glfw
+PyOpenGL
