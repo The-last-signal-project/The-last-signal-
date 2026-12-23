@@ -13,7 +13,7 @@
 edition = "2021"
 rust-version = "1.77"
 name = "thiserror"
-version = "2.0.21"
+version = "2.0.23"
 authors = ["David Tolnay <dtolnay@gmail.com>"]
 build = "build.rs"
 autolib = false
@@ -103,7 +103,7 @@ name = "test_transparent"
 path = "tests/test_transparent.rs"
 
 [dependencies.thiserror-impl]
-version = "=2.0.21"
+version = "=2.0.23"
 
 [dev-dependencies.anyhow]
 version = "1.0.73"
@@ -115,5 +115,5 @@ version = "1.0.18"
 version = "1.0.13"
 
 [dev-dependencies.trybuild]
-version = "1.0.108"
+version = "1.0.125"
 features = ["diff"]
