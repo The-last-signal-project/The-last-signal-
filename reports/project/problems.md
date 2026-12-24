@@ -1,6 +1,6 @@
 # Documentation Problems
 
-Generated: 2026-12-24 22:25:07
+Generated: 2026-12-24 22:35:48
 
 ## Summary
 
@@ -39810,7 +39810,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/mio/README.md:153 titre dupliqué (déjà présent dans server_rust/vendor/wasm-bindgen/README.md:109).
+- **Message :** server_rust/vendor/mio/README.md:153 titre dupliqué (déjà présent dans server_rust/vendor/wasm-bindgen/README.md:102).
 
 ## Warning
 
@@ -51227,12 +51227,12 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/wasm-bindgen/README.md:126 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/README.md:18).
+- **Message :** server_rust/vendor/wasm-bindgen/README.md:120 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/README.md:18).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/wasm-bindgen/README.md:137 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/README.md:27).
+- **Message :** server_rust/vendor/wasm-bindgen/README.md:131 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/README.md:27).
 
 ---
 

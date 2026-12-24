@@ -1,5 +1,5 @@
 {
-    "generated": "2026-12-24T22:25:06.809788",
+    "generated": "2026-12-24T22:35:47.969912",
     "score": 64,
     "status": "Bon",
     "scores": {
@@ -20978,13 +20978,13 @@
                 {
                     "file": "server_rust/vendor/wasm-bindgen/README.md",
                     "severity": "warning",
-                    "message": "server_rust/vendor/wasm-bindgen/README.md:126 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/README.md:18).",
+                    "message": "server_rust/vendor/wasm-bindgen/README.md:120 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/README.md:18).",
                     "module": "titles"
                 },
                 {
                     "file": "server_rust/vendor/wasm-bindgen/README.md",
                     "severity": "warning",
-                    "message": "server_rust/vendor/wasm-bindgen/README.md:137 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/README.md:27).",
+                    "message": "server_rust/vendor/wasm-bindgen/README.md:131 titre dupliqué (déjà présent dans server_rust/vendor/crypto-common/README.md:27).",
                     "module": "titles"
                 },
                 {
@@ -27650,7 +27650,7 @@
                 {
                     "file": "server_rust/vendor/mio/README.md",
                     "severity": "warning",
-                    "message": "server_rust/vendor/mio/README.md:153 titre dupliqué (déjà présent dans server_rust/vendor/wasm-bindgen/README.md:109).",
+                    "message": "server_rust/vendor/mio/README.md:153 titre dupliqué (déjà présent dans server_rust/vendor/wasm-bindgen/README.md:102).",
                     "module": "titles"
                 },
                 {
