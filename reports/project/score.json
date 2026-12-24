@@ -1,5 +1,5 @@
 {
-    "generated": "2026-12-24T17:18:13.866636",
+    "generated": "2026-12-24T17:30:12.153978",
     "score": 64,
     "status": "Bon",
     "scores": {
@@ -11,7 +11,7 @@
         "rust": 0,
         "organization": 95
     },
-    "problem_count": 9440,
+    "problem_count": 9445,
     "details": {
         "markdown": {
             "score": 45,
@@ -4957,6 +4957,30 @@
                     "file": "docs_ENG/gdd/32_CARTE_ENG.md",
                     "severity": "warning",
                     "message": "Ligne 21 > 120 caractères.",
+                    "module": "markdown"
+                },
+                {
+                    "file": "Map 3D/V1/Fiche The Last Signal - Carte 3D.md",
+                    "severity": "warning",
+                    "message": "Ligne 68 > 120 caractères.",
+                    "module": "markdown"
+                },
+                {
+                    "file": "Map 3D/V1/Fiche The Last Signal - Carte 3D.md",
+                    "severity": "warning",
+                    "message": "Ligne 76 > 120 caractères.",
+                    "module": "markdown"
+                },
+                {
+                    "file": "Map 3D/V1/Fiche The Last Signal - Carte 3D.md",
+                    "severity": "warning",
+                    "message": "Ligne 80 > 120 caractères.",
+                    "module": "markdown"
+                },
+                {
+                    "file": "Map 3D/V1/Fiche The Last Signal - Carte 3D.md",
+                    "severity": "warning",
+                    "message": "Ligne 86 > 120 caractères.",
                     "module": "markdown"
                 },
                 {
@@ -11799,6 +11823,12 @@
                     "file": "docs_ENG/gdd/README_ENG.md",
                     "severity": "warning",
                     "message": "docs_ENG/gdd/README_ENG.md:2 titre sans ligne vide avant.",
+                    "module": "titles"
+                },
+                {
+                    "file": "Map 3D/V1/Fiche The Last Signal - Carte 3D.md",
+                    "severity": "warning",
+                    "message": "Map 3D/V1/Fiche The Last Signal - Carte 3D.md:46 titre sans ligne vide avant.",
                     "module": "titles"
                 },
                 {

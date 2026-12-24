@@ -1,6 +1,6 @@
 Documentation Quality Report
 
-**Date :** 2026-12-24 17:18:13
+**Date :** 2026-12-24 17:30:12
 
 # 64/100
 
@@ -19210,6 +19210,38 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## ⚠️ Warning
 - **Module :** titles
 - **Message :** LINUX_COMMANDS_ENG.md:6 titre sans ligne vide avant.
+
+- **module :** titles
+
+# 📄 Map 3D/V1/Fiche The Last Signal - Carte 3D.md
+
+## ⚠️ Warning
+- **Module :** markdown
+- **Message :** Ligne 68 > 120 caractères.
+
+- **module :** markdown
+
+## ⚠️ Warning
+- **Module :** markdown
+- **Message :** Ligne 76 > 120 caractères.
+
+- **module :** markdown
+
+## ⚠️ Warning
+- **Module :** markdown
+- **Message :** Ligne 80 > 120 caractères.
+
+- **module :** markdown
+
+## ⚠️ Warning
+- **Module :** markdown
+- **Message :** Ligne 86 > 120 caractères.
+
+- **module :** markdown
+
+## ⚠️ Warning
+- **Module :** titles
+- **Message :** Map 3D/V1/Fiche The Last Signal - Carte 3D.md:46 titre sans ligne vide avant.
 
 - **module :** titles
 
