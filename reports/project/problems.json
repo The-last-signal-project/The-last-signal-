@@ -4932,6 +4932,30 @@
         "module": "markdown"
     },
     {
+        "file": "Map 3D/V1/Fiche The Last Signal - Carte 3D.md",
+        "severity": "warning",
+        "message": "Ligne 68 > 120 caractères.",
+        "module": "markdown"
+    },
+    {
+        "file": "Map 3D/V1/Fiche The Last Signal - Carte 3D.md",
+        "severity": "warning",
+        "message": "Ligne 76 > 120 caractères.",
+        "module": "markdown"
+    },
+    {
+        "file": "Map 3D/V1/Fiche The Last Signal - Carte 3D.md",
+        "severity": "warning",
+        "message": "Ligne 80 > 120 caractères.",
+        "module": "markdown"
+    },
+    {
+        "file": "Map 3D/V1/Fiche The Last Signal - Carte 3D.md",
+        "severity": "warning",
+        "message": "Ligne 86 > 120 caractères.",
+        "module": "markdown"
+    },
+    {
         "file": "CHANGELOG_ENG.md",
         "severity": "warning",
         "message": "Espace en fin de ligne (95).",
@@ -11757,6 +11781,12 @@
         "file": "docs_ENG/gdd/README_ENG.md",
         "severity": "warning",
         "message": "docs_ENG/gdd/README_ENG.md:2 titre sans ligne vide avant.",
+        "module": "titles"
+    },
+    {
+        "file": "Map 3D/V1/Fiche The Last Signal - Carte 3D.md",
+        "severity": "warning",
+        "message": "Map 3D/V1/Fiche The Last Signal - Carte 3D.md:46 titre sans ligne vide avant.",
         "module": "titles"
     },
     {
