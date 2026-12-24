@@ -16,6 +16,10 @@
 //! `panic=abort` builds. Support for `panic=abort` may be added in a future
 //! release.
 //!
+//! On Emscripten [`set_on_abort`] is driven from Emscripten's `Module.onAbort`
+//! and fires with either panic strategy; [`schedule_reinit()`] is a no-op
+//! there, since Emscripten owns instantiation.
+//!
 //! # Reinit
 //!
 //! [`schedule_reinit()`] signals that the instance should be reinitialized.

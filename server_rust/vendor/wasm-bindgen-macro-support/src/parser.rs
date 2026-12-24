@@ -10,6 +10,7 @@ use quote::ToTokens;
 use syn::ext::IdentExt;
 use syn::parse::{Parse, ParseStream, Result as SynResult};
 use syn::spanned::Spanned;
+use syn::visit::Visit;
 use syn::visit_mut::VisitMut;
 use syn::Token;
 use syn::{ItemFn, Lit, MacroDelimiter, ReturnType};
@@ -110,6 +111,7 @@ macro_rules! attrgen {
             (no_upcast, false, NoUpcast(Span)),
             (no_promising, false, NoPromising(Span)),
             (no_into_js_generic, false, NoIntoJsGeneric(Span)),
+            (no_from_js_value, false, NoFromJsValue(Span)),
             (vendor_prefix, false, VendorPrefix(Span, Ident)),
             (variadic, false, Variadic(Span)),
             (typescript_custom_section, false, TypescriptCustomSection(Span)),
@@ -673,6 +675,7 @@ impl ConvertToAst<&ast::Program> for &mut syn::ItemStruct {
 
         let is_inspectable = attrs.inspectable().is_some();
         let getter_with_clone = attrs.getter_with_clone();
+        let struct_readonly = attrs.readonly().is_some();
         let js_namespace = attrs.js_namespace().map(|(ns, _)| ns.0);
         let qualified_name = wasm_bindgen_shared::qualified_name(js_namespace.as_deref(), &js_name);
         let mut parent_count = 0usize;
@@ -716,7 +719,7 @@ impl ConvertToAst<&ast::Program> for &mut syn::ItemStruct {
                 rust_name: member,
                 js_name: js_field_name,
                 struct_name: self.ident.clone(),
-                readonly: field_attrs.readonly().is_some(),
+                readonly: field_attrs.readonly().is_some() || struct_readonly,
                 ty: field.ty.clone(),
                 getter: Ident::new(&getter, Span::call_site()),
                 setter: Ident::new(&setter, Span::call_site()),
@@ -1019,7 +1022,12 @@ impl<'a>
         )?;
         let catch = opts.catch().is_some();
         let variadic = opts.variadic().is_some();
-        let js_ret = if catch {
+        let catch_rejects = catch
+            && wasm
+                .ret
+                .as_ref()
+                .is_some_and(|ret| last_segment_is(&ret.r#type, "Promise"));
+        let js_ret = if catch && !catch_rejects {
             // TODO: this assumes a whole bunch:
             //
             // * The outer type is actually a `Result`
@@ -1327,6 +1335,7 @@ impl<'a>
             kind,
             js_ret,
             catch,
+            catch_rejects,
             variadic,
             structural: opts.structural().is_some() || opts.r#final().is_none(),
             rust_name: self.sig.ident,
@@ -1395,6 +1404,7 @@ impl<'a>
         let no_upcast = attrs.no_upcast().is_some();
         let no_promising = attrs.no_promising().is_some();
         let no_into_js_generic = attrs.no_into_js_generic().is_some();
+        let no_from_js_value = attrs.no_from_js_value().is_some();
         for (used, attr) in attrs.attrs.iter() {
             match attr {
                 BindgenAttr::Extends(_, e) => {
@@ -1438,6 +1448,7 @@ impl<'a>
             no_upcast,
             no_promising,
             no_into_js_generic,
+            no_from_js_value,
             wasm_bindgen: program.wasm_bindgen.clone(),
             generics: generics.unwrap_or(self.generics),
         }))
@@ -1667,6 +1678,33 @@ fn function_from_decl(
             sig.generics,
             "can't #[wasm_bindgen] functions with lifetime or type parameters"
         );
+    }
+
+    // For free functions, `Self` in a signature usually means the surrounding
+    // impl block is missing #[wasm_bindgen]. Leave the existing receiver
+    // diagnostic below in charge when the signature already has a self argument.
+    if matches!(position, FunctionPosition::Free) && sig.receiver().is_none() {
+        struct FindSelf(Option<Span>);
+        impl<'ast> Visit<'ast> for FindSelf {
+            fn visit_ident(&mut self, ident: &'ast Ident) {
+                if self.0.is_none() && ident == "Self" {
+                    self.0 = Some(ident.span());
+                }
+            }
+
+            // Nested items bind their own `Self`.
+            fn visit_item(&mut self, _: &'ast syn::Item) {}
+        }
+
+        let mut find = FindSelf(None);
+        find.visit_signature(&sig);
+        if let Some(span) = find.0 {
+            return Err(Diagnostic::span_error(
+                span,
+                "the `Self` type is only allowed for functions in `impl` blocks.\n\n\
+                If the function is already in an `impl` block, did you perhaps forget to add `#[wasm_bindgen]` to the `impl` block?",
+            ));
+        }
     }
 
     let paren_span = sig.paren_token.span.join();
@@ -3860,8 +3898,46 @@ fn main(program: &ast::Program, mut f: ItemFn, tokens: &mut TokenStream) -> Resu
     Ok(())
 }
 
+fn last_segment_is(ty: &syn::Type, name: &str) -> bool {
+    match get_ty(ty) {
+        syn::Type::Path(syn::TypePath {
+            qself: None, path, ..
+        }) => path.segments.last().is_some_and(|seg| seg.ident == name),
+        _ => false,
+    }
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn free_signature_self_in_nested_item_is_ignored() {
+        use super::{function_from_decl, BindgenAttrs, FunctionPosition};
+
+        let sig: syn::Signature = syn::parse_quote! {
+            fn with_const(
+                value: Wrapper<{
+                    struct Local;
+                    impl Local {
+                        const VALUE: Self = Self;
+                        const N: usize = 1;
+                    }
+                    Local::N
+                }>
+            )
+        };
+        let name = sig.ident.clone();
+        let result = function_from_decl(
+            &name,
+            &BindgenAttrs::default(),
+            sig,
+            Vec::new(),
+            syn::parse_quote!(pub),
+            FunctionPosition::Free,
+            None,
+        );
+        assert!(result.is_ok());
+    }
+
     #[test]
     fn test_try_unescape() {
         use super::try_unescape;

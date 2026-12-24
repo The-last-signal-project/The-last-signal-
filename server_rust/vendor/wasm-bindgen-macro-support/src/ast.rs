@@ -207,6 +207,9 @@ pub struct ImportFunction {
     pub js_ret: Option<syn::Type>,
     /// Whether to catch JS exceptions
     pub catch: bool,
+    /// `catch` on a `Promise<..>` return: a synchronous throw is returned
+    /// through `FromCaughtException` as a rejected promise.
+    pub catch_rejects: bool,
     /// Whether the function is variadic on the JS side
     pub variadic: bool,
     /// Whether the function should use structural type checking
@@ -382,6 +385,8 @@ pub struct ImportType {
     pub no_promising: bool,
     /// If present, don't generate an `IntoJsGeneric` impl
     pub no_into_js_generic: bool,
+    /// If present, don't generate a `From<JsValue>` impl
+    pub no_from_js_value: bool,
     /// Path to wasm_bindgen
     pub wasm_bindgen: Path,
     /// Validated generics

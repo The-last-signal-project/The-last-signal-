@@ -13,7 +13,7 @@
 edition = "2021"
 rust-version = "1.81"
 name = "wasm-bindgen"
-version = "0.2.130"
+version = "0.2.131"
 authors = ["The wasm-bindgen Developers"]
 build = "build.rs"
 include = [
@@ -72,10 +72,10 @@ version = "1.0"
 optional = true
 
 [dependencies.wasm-bindgen-macro]
-version = "=0.2.130"
+version = "=0.2.131"
 
 [dependencies.wasm-bindgen-shared]
-version = "=0.2.130"
+version = "=0.2.131"
 
 [dev-dependencies]
 
@@ -84,7 +84,7 @@ version = "1.0.6"
 package = "rustversion"
 
 [target.'cfg(all(target_os = "emscripten", wasm_bindgen_unstable_tokio))'.dev-dependencies.tokio]
-version = "1"
+version = "1.55"
 features = [
     "rt",
     "time",

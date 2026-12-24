@@ -104,6 +104,13 @@ const _: () = {
     #[cfg(all(target_os = "emscripten", wasm_bindgen_unstable_jspi))]
     #[link_section = "__wasm_bindgen_emscripten_jspi_marker"]
     static __WASM_BINDGEN_EMSCRIPTEN_JSPI_MARKER: [u8; 1] = [1];
+
+    /// A custom data section telling the CLI that the runtime was built with
+    /// `panic=abort`. The CLI can't tell from the module itself because the
+    /// sysroot includes exception handling instructions.
+    #[cfg(all(target_os = "emscripten", panic = "abort"))]
+    #[link_section = "__wasm_bindgen_emscripten_panic_abort_marker"]
+    static __WASM_BINDGEN_EMSCRIPTEN_PANIC_ABORT_MARKER: [u8; 1] = [1];
 };
 
 macro_rules! externs {
@@ -150,9 +157,11 @@ pub mod convert;
 pub mod describe;
 mod link;
 mod nullable;
+mod safe_integer;
 pub mod sys;
 
 pub use crate::nullable::Nullable;
+pub use crate::safe_integer::{SafeI64, SafeInteger, SafeIntegerPrimitive, SafeU64};
 
 #[cfg(wbg_reference_types)]
 mod externref;
@@ -170,6 +179,9 @@ pub use crate::cast::JsCast;
 
 mod parent;
 pub use crate::parent::Parent;
+
+mod exported_class;
+pub use crate::exported_class::ExportedClass;
 
 mod cache;
 pub use cache::intern::{intern, unintern};
@@ -1174,15 +1186,8 @@ impl TryFromJsValue for () {
 }
 
 impl<T: TryFromJsValue> TryFromJsValue for Option<T> {
-    const NULLABLE: bool = !T::NULLABLE;
-
     fn try_from_js_value_ref(value: &JsValue) -> Option<Self> {
-        let none = if T::NULLABLE {
-            value.is_undefined()
-        } else {
-            value.is_null_or_undefined()
-        };
-        if none {
+        if value.is_null_or_undefined() {
             Some(None)
         } else {
             T::try_from_js_value_ref(value).map(Some)
@@ -1191,8 +1196,6 @@ impl<T: TryFromJsValue> TryFromJsValue for Option<T> {
 }
 
 impl<T: TryFromJsValue> TryFromJsValue for Nullable<T> {
-    const NULLABLE: bool = true;
-
     fn try_from_js_value_ref(value: &JsValue) -> Option<Self> {
         if value.is_null() {
             Some(Nullable::Null)
@@ -1372,16 +1375,40 @@ externs! {
         fn __wbindgen_object_drop_ref(idx: u32) -> ();
 
         fn __wbindgen_describe(v: u32) -> ();
-        // Marker terminating a descriptor function, signaling to the CLI that
-        // the parent function is a monomorphisation to be discovered,
-        // interpreted, and rewritten to a manufactured JS binding. The
-        // descriptor stream preceding this call carries a length-prefixed
-        // `shim` key followed by the concrete `FUNCTION` signature for this
-        // monomorphisation. A non-empty key identifies which generic-import AST
-        // entry supplies the JS binding metadata; an empty key marks a `wbg_cast`
-        // identity adapter (see `__rt::wbg_cast`).
-        fn __wbindgen_describe_generic_import(func: *const (), prims: *const ()) -> *const ();
     }
+}
+
+// Marker terminating a descriptor function, signaling to the CLI that the
+// parent function is a monomorphisation to be discovered, interpreted, and
+// rewritten to a manufactured JS binding. The descriptor stream preceding
+// this call carries a length-prefixed `shim` key followed by the concrete
+// `FUNCTION` signature for this monomorphisation. A non-empty key identifies
+// which generic-import AST entry supplies the JS binding metadata; an empty
+// key marks a `wbg_cast` identity adapter (see `__rt::wbg_cast`).
+//
+// With `panic=unwind` it is `C-unwind`, so that the shim calling it can't be
+// inferred unable to unwind, which would drop the landing pads at the shim's
+// call sites that the CLI turns into JS calls (see `throwing_import_block` in
+// `wasm-bindgen-macro-support`).
+#[cfg(all(target_family = "wasm", not(target_os = "wasi"), panic = "unwind"))]
+#[link(wasm_import_module = "__wbindgen_placeholder__")]
+extern "C-unwind" {
+    fn __wbindgen_describe_generic_import(func: *const (), prims: *const ()) -> *const ();
+}
+
+#[cfg(all(target_family = "wasm", not(target_os = "wasi"), not(panic = "unwind")))]
+#[link(wasm_import_module = "__wbindgen_placeholder__")]
+extern "C" {
+    fn __wbindgen_describe_generic_import(func: *const (), prims: *const ()) -> *const ();
+}
+
+#[cfg(not(all(target_family = "wasm", not(target_os = "wasi"))))]
+#[allow(unused_variables)]
+unsafe extern "C" fn __wbindgen_describe_generic_import(
+    func: *const (),
+    prims: *const (),
+) -> *const () {
+    panic!("function not implemented on non-wasm32 targets")
 }
 
 /// One past the last fixed `externref` table slot: the reserved constants

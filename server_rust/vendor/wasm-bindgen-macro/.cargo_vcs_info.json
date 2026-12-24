@@ -1,6 +1,6 @@
 {
   "git": {
-    "sha1": "c93b8ae848d4d9e6beaeaf9516e18a7cadd818a2"
+    "sha1": "8b1d0ffa7a9ac8cf50caa1faf43351628d0d889f"
   },
   "path_in_vcs": "crates/macro"
 }

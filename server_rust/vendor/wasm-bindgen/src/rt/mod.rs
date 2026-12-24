@@ -88,9 +88,12 @@ pub fn wbg_cast<From: IntoWasmAbi, To: FromWasmAbi>(value: From) -> To {
     //   descriptors, what we get is actually a general JS cast going via
     //   Rust input type -> ABI -> JS value -> Rust output type chain.
 
+    // `C-unwind`, as the CLI redirects calls to this shim to a JS conversion,
+    // which can throw. As a Rust function, it needs no `cfg(panic)`: under
+    // `panic=abort`, calls to it get no landing pad.
     #[inline(never)]
     #[cfg_attr(wasm_bindgen_unstable_test_coverage, coverage(off))]
-    unsafe extern "C" fn breaks_if_inlined<From: IntoWasmAbi, To: FromWasmAbi>(
+    unsafe extern "C-unwind" fn breaks_if_inlined<From: IntoWasmAbi, To: FromWasmAbi>(
         prim1: <From::Abi as WasmAbi>::Prim1,
         prim2: <From::Abi as WasmAbi>::Prim2,
         prim3: <From::Abi as WasmAbi>::Prim3,
@@ -973,6 +976,13 @@ pub static mut __abort_handler: fn() = NO_OP_PTR;
 /// builds. On `panic=abort` builds the abort machinery is only emitted when
 /// `wasm-bindgen` is run with `--force-enable-abort-handler`; without that flag
 /// the handler is registered but never fires.
+///
+/// On Emscripten the callback is driven by Emscripten's own `abort()`: the
+/// generated glue hooks `Module.onAbort` (wrapping one the embedder set) and
+/// calls the handler from there, so it fires on the instance's first abort
+/// regardless of the panic strategy, including `panic=abort` panics and
+/// `std::process::abort()`, before the embedder's `onAbort` runs. This needs
+/// `onAbort` in Emscripten's `INCOMING_MODULE_JS_API`, as it is by default.
 pub fn set_on_abort(f: fn()) -> Option<fn()> {
     let prev = unsafe { __abort_handler };
     unsafe {
@@ -985,6 +995,18 @@ pub fn set_on_abort(f: fn()) -> Option<fn()> {
     } else {
         None
     }
+}
+
+/// Runs the [`set_on_abort`] handler. Exported on Emscripten for the
+/// generated `Module.onAbort` wrapper to call: rustc doesn't export statics
+/// there, so the glue can't reach `__abort_handler` through memory the way
+/// it does on other targets, and a call into wasm needs no address at all.
+/// `C-unwind` so that a panicking handler under `panic=unwind` surfaces as
+/// an exception the glue can swallow rather than a second abort.
+#[cfg(target_os = "emscripten")]
+#[no_mangle]
+pub extern "C-unwind" fn __wbg_call_abort_hook() {
+    unsafe { (__abort_handler)() }
 }
 
 /// Schedule the instance for reinitialization before the next export call.
@@ -1019,31 +1041,18 @@ pub trait IntoJsResult {
     fn into_js_result(self) -> Result<JsValue, JsValue>;
 }
 
-impl IntoJsResult for () {
+// The resolved value crosses exactly as a sync return of `T` would, while
+// the rejection coerces through `Into<JsValue>` like a sync `Result` throw.
+impl<T: IntoWasmAbi> IntoJsResult for T {
     fn into_js_result(self) -> Result<JsValue, JsValue> {
-        Ok(JsValue::undefined())
+        Ok(wbg_cast(self))
     }
 }
 
-impl<T: Into<JsValue>> IntoJsResult for T {
-    fn into_js_result(self) -> Result<JsValue, JsValue> {
-        Ok(self.into())
-    }
-}
-
-impl<T: Into<JsValue>, E: Into<JsValue>> IntoJsResult for Result<T, E> {
+impl<T: IntoWasmAbi, E: Into<JsValue>> IntoJsResult for Result<T, E> {
     fn into_js_result(self) -> Result<JsValue, JsValue> {
         match self {
-            Ok(e) => Ok(e.into()),
-            Err(e) => Err(e.into()),
-        }
-    }
-}
-
-impl<E: Into<JsValue>> IntoJsResult for Result<(), E> {
-    fn into_js_result(self) -> Result<JsValue, JsValue> {
-        match self {
-            Ok(()) => Ok(JsValue::undefined()),
+            Ok(v) => Ok(wbg_cast(v)),
             Err(e) => Err(e.into()),
         }
     }

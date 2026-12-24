@@ -40,6 +40,7 @@ use alloc::rc::Rc;
 use core::cell::RefCell;
 use core::fmt;
 use core::future::{Future, IntoFuture};
+use core::mem;
 use core::panic::AssertUnwindSafe;
 use core::pin::Pin;
 use core::task::{Context, Poll, Waker};
@@ -65,6 +66,49 @@ use wasm_bindgen::{prelude::*, JsError, JsGeneric};
 pub mod stream;
 
 mod queue;
+
+#[cfg(all(target_os = "emscripten", wasm_bindgen_unstable_tokio))]
+pub mod tokio;
+
+/// Stand-in for unsupported targets: `#[wasm_bindgen(experimental_tokio)]`
+/// expansions still resolve, and the unsatisfiable bound reports why at the
+/// attribute instead of as an unresolved path.
+#[cfg(not(all(target_os = "emscripten", wasm_bindgen_unstable_tokio)))]
+#[doc(hidden)]
+pub mod tokio {
+    #[diagnostic::on_unimplemented(
+        message = "`#[wasm_bindgen(experimental_tokio)]` is only supported on the \
+                   `wasm32-unknown-emscripten` target with `--cfg wasm_bindgen_unstable_tokio`",
+        label = "this async export is driven on a tokio event loop"
+    )]
+    pub trait ExperimentalTokioSupported {}
+
+    pub struct EventLoop;
+
+    impl EventLoop {
+        pub fn new() -> EventLoop {
+            EventLoop
+        }
+
+        pub fn current() -> EventLoop {
+            EventLoop
+        }
+
+        pub fn schedule<F: ExperimentalTokioSupported, C>(&self, _future: F, _on_complete: C) {
+            unreachable!()
+        }
+    }
+
+    pub fn block_on<F: ExperimentalTokioSupported + core::future::Future>(_future: F) -> F::Output {
+        unreachable!()
+    }
+
+    pub fn block_on_isolated<F: ExperimentalTokioSupported + core::future::Future>(
+        _future: F,
+    ) -> F::Output {
+        unreachable!()
+    }
+}
 
 mod task {
     use cfg_if::cfg_if;
@@ -137,13 +181,19 @@ pub fn jspi_block_on_promise(promise: &Promise) -> Result<JsValue, JsValue> {
     jspi::suspend(promise)
 }
 
-struct Inner<T = JsValue, E = JsValue> {
-    result: Option<Result<T, E>>,
-    task: Option<Waker>,
-    callbacks: Option<(
-        Closure<dyn FnMut(T) -> Result<(), JsError>>,
-        Closure<dyn FnMut(E) -> Result<(), JsError>>,
-    )>,
+enum Inner<T = JsValue, E = JsValue> {
+    /// `then` has not returned yet.
+    Init,
+    Pending {
+        task: Option<Waker>,
+        callbacks: (
+            Closure<dyn FnMut(T) -> Result<(), JsError>>,
+            Closure<dyn FnMut(JsValue) -> Result<(), JsError>>,
+        ),
+    },
+    Ready(Result<T, E>),
+    /// The result was returned, or the future was dropped.
+    Done,
 }
 
 /// A Rust `Future` backed by a JavaScript `Promise`.
@@ -154,9 +204,9 @@ struct Inner<T = JsValue, E = JsValue> {
 /// with the JavaScript `Promise`.
 ///
 /// A `JsFuture<T, E>` built from a `Promise<T, E>` resolves to
-/// `Result<T, E>`: the fulfilled value is converted as a `T` and the
-/// rejection reason as an `E`, both unchecked, just as JS could have
-/// settled the promise with anything.
+/// `Result<T, E>`. The fulfilled value is converted as a `T`, unchecked, as
+/// any declared return is. The rejection reason is whatever JS threw, so it
+/// converts through `E: From<JsValue>`, as a `catch` import's error does.
 ///
 /// Currently this type is constructed with `JsFuture::from`.
 pub struct JsFuture<T = JsValue, E = JsValue> {
@@ -190,45 +240,46 @@ impl<T, E> fmt::Debug for JsFuture<T, E> {
 // no layout equivalence with `JsValue` is required at this seam — the
 // per-type `from_abi` does the conversion (e.g. for dynamic unions it
 // runs the variant dispatcher).
-impl<T: FromWasmAbi + 'static, E: FromWasmAbi + 'static> From<Promise<T, E>> for JsFuture<T, E> {
+impl<T: FromWasmAbi + 'static, E: From<JsValue> + 'static> From<Promise<T, E>> for JsFuture<T, E> {
     fn from(js: Promise<T, E>) -> JsFuture<T, E> {
         // Use the `then` method to schedule two callbacks, one for the
         // resolved value and one for the rejected value. We're currently
         // assuming that JS engines will unconditionally invoke precisely one of
         // these callbacks, no matter what.
         //
-        // Ideally we'd have a way to cancel the callbacks getting invoked and
-        // free up state ourselves when this `JsFuture` is dropped. We don't
-        // have that, though, and one of the callbacks is likely always going to
-        // be invoked.
-        //
-        // As a result we need to make sure that no matter when the callbacks
-        // are invoked they are valid to be called at any time, which means they
-        // have to be self-contained. Through the `Closure::once` and some
-        // `Rc`-trickery we can arrange for both instances of `Closure`, and the
-        // `Rc`, to all be destroyed once the first one is called.
-        let state = Rc::new(RefCell::new(Inner::<T, E> {
-            result: None,
-            task: None,
-            callbacks: None,
-        }));
+        // We have no way to cancel the callbacks getting invoked when this
+        // `JsFuture` is dropped, so no matter when they are invoked they have
+        // to be valid to call, which means they have to be self-contained.
+        // Through the `Closure::once` and some `Rc`-trickery we can arrange
+        // for both instances of `Closure`, and the `Rc`, to all be destroyed
+        // once the first one is called. A `JsFuture` dropped before that
+        // hands them to the JS GC instead, see its `Drop`.
+        let state = Rc::new(RefCell::new(Inner::<T, E>::Init));
 
         fn finish<T, E>(state: &RefCell<Inner<T, E>>, val: Result<T, E>) {
             let task = {
                 let mut state = state.borrow_mut();
-                assert!(
-                    state.callbacks.is_some(),
-                    "finish: callbacks should be Some"
-                );
-                assert!(state.result.is_none(), "finish: result should be None");
+                match mem::replace(&mut *state, Inner::Done) {
+                    Inner::Pending { task, callbacks } => {
+                        // First up drop our closures as they'll never be
+                        // invoked again and this is our chance to clean up
+                        // their state.
+                        drop(callbacks);
 
-                // First up drop our closures as they'll never be invoked again and
-                // this is our chance to clean up their state.
-                drop(state.callbacks.take());
-
-                // Next, store the value into the internal state.
-                state.result = Some(val);
-                state.task.take()
+                        // Next, store the value into the internal state.
+                        *state = Inner::Ready(val);
+                        task
+                    }
+                    // A dropped `JsFuture` has no use for `val`.
+                    Inner::Done => return,
+                    // Left in place so that a second synchronous call
+                    // panics as well.
+                    Inner::Init => {
+                        *state = Inner::Init;
+                        panic!("finish: called before `then` returned")
+                    }
+                    Inner::Ready(_) => panic!("finish: called twice"),
+                }
             };
 
             // And then finally if any task was waiting on the value wake it up and
@@ -248,15 +299,19 @@ impl<T: FromWasmAbi + 'static, E: FromWasmAbi + 'static> From<Promise<T, E>> for
 
         let reject = {
             let state = AssertUnwindSafe(state.clone());
-            Closure::once(move |val: E| {
-                finish(&*state, Err(val));
+            Closure::once(move |val: JsValue| {
+                finish(&*state, Err(E::from(val)));
                 Ok(())
             })
         };
 
+        let js: Promise<T> = js.unchecked_into();
         let _ = js.then_with_reject(&resolve, &reject);
 
-        state.borrow_mut().callbacks = Some((resolve, reject));
+        *state.borrow_mut() = Inner::Pending {
+            task: None,
+            callbacks: (resolve, reject),
+        };
 
         JsFuture { inner: state }
     }
@@ -268,19 +323,41 @@ impl<T, E> Future for JsFuture<T, E> {
     fn poll(self: Pin<&mut Self>, cx: &mut Context) -> Poll<Self::Output> {
         let mut inner = self.inner.borrow_mut();
 
-        // If our value has come in then we return it...
-        if let Some(val) = inner.result.take() {
-            return Poll::Ready(val);
+        // If our value has yet to come in then we arrange ourselves to get
+        // woken up once it does...
+        if let Inner::Pending { task, .. } = &mut *inner {
+            *task = Some(cx.waker().clone());
+            return Poll::Pending;
         }
 
-        // ... otherwise we arrange ourselves to get woken up once the value
-        // does come in
-        inner.task = Some(cx.waker().clone());
-        Poll::Pending
+        // ... otherwise we return it
+        match mem::replace(&mut *inner, Inner::Done) {
+            Inner::Ready(val) => Poll::Ready(val),
+            _ => Poll::Pending,
+        }
     }
 }
 
-impl<T: FromWasmAbi + 'static, E: FromWasmAbi + 'static> IntoFuture for Promise<T, E> {
+impl<T, E> Drop for JsFuture<T, E> {
+    fn drop(&mut self) {
+        if let Ok(mut inner) = self.inner.try_borrow_mut() {
+            // Still pending: the callbacks own the state, and the state owns
+            // them, until the promise settles. A promise that never does
+            // would keep both for good, so they go to the JS GC, which frees
+            // them with the promise.
+            if let Inner::Pending {
+                callbacks: (resolve, reject),
+                ..
+            } = mem::replace(&mut *inner, Inner::Done)
+            {
+                drop(resolve.into_js_value());
+                drop(reject.into_js_value());
+            }
+        }
+    }
+}
+
+impl<T: FromWasmAbi + 'static, E: From<JsValue> + 'static> IntoFuture for Promise<T, E> {
     type Output = Result<T, E>;
     type IntoFuture = JsFuture<T, E>;
 
@@ -364,6 +441,9 @@ where
     Promise::new(&mut move |resolve, reject| {
         let future = future.take().unwrap_throw();
         spawn_local(async move {
+            // A future whose poll panicked is dropped by the end of this
+            // statement and never polled again. `#[wasm_bindgen]` async
+            // exports rely on this to assert their future `UnwindSafe`.
             let res = future.catch_unwind().await;
             match res {
                 Ok(Ok(val)) => {
