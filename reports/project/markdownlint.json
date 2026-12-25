@@ -1,4 +1,4 @@
 markdownlint-cli2 v0.25.0 (markdownlint v0.42.2)
 Finding: **/*.md --json **/*.md !reports/**/*.md !archive/**/*.md !node_modules/**/*.md !.git/**/*.md !server_rust/**/*.md
 Linting: 299 files
-Summary: 3737 issues in 158 files
+Summary: 3894 issues in 158 files
