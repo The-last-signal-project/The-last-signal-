@@ -124,7 +124,7 @@ dependencies = [
 
 [[package]]
 name = "proc-macro2"
-version = "1.0.109"
+version = "1.0.112"
 dependencies = [
  "flate2",
  "quote",

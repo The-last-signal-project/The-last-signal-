@@ -286,9 +286,20 @@ fn ident(input: Cursor) -> PResult<crate::Ident> {
     .iter()
     .any(|prefix| input.starts_with(prefix))
     {
+        return Err(Reject);
+    }
+
+    let (rest, ident) = ident_any(input)?;
+
+    if !input.starts_with("r#") && matches!(rest.chars().next(), Some('#' | '"' | '\'')) {
+        // The following are reserved syntax since Rust 2021:
+        //   any_identifier#
+        //   any_identifier"..."
+        //   any_identifier'...'
+        // https://doc.rust-lang.org/edition-guide/rust-2021/reserved-syntax.html
         Err(Reject)
     } else {
-        ident_any(input)
+        Ok((rest, ident))
     }
 }
 
@@ -587,6 +598,7 @@ fn byte(input: Cursor) -> Result<Cursor, Reject> {
             Some(b'n' | b'r' | b't' | b'\\' | b'0' | b'\'' | b'"') => true,
             _ => false,
         },
+        Some(b'\'' | b'\n' | b'\r' | b'\t') => false,
         b => b.is_some(),
     };
     if !ok {
@@ -610,6 +622,7 @@ fn character(input: Cursor) -> Result<Cursor, Reject> {
             Some('n' | 'r' | 't' | '\\' | '0' | '\'' | '"') => true,
             _ => false,
         },
+        Some('\'' | '\n' | '\r' | '\t') => false,
         ch => ch.is_some(),
     };
     if !ok {
@@ -862,10 +875,21 @@ fn digits(mut input: Cursor) -> Result<Cursor, Reject> {
         empty = false;
     }
     if empty {
-        Err(Reject)
-    } else {
-        Ok(input.advance(len))
+        return Err(Reject);
     }
+
+    let rest = input.advance(len);
+    if base != 10 {
+        let mut chars = rest.chars();
+        if chars.next() == Some('.')
+            && !chars
+                .next()
+                .is_some_and(|ch| ch == '.' || is_ident_start(ch))
+        {
+            return Err(Reject);
+        }
+    }
+    Ok(rest)
 }
 
 fn punct(input: Cursor) -> PResult<Punct> {

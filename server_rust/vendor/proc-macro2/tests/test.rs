@@ -470,6 +470,11 @@ fn literal_suffix() {
     assert_eq!(token_count("'c'_s"), 1);
     assert_eq!(token_count("b\"\"__"), 1);
     assert_eq!(token_count("c\"\"__"), 1);
+    assert_eq!(token_count("0x1..2"), 4);
+    assert_eq!(token_count("0x1.f"), 3);
+    assert_eq!(token_count("0x1._0"), 3);
+    assert_eq!(token_count("0x1 .0"), 3);
+    assert_eq!(token_count("0b1u8.0"), 3);
 }
 
 #[test]
@@ -502,6 +507,17 @@ fn literal_parse() {
     assert!("-1.0".parse::<Literal>().is_ok());
     assert!("-1.0f12".parse::<Literal>().is_ok());
     assert!("'a'".parse::<Literal>().is_ok());
+    assert!("'❤'".parse::<Literal>().is_ok());
+    assert!(r"'\n'".parse::<Literal>().is_ok());
+    assert!(r"'\r'".parse::<Literal>().is_ok());
+    assert!(r"'\t'".parse::<Literal>().is_ok());
+    assert!(r"'\''".parse::<Literal>().is_ok());
+    assert!(r"'\x00'".parse::<Literal>().is_ok());
+    assert!(r"b'\n'".parse::<Literal>().is_ok());
+    assert!(r"b'\r'".parse::<Literal>().is_ok());
+    assert!(r"b'\t'".parse::<Literal>().is_ok());
+    assert!(r"b'\''".parse::<Literal>().is_ok());
+    assert!(r"b'\x00'".parse::<Literal>().is_ok());
     assert!("\"\n\"".parse::<Literal>().is_ok());
     assert!("0 1".parse::<Literal>().is_err());
     assert!(" 0".parse::<Literal>().is_err());
@@ -632,6 +648,47 @@ fn lifetimes() {
 }
 
 #[test]
+fn reserved_prefixed_tokens() {
+    for input in [
+        "prefix#identifier",
+        "prefix\"string\"",
+        "prefix'c'",
+        "prefix#123",
+        "prefix#",
+        "'prefix#",
+        "'prefix#lifetime",
+        "b#ident",
+        "c#ident",
+        "br'c'",
+        "c'c'",
+        "r'c'",
+        "fn#x",
+        "self#x",
+        "_#x",
+    ] {
+        if let Ok(tokens) = input.parse::<TokenStream>() {
+            panic!("should have failed to parse: {}\n{:#?}", input, tokens);
+        }
+    }
+
+    for input in [
+        "prefix #identifier",
+        "prefix \"string\"",
+        "prefix 'c'",
+        "r#prefix#identifier",
+        "r#prefix\"string\"",
+        "r#prefix'c'",
+        "foo!",
+        "b'c'",
+        "b\"string\"",
+        "c\"string\"",
+        "r#ident",
+    ] {
+        input.parse::<TokenStream>().unwrap();
+    }
+}
+
+#[test]
 fn roundtrip() {
     fn roundtrip(p: &str) {
         println!("parse: {}", p);
@@ -688,6 +745,14 @@ fn fail() {
     fail("r\"\r\""); // bare carriage return in raw string
     fail("\"\\\r  \""); // backslash carriage return
     fail("'aa'aa");
+    fail("'''"); // quote in char literal
+    fail("'\r'"); // bare carriage return in char literal
+    fail("'\n'"); // bare newline in char literal
+    fail("'\t'"); // bare tab in char literal
+    fail("b'''"); // quote in byte literal
+    fail("b'\r'"); // bare carriage return in byte literal
+    fail("b'\n'"); // bare newline in byte literal
+    fail("b'\t'"); // bare tab in byte literal
     fail("br##\"\"#");
     fail("cr##\"\"#");
     fail("\"\\\n\u{85}\r\"");
@@ -697,6 +762,11 @@ fn fail() {
     fail("b\"s\"_");
     fail("c\"s\"_");
     fail("b's'_");
+    fail("0b101.010");
+    fail("0o123.45");
+    fail("0x567.89");
+    fail("0x1.");
+    fail("0x1.+1");
 }
 
 #[cfg(span_locations)]
