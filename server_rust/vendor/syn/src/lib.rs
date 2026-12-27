@@ -364,7 +364,7 @@
 //! compile and work for downstream users in the interim.
 
 #![no_std]
-#![doc(html_root_url = "https://docs.rs/syn/3.0.10")]
+#![doc(html_root_url = "https://docs.rs/syn/3.0.11")]
 #![cfg_attr(docsrs, feature(doc_cfg), doc(auto_cfg = false))]
 #![deny(unsafe_op_in_unsafe_fn)]
 #![allow(non_camel_case_types)]
@@ -718,7 +718,7 @@ mod gen {
     ///
     /// # Example
     ///
-    /// This fold inserts parentheses to fully parenthesizes any expression.
+    /// This fold inserts parentheses to fully parenthesize any expression.
     ///
     /// ```
     /// // [dependencies]
@@ -919,7 +919,7 @@ mod gen {
     ///
     /// # Example
     ///
-    /// This mut visitor replace occurrences of u256 suffixed integer literals
+    /// This mut visitor replaces occurrences of u256 suffixed integer literals
     /// like `999u256` with a macro invocation `bigint::u256!(999)`.
     ///
     /// ```

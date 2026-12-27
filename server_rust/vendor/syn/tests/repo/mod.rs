@@ -389,11 +389,6 @@ static EXCLUDE_FILES: &[&str] = &[
     "tests/ui/supertrait-shadowing/out-of-scope.rs",
     "tests/ui/supertrait-shadowing/type-dependent.rs",
 
-    // TODO: const block in path argument: `T: Trait<const { ... }>`
-    // https://github.com/dtolnay/syn/issues/1985
-    "tests/ui/const-generics/mgca/higher-ranked-lts-good.rs",
-    "tests/ui/traits/associated_type_bound/generic-const-args-default.rs",
-
     // TODO: item-level const blocks
     // https://github.com/dtolnay/syn/issues/1986
     "src/tools/rustfmt/tests/source/const-block-items.rs",
@@ -507,15 +502,22 @@ static EXCLUDE_FILES: &[&str] = &[
     "tests/ui/parser/bounds-obj-parens.rs",
 
     // Various extensions to Rust syntax made up by rust-analyzer
+    "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/asm_expr.rs",
+    "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/asm_kinds.rs",
+    "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/asm_label.rs",
     "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/asm_piece_attr.rs",
+    "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/asm_sym_paren.rs",
     "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/assoc_type_bound.rs",
+    "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/builtin_expr.rs",
     "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/const_param_default_path.rs",
     "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/deref_pat.rs",
     "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/field_expr.rs",
+    "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/format_args_named_arg_keyword.rs",
     "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/generic_arg_bounds.rs",
     "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/global_asm.rs",
     "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/include_bytes.rs",
     "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/not_null_pat.rs",
+    "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/offset_of_parens.rs",
     "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/pattern_type.rs",
     "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/question_for_type_trait_bound.rs",
     "src/tools/rust-analyzer/crates/parser/test_data/parser/inline/ok/record_mut_restrictions_after.rs",

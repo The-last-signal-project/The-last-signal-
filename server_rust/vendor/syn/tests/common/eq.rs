@@ -142,6 +142,7 @@ use rustc_ast::ast::RangeEnd;
 use rustc_ast::ast::RangeLimits;
 use rustc_ast::ast::RangeSyntax;
 use rustc_ast::ast::Recovered;
+use rustc_ast::ast::RescopeKind;
 use rustc_ast::ast::RestrictionKind;
 use rustc_ast::ast::Safety;
 use rustc_ast::ast::StaticItem;
@@ -567,8 +568,8 @@ spanless_eq_struct!(StructExpr; qself path fields rest);
 spanless_eq_struct!(TestBinderBody; span items);
 spanless_eq_struct!(TestBinderBoundTypeConstraint; span node_id params lhs rhs);
 spanless_eq_struct!(TestBinderConstraints; generics body);
-spanless_eq_struct!(TestBinderExists; span node_id params body);
-spanless_eq_struct!(TestBinderForall; span node_id generics body assert_on_exit);
+spanless_eq_struct!(TestBinderExists; span params body);
+spanless_eq_struct!(TestBinderForall; span generics body assert_on_exit);
 spanless_eq_struct!(TestBinderRegionEquality; lhs rhs);
 spanless_eq_struct!(Token; kind span);
 spanless_eq_struct!(Trait; constness safety is_auto impl_restriction ident generics bounds items);
@@ -648,12 +649,13 @@ spanless_eq_enum!(PreciseCapturingArg; Lifetime(0) Arg(0 1));
 spanless_eq_enum!(RangeEnd; Included(0) Excluded);
 spanless_eq_enum!(RangeLimits; HalfOpen Closed);
 spanless_eq_enum!(Recovered; No Yes(0));
+spanless_eq_enum!(RescopeKind; Scope Extend);
 spanless_eq_enum!(RestrictionKind; Unrestricted Restricted(path id shorthand));
 spanless_eq_enum!(Safety; Unsafe(0) Safe(0) Default);
 spanless_eq_enum!(StmtKind; Let(0) Item(0) Expr(0) Semi(0) Empty MacCall(0));
 spanless_eq_enum!(StrStyle; Cooked Raw(0));
 spanless_eq_enum!(StructRest; Base(0) Rest(0) None NoneWithError(0));
-spanless_eq_enum!(SyntheticAttr; CfgTrace(0) CfgAttrTrace(0));
+spanless_eq_enum!(SyntheticAttr; CfgTrace(0) CfgAttrTrace(0) TestEntrypoint);
 spanless_eq_enum!(TestBinderItem; Forall(0) Exists(0) RegionEquality(0) Constraint(0) Predicate(0));
 spanless_eq_enum!(Term; Ty(0) Const(0));
 spanless_eq_enum!(TokenTree; Token(0 1) Delimited(0 1 2 3));
@@ -676,9 +678,10 @@ spanless_eq_enum!(ExprKind; Array(0) ConstBlock(0) Call(0 1) MethodCall(0)
     Closure(0) Block(0 1) Gen(0 1 2 3) Await(0 1) Use(0 1) TryBlock(0 1)
     Assign(0 1 2) AssignOp(0 1 2) Field(0 1) Index(0 1 2) Underscore
     Range(0 1 2) Path(0 1) AddrOf(0 1 2) Break(0 1) Continue(0) Ret(0)
-    InlineAsm(0) OffsetOf(0 1) MacCall(0) Struct(0) Repeat(0 1) Paren(0) Try(0)
-    Yield(0) Yeet(0) Become(0) IncludedBytes(0) FormatArgs(0)
-    UnsafeBinderCast(0 1 2) GcaMacro(0) Err(0) Dummy);
+    InlineAsm(0) OffsetOf(0 1) RawHandle(0) MacCall(0) Struct(0) Repeat(0 1)
+    Paren(0) Try(0) Yield(0) Yeet(0) Become(0) IncludedBytes(0) FormatArgs(0)
+    ViewProjection(0 1) UnsafeBinderCast(0 1 2) Gca(0) Rescope(0 1 2) Err(0)
+    Dummy);
 spanless_eq_enum!(InlineAsmOperand; In(reg expr) Out(reg late expr)
     InOut(reg late expr) SplitInOut(reg late in_expr out_expr) Const(anon_const)
     Sym(sym) Label(block));
@@ -698,7 +701,7 @@ spanless_eq_enum!(TestBinderConstraint; And(items) Or(items) Ambiguity(span)
 spanless_eq_enum!(TyKind; Slice(0) Array(0 1) Ptr(0 1) Ref(0 1 2)
     PinnedRef(0 1 2) FnPtr(0) UnsafeBinder(0) Never Tup(0) Path(0 1)
     TraitObject(0 1) ImplTrait(0 1) Paren(0) Infer ImplicitSelf MacCall(0)
-    CVarArgs Pat(0 1) FieldOf(0 1 2) View(0 1) GcaMacro(0) Dummy Err(0));
+    CVarArgs Pat(0 1) FieldOf(0 1 2) View(0 1) Gca(0) Dummy Err(0));
 
 impl SpanlessEq for Ident {
     fn eq(&self, other: &Self) -> bool {

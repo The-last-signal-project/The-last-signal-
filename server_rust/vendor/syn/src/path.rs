@@ -284,8 +284,6 @@ ast_struct! {
 #[cfg(feature = "parsing")]
 pub(crate) mod parsing {
     use crate::error::Result;
-    #[cfg(feature = "full")]
-    use crate::expr::ExprBlock;
     use crate::expr::{Expr, ExprPath};
     use crate::ext::IdentExt as _;
     use crate::generics::TypeParamBound;
@@ -319,7 +317,7 @@ pub(crate) mod parsing {
                 return Ok(GenericArgument::Lifetime(Lifetime::parse_any(input)?));
             }
 
-            if input.peek(Lit) || input.peek(token::Brace) {
+            if peek_const_argument(input) {
                 return const_argument(input).map(GenericArgument::Const);
             }
 
@@ -343,7 +341,7 @@ pub(crate) mod parsing {
                             PathArguments::AngleBracketed(arguments) => Some(arguments),
                             PathArguments::Parenthesized(_) => unreachable!(),
                         };
-                        return if input.peek(Lit) || input.peek(token::Brace) {
+                        return if peek_const_argument(input) {
                             Ok(GenericArgument::AssocConst(AssocConst {
                                 ident,
                                 generics,
@@ -405,12 +403,17 @@ pub(crate) mod parsing {
         }
     }
 
+    fn peek_const_argument(input: ParseStream) -> bool {
+        input.peek(Lit)
+            || input.peek(token::Brace)
+            || input.peek(Token![const]) && input.peek2(token::Brace)
+    }
+
     pub(crate) fn const_argument(input: ParseStream) -> Result<Expr> {
         let lookahead = input.lookahead1();
 
         if input.peek(Lit) {
-            let lit = input.parse()?;
-            return Ok(Expr::Lit(lit));
+            return input.parse().map(Expr::Lit);
         }
 
         if input.peek(Ident) {
@@ -425,8 +428,7 @@ pub(crate) mod parsing {
         if input.peek(token::Brace) {
             #[cfg(feature = "full")]
             {
-                let block: ExprBlock = input.parse()?;
-                return Ok(Expr::Block(block));
+                return input.parse().map(Expr::Block);
             }
 
             #[cfg(not(feature = "full"))]
@@ -437,6 +439,13 @@ pub(crate) mod parsing {
                 content.parse::<Expr>()?;
                 let verbatim = verbatim::between(begin, input.cursor());
                 return Ok(Expr::Verbatim(verbatim));
+            }
+        }
+
+        #[cfg(feature = "full")]
+        {
+            if input.peek(Token![const]) && input.peek2(token::Brace) {
+                return input.parse().map(Expr::Const);
             }
         }
 
