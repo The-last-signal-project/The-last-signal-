@@ -13,7 +13,7 @@
 edition = "2021"
 rust-version = "1.71"
 name = "proc-macro2"
-version = "1.0.112"
+version = "1.0.113"
 authors = [
     "David Tolnay <dtolnay@gmail.com>",
     "Alex Crichton <alex@alexcrichton.com>",

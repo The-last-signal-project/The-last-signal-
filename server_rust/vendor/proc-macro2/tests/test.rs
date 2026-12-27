@@ -13,6 +13,10 @@ use std::ffi::CStr;
 use std::iter;
 use std::str::{self, FromStr};
 
+fn token_count(p: &str) -> usize {
+    p.parse::<TokenStream>().unwrap().into_iter().count()
+}
+
 #[test]
 fn idents() {
     assert_eq!(
@@ -438,10 +442,6 @@ fn literal_float() {
 
 #[test]
 fn literal_suffix() {
-    fn token_count(p: &str) -> usize {
-        p.parse::<TokenStream>().unwrap().into_iter().count()
-    }
-
     assert_eq!(token_count("999u256"), 1);
     assert_eq!(token_count("999r#u256"), 3);
     assert_eq!(token_count("1."), 1);
@@ -767,6 +767,9 @@ fn fail() {
     fail("0x567.89");
     fail("0x1.");
     fail("0x1.+1");
+    fail("'k#static");
+    fail("k#");
+    fail("k#0");
 }
 
 #[cfg(span_locations)]
@@ -880,6 +883,18 @@ fn raw_identifier() {
         wrong => panic!("wrong token {:?}", wrong),
     }
     assert!(tts.next().is_none());
+}
+
+#[test]
+fn forced_keyword() {
+    let mut tts = TokenStream::from_str("k#offset_of").unwrap().into_iter();
+    match tts.next().unwrap() {
+        TokenTree::Ident(ident) => assert_eq!("k#offset_of", ident.to_string()),
+        wrong => panic!("wrong token {:?}", wrong),
+    }
+    assert!(tts.next().is_none());
+
+    assert_eq!(token_count("k#offset_of#suffix"), 3);
 }
 
 #[test]

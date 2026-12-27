@@ -291,7 +291,10 @@ fn ident(input: Cursor) -> PResult<crate::Ident> {
 
     let (rest, ident) = ident_any(input)?;
 
-    if !input.starts_with("r#") && matches!(rest.chars().next(), Some('#' | '"' | '\'')) {
+    if !input.starts_with("r#")
+        && !input.starts_with("k#")
+        && matches!(rest.chars().next(), Some('#' | '"' | '\''))
+    {
         // The following are reserved syntax since Rust 2021:
         //   any_identifier#
         //   any_identifier"..."
@@ -305,11 +308,13 @@ fn ident(input: Cursor) -> PResult<crate::Ident> {
 
 fn ident_any(input: Cursor) -> PResult<crate::Ident> {
     let raw = input.starts_with("r#");
-    let rest = input.advance((raw as usize) << 1);
+    let keyword = input.starts_with("k#");
+    let rest = input.advance(((raw || keyword) as usize) << 1);
 
     let (rest, sym) = ident_not_raw(rest)?;
 
     if !raw {
+        let sym = &input.rest[..input.len() - rest.len()];
         let ident =
             crate::Ident::_new_fallback(Ident::new_unchecked(sym, fallback::Span::call_site()));
         return Ok((rest, ident));
@@ -895,6 +900,9 @@ fn digits(mut input: Cursor) -> Result<Cursor, Reject> {
 fn punct(input: Cursor) -> PResult<Punct> {
     let (rest, ch) = punct_char(input)?;
     if ch == '\'' {
+        if rest.starts_with("k#") {
+            return Err(Reject);
+        }
         let (after_lifetime, _ident) = ident_any(rest)?;
         if after_lifetime.starts_with_char('\'')
             || (after_lifetime.starts_with_char('#') && !rest.starts_with("r#"))
