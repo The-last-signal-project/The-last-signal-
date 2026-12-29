@@ -10,7 +10,7 @@ bandit==1.9.4
 pytest-cov==7.1.0
 interrogate==1.7.0
 cryptography==51.0.1
-markdown==3.11.4
+markdown==3.11.5
 Pillow==13.0.0
 glfw
 PyOpenGL
