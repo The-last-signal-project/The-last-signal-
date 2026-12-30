@@ -364,7 +364,7 @@
 //! compile and work for downstream users in the interim.
 
 #![no_std]
-#![doc(html_root_url = "https://docs.rs/syn/3.0.12")]
+#![doc(html_root_url = "https://docs.rs/syn/3.0.13")]
 #![cfg_attr(docsrs, feature(doc_cfg), doc(auto_cfg = false))]
 #![deny(unsafe_op_in_unsafe_fn)]
 #![allow(non_camel_case_types)]
@@ -1003,7 +1003,7 @@ pub use crate::gen::visit_mut;
 pub mod __private;
 
 #[cfg(all(feature = "parsing", feature = "full"))]
-use alloc::string::ToString;
+use alloc::string::ToString as _;
 
 /// Parse tokens of source code into the chosen syntax tree node.
 ///

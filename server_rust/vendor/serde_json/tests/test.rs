@@ -1946,6 +1946,21 @@ fn test_stack_overflow() {
 }
 
 #[test]
+fn test_recursion_limit_after_error() {
+    let brackets = "[".repeat(254) + &"]".repeat(254);
+    let mut de = Deserializer::from_str(&brackets);
+
+    let err = Value::deserialize(&mut de).unwrap_err();
+    assert_eq!(
+        err.to_string(),
+        "recursion limit exceeded at line 1 column 128"
+    );
+
+    // The rejected '[' is still the start of a valid 127-level array.
+    Value::deserialize(&mut de).unwrap();
+}
+
+#[test]
 #[cfg(feature = "unbounded_depth")]
 fn test_disable_recursion_limit() {
     let brackets: String = iter::repeat('[')
@@ -2095,6 +2110,18 @@ fn test_deny_non_finite_f64_key() {
     let map = treemap!(F64Bits(f64::NAN.to_bits()) => "x".to_owned());
     assert!(serde_json::to_string(&map).is_err());
     assert!(serde_json::to_value(map).is_err());
+}
+
+#[test]
+fn test_some_map_key() {
+    let map = treemap!(Some("k".to_owned()) => 1);
+    let expected = r#"{"k":1}"#;
+    test_encode_ok(&[(&map, expected)]);
+    test_parse_ok(vec![(expected, map)]);
+
+    test_encode_ok(&[(treemap!(Some(Some(42)) => 1), r#"{"42":1}"#)]);
+    assert!(to_value(treemap!(None::<u32> => 1)).is_err());
+    assert!(to_value(treemap!(Some((1, 2)) => 1)).is_err());
 }
 
 #[test]

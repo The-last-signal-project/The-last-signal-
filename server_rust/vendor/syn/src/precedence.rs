@@ -1,17 +1,21 @@
 #[cfg(all(feature = "printing", feature = "full"))]
 use crate::attr::{AttrStyle, Attribute};
 #[cfg(feature = "printing")]
-use crate::expr::Expr;
+use crate::expr::{Expr, ExprLit};
 #[cfg(all(feature = "printing", feature = "full"))]
 use crate::expr::{
     ExprArray, ExprAsync, ExprAwait, ExprBlock, ExprBreak, ExprCall, ExprConst, ExprContinue,
-    ExprField, ExprForLoop, ExprGroup, ExprIf, ExprIndex, ExprInfer, ExprLit, ExprLoop, ExprMacro,
+    ExprField, ExprForLoop, ExprGroup, ExprIf, ExprIndex, ExprInfer, ExprLoop, ExprMacro,
     ExprMatch, ExprMethodCall, ExprParen, ExprPath, ExprRepeat, ExprReturn, ExprStruct, ExprTry,
     ExprTryBlock, ExprTuple, ExprUnsafe, ExprWhile, ExprYield,
 };
+#[cfg(feature = "printing")]
+use crate::lit::Lit;
 use crate::op::BinOp;
 #[cfg(all(feature = "printing", feature = "full"))]
 use crate::ty::ReturnType;
+#[cfg(feature = "printing")]
+use alloc::string::ToString as _;
 use core::cmp::Ordering;
 
 // Reference: https://doc.rust-lang.org/reference/expressions.html#expression-precedence
@@ -121,6 +125,22 @@ impl Precedence {
             Expr::Cast(_) => Precedence::Cast,
             Expr::RawAddr(_) | Expr::Reference(_) | Expr::Unary(_) => Precedence::Prefix,
 
+            Expr::Lit(ExprLit { attrs, lit }) => {
+                if is_negative_lit(lit) {
+                    Precedence::Prefix
+                } else {
+                    #[cfg(feature = "full")]
+                    {
+                        prefix_attrs(attrs)
+                    }
+                    #[cfg(not(feature = "full"))]
+                    {
+                        let _ = attrs;
+                        Precedence::Unambiguous
+                    }
+                }
+            }
+
             #[cfg(feature = "full")]
             Expr::Array(ExprArray { attrs, .. })
             | Expr::Async(ExprAsync { attrs, .. })
@@ -135,7 +155,6 @@ impl Precedence {
             | Expr::If(ExprIf { attrs, .. })
             | Expr::Index(ExprIndex { attrs, .. })
             | Expr::Infer(ExprInfer { attrs, .. })
-            | Expr::Lit(ExprLit { attrs, .. })
             | Expr::Loop(ExprLoop { attrs, .. })
             | Expr::Macro(ExprMacro { attrs, .. })
             | Expr::Match(ExprMatch { attrs, .. })
@@ -164,7 +183,6 @@ impl Precedence {
             | Expr::If(_)
             | Expr::Index(_)
             | Expr::Infer(_)
-            | Expr::Lit(_)
             | Expr::Loop(_)
             | Expr::Macro(_)
             | Expr::Match(_)
@@ -207,4 +225,14 @@ impl PartialOrd for Precedence {
         let other = *other as u8;
         Some(this.cmp(&other))
     }
+}
+
+#[cfg(feature = "printing")]
+fn is_negative_lit(lit: &Lit) -> bool {
+    let token = match lit {
+        Lit::Int(lit) => lit.token(),
+        Lit::Float(lit) => lit.token(),
+        _ => return false,
+    };
+    token.to_string().starts_with('-')
 }
