@@ -3218,10 +3218,13 @@ pub(crate) mod printing {
     };
     use crate::fixup::FixupContext;
     use crate::op::BinOp;
+    #[cfg(feature = "full")]
+    use crate::pat;
     use crate::path;
     use crate::path::printing::PathStyle;
     use crate::precedence::Precedence;
     use crate::token;
+    use crate::ty;
     #[cfg(feature = "full")]
     use crate::ty::ReturnType;
     use proc_macro2::{Literal, Span, TokenStream};
@@ -3602,7 +3605,7 @@ pub(crate) mod printing {
             );
             print_subexpression(&e.expr, left_prec < Precedence::Cast, tokens, left_fixup);
             e.as_token.to_tokens(tokens);
-            e.ty.to_tokens(tokens);
+            ty::printing::print_type_without_plus(&e.ty, tokens);
         };
 
         if needs_group {
@@ -3628,7 +3631,7 @@ pub(crate) mod printing {
         e.asyncness.to_tokens(tokens);
         e.capture.to_tokens(tokens);
         e.inputs_begin.to_tokens(tokens);
-        e.inputs.to_tokens(tokens);
+        pat::printing::print_punctuated_single(&e.inputs, tokens);
         e.inputs_end.to_tokens(tokens);
         e.output.to_tokens(tokens);
         if matches!(e.output, ReturnType::Default)
