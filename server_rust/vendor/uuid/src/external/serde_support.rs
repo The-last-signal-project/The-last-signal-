@@ -233,23 +233,24 @@ impl<'vi, T: UuidDeserialize> de::Visitor<'vi> for UuidBytesVisitor<T> {
         A: de::SeqAccess<'vi>,
     {
         let mut bytes = [0; 16];
+        let mut i = 16;
 
-        let mut i = 0;
-        for byte in bytes.iter_mut() {
+        #[allow(clippy::needless_range_loop)]
+        for i in 0..i {
             let Some(e) = seq.next_element()? else {
-                break;
+                // Sequence under 16 bytes
+                return Err(A::Error::invalid_length(i, &self));
             };
 
-            *byte = e;
-
-            i += 1;
+            bytes[i] = e;
         }
 
         while seq.next_element::<de::IgnoredAny>()?.is_some() {
-            i += 1;
+            i = i.saturating_add(1);
         }
 
         if i != 16 {
+            // Sequence over 16 bytes
             return Err(A::Error::invalid_length(i, &self));
         }
 
@@ -666,16 +667,6 @@ pub mod bytes {
 ///     id: uuid::Uuid,
 /// }
 /// ```
-///
-/// Serialize using the simple format, but deserialize any format:
-///
-/// ```
-/// #[derive(serde_derive::Serialize, serde_derive::Deserialize)]
-/// struct StructB {
-///     #[serde(serialize_with = "uuid::serde::simple::serialize")]
-///     id: uuid::Uuid,
-/// }
-/// ```
 pub mod simple {
     use super::*;
 
@@ -877,16 +868,6 @@ pub mod simple {
 ///     id: uuid::Uuid,
 /// }
 /// ```
-///
-/// Serialize using the braced format, but deserialize any format:
-///
-/// ```
-/// #[derive(serde_derive::Serialize, serde_derive::Deserialize)]
-/// struct StructB {
-///     #[serde(serialize_with = "uuid::serde::braced::serialize")]
-///     id: uuid::Uuid,
-/// }
-/// ```
 pub mod braced {
     use super::*;
 
@@ -1085,16 +1066,6 @@ pub mod braced {
 /// #[derive(serde_derive::Serialize, serde_derive::Deserialize)]
 /// struct StructA {
 ///     #[serde(with = "uuid::serde::hyphenated")]
-///     id: uuid::Uuid,
-/// }
-/// ```
-///
-/// Serialize using the hyphenated format, but deserialize any format:
-///
-/// ```
-/// #[derive(serde_derive::Serialize, serde_derive::Deserialize)]
-/// struct StructB {
-///     #[serde(serialize_with = "uuid::serde::hyphenated::serialize")]
 ///     id: uuid::Uuid,
 /// }
 /// ```
@@ -1301,16 +1272,6 @@ pub mod hyphenated {
 ///     id: uuid::Uuid,
 /// }
 /// ```
-///
-/// Serialize using the URN format, but deserialize any format:
-///
-/// ```
-/// #[derive(serde_derive::Serialize, serde_derive::Deserialize)]
-/// struct StructB {
-///     #[serde(serialize_with = "uuid::serde::urn::serialize")]
-///     id: uuid::Uuid,
-/// }
-/// ```
 pub mod urn {
     use super::*;
 
@@ -1497,7 +1458,7 @@ pub mod urn {
 }
 
 #[cfg(test)]
-mod serde_tests {
+mod tests {
     use super::*;
 
     use serde_test::{Compact, Configure, Readable, Token};
@@ -1600,7 +1561,7 @@ mod serde_tests {
 
         serde_test::assert_de_tokens_error::<Compact<Uuid>>(
             &[Token::Bytes(b"hello_world")],
-            "UUID parsing failed: invalid length: expected 16 bytes, found 11",
+            "UUID parsing failed: invalid byte length: expected 16 bytes, found 11",
         );
 
         serde_test::assert_de_tokens_error::<Readable<Uuid>>(

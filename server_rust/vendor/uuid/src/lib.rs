@@ -38,7 +38,7 @@
 //!
 //! ```toml
 //! [dependencies.uuid]
-//! version = "1.30.0"
+//! version = "1.30.1"
 //! # Lets you generate random UUIDs
 //! features = [
 //!     "v4",
@@ -135,7 +135,7 @@
 //!
 //! ```toml
 //! [dependencies.uuid]
-//! version = "1.30.0"
+//! version = "1.30.1"
 //! features = [
 //!     "v4",
 //!     "v7",
@@ -150,7 +150,7 @@
 //!
 //! ```toml
 //! [dependencies.uuid]
-//! version = "1.30.0"
+//! version = "1.30.1"
 //! default-features = false
 //! ```
 //!
@@ -1031,6 +1031,7 @@ mod tests {
         Uuid::parse_str("67e55044-10b1-426f-9247-bb680e5fe0c8").unwrap()
     }
 
+    #[cfg(feature = "std")]
     pub fn some_uuid_v4_2() -> Uuid {
         Uuid::parse_str("c0dd0820-b35a-4c56-bc7d-0f0b04241adb").unwrap()
     }
@@ -1232,6 +1233,44 @@ mod tests {
             check!(buf, "{:#x}", uuid.simple(), 32, |c| c.is_lowercase()
                 || c.is_ascii_digit());
         }
+    }
+
+    #[test]
+    #[cfg_attr(
+        all(target_family = "wasm", any(target_os = "unknown", target_os = "none")),
+        wasm_bindgen_test
+    )]
+    fn test_format_width_and_alignment() {
+        let uuid = Uuid::parse_str("67e55044-10b1-426f-9247-bb680e5fe0c8").unwrap();
+
+        assert_eq!(
+            format!("{:>40}", uuid),
+            "    67e55044-10b1-426f-9247-bb680e5fe0c8"
+        );
+        assert_eq!(
+            format!("{:<40}|", uuid),
+            "67e55044-10b1-426f-9247-bb680e5fe0c8    |"
+        );
+        assert_eq!(
+            format!("{:*^40}", uuid),
+            "**67e55044-10b1-426f-9247-bb680e5fe0c8**"
+        );
+        assert_eq!(
+            format!("{:>34X}", uuid.simple()),
+            "  67E5504410B1426F9247BB680E5FE0C8"
+        );
+        assert_eq!(
+            format!("{:>47}", uuid.urn()),
+            "  urn:uuid:67e55044-10b1-426f-9247-bb680e5fe0c8"
+        );
+        assert_eq!(
+            format!("{:<39}|", uuid.braced()),
+            "{67e55044-10b1-426f-9247-bb680e5fe0c8} |"
+        );
+        assert_eq!(format!("{:.8}", uuid), "67e55044");
+
+        // A width shorter than the formatted UUID changes nothing.
+        assert_eq!(format!("{:10}", uuid), uuid.to_string());
     }
 
     #[test]
