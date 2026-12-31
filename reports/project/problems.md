@@ -1,14 +1,14 @@
 # Documentation Problems
 
-Generated: 2026-12-31 02:57:30
+Generated: 2026-12-31 03:14:17
 
 ## Summary
 
 |Type|Count|
 |---|---:|
 |Errors|473|
-|Warnings|9028|
-|**Total**|**9506**|
+|Warnings|9029|
+|**Total**|**9507**|
 
 ---
 
@@ -26282,12 +26282,12 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/base64/RELEASE-NOTES.md:218 titre dupliqué (déjà présent dans server_rust/vendor/bitflags/CHANGELOG.md:668).
+- **Message :** server_rust/vendor/base64/RELEASE-NOTES.md:218 titre dupliqué (déjà présent dans server_rust/vendor/bitflags/CHANGELOG.md:676).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/base64/RELEASE-NOTES.md:222 titre dupliqué (déjà présent dans server_rust/vendor/bitflags/CHANGELOG.md:673).
+- **Message :** server_rust/vendor/base64/RELEASE-NOTES.md:222 titre dupliqué (déjà présent dans server_rust/vendor/bitflags/CHANGELOG.md:681).
 
 ## Warning
 
@@ -26302,7 +26302,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/base64/RELEASE-NOTES.md:236 titre dupliqué (déjà présent dans server_rust/vendor/bitflags/CHANGELOG.md:714).
+- **Message :** server_rust/vendor/base64/RELEASE-NOTES.md:236 titre dupliqué (déjà présent dans server_rust/vendor/bitflags/CHANGELOG.md:722).
 
 ## Warning
 
@@ -26659,27 +26659,27 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Error
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md: contient 54 titres H1 (1 attendu).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md: contient 55 titres H1 (1 attendu).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:381 saut de niveau H1 → H3.
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:389 saut de niveau H1 → H3.
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:396 saut de niveau H1 → H3.
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:404 saut de niveau H1 → H3.
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:378 titre sans ligne vide avant.
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:386 titre sans ligne vide avant.
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:388 titre sans ligne vide avant.
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:396 titre sans ligne vide avant.
 
 ## Warning
 
@@ -26689,7 +26689,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:16 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:11 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
@@ -26699,22 +26699,22 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:27 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:32 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:34 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:35 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:41 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:42 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:52 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:49 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
@@ -26724,52 +26724,52 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:65 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:68 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:72 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:73 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:76 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:80 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:84 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:84 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:88 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:92 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:95 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:96 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:102 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:103 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:105 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:110 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:112 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:113 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:122 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:120 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
@@ -26779,127 +26779,122 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:139 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:138 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:143 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:147 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:150 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:151 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:160 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:158 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:165 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:794).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:168 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:167 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:173 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:794).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:177 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:175 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:184 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:802).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:185 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:186 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:192 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:802).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:190 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:194 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:195 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:823).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:198 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:197 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:203 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:823).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:204 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:205 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:210 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:836).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:212 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:212 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:218 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:836).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:217 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:844).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:220 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:219 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:225 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:844).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:225 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:227 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:253 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:233 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:260 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:261 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:263 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:268 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:270 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:271 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:275 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:854).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:278 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:289 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
-
-## Warning
-
-- **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:295 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:879).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:283 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:854).
 
 ## Warning
 
@@ -26909,167 +26904,177 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:302 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:888).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:303 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:879).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:304 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:305 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:310 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:310 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:888).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:315 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:897).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:312 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:317 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:318 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:323 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:323 titre dupliqué (déjà présent dans server_rust/vendor/bumpalo/CHANGELOG.md:897).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:330 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:325 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:335 titre dupliqué (déjà présent dans server_rust/vendor/shlex/CHANGELOG.md:1).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:331 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:337 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:338 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:342 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:343 titre dupliqué (déjà présent dans server_rust/vendor/shlex/CHANGELOG.md:1).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:347 titre dupliqué (déjà présent dans server_rust/vendor/shlex/CHANGELOG.md:5).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:345 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:349 titre dupliqué (déjà présent dans server_rust/vendor/bitflags/CHANGELOG.md:277).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:350 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:402 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:355 titre dupliqué (déjà présent dans server_rust/vendor/shlex/CHANGELOG.md:5).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:432 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:357 titre dupliqué (déjà présent dans server_rust/vendor/bitflags/CHANGELOG.md:285).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:446 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:410 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:450 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:440 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:465 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:454 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:472 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:458 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:483 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:473 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:503 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:480 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:569 titre dupliqué (déjà présent dans server_rust/vendor/shlex/CHANGELOG.md:18).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:491 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:20).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:575 titre dupliqué (déjà présent dans server_rust/vendor/shlex/CHANGELOG.md:23).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:511 titre dupliqué (déjà présent dans server_rust/vendor/log/CHANGELOG.md:24).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:584 titre dupliqué (déjà présent dans server_rust/vendor/shlex/CHANGELOG.md:27).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:577 titre dupliqué (déjà présent dans server_rust/vendor/shlex/CHANGELOG.md:18).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:600 titre dupliqué (déjà présent dans server_rust/vendor/utf8_iter/README.md:47).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:583 titre dupliqué (déjà présent dans server_rust/vendor/shlex/CHANGELOG.md:23).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:610 titre dupliqué (déjà présent dans server_rust/vendor/utf8_iter/README.md:51).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:592 titre dupliqué (déjà présent dans server_rust/vendor/shlex/CHANGELOG.md:27).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:616 titre dupliqué (déjà présent dans server_rust/vendor/utf8_iter/README.md:55).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:608 titre dupliqué (déjà présent dans server_rust/vendor/utf8_iter/README.md:47).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:628 titre dupliqué (déjà présent dans server_rust/vendor/utf8_iter/README.md:59).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:618 titre dupliqué (déjà présent dans server_rust/vendor/utf8_iter/README.md:51).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:635 titre dupliqué (déjà présent dans server_rust/vendor/utf_types/README.md:33).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:624 titre dupliqué (déjà présent dans server_rust/vendor/utf8_iter/README.md:55).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:690 titre dupliqué (déjà présent dans server_rust/vendor/mio/CHANGELOG.md:326).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:636 titre dupliqué (déjà présent dans server_rust/vendor/utf8_iter/README.md:59).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:693 titre dupliqué (déjà présent dans server_rust/vendor/mio/CHANGELOG.md:332).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:643 titre dupliqué (déjà présent dans server_rust/vendor/utf_types/README.md:33).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:696 titre dupliqué (déjà présent dans server_rust/vendor/mio/CHANGELOG.md:350).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:698 titre dupliqué (déjà présent dans server_rust/vendor/mio/CHANGELOG.md:326).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:704 titre dupliqué (déjà présent dans server_rust/vendor/mio/CHANGELOG.md:543).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:701 titre dupliqué (déjà présent dans server_rust/vendor/mio/CHANGELOG.md:332).
 
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:707 titre dupliqué (déjà présent dans server_rust/vendor/mio/CHANGELOG.md:586).
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:704 titre dupliqué (déjà présent dans server_rust/vendor/mio/CHANGELOG.md:350).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:712 titre dupliqué (déjà présent dans server_rust/vendor/mio/CHANGELOG.md:543).
+
+## Warning
+
+- **Module :** titles
+- **Message :** server_rust/vendor/bitflags/CHANGELOG.md:715 titre dupliqué (déjà présent dans server_rust/vendor/mio/CHANGELOG.md:586).
 
 ---
 
@@ -42835,7 +42840,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/rand/CHANGELOG.md:483 titre dupliqué (déjà présent dans server_rust/vendor/bitflags/CHANGELOG.md:48).
+- **Message :** server_rust/vendor/rand/CHANGELOG.md:483 titre dupliqué (déjà présent dans server_rust/vendor/bitflags/CHANGELOG.md:56).
 
 ## Warning
 
@@ -46244,7 +46249,7 @@ UnboundLocalError: cannot access local variable 'score' where it is not associat
 ## Warning
 
 - **Module :** titles
-- **Message :** server_rust/vendor/tinyvec/changelog.md:97 titre dupliqué (déjà présent dans server_rust/vendor/bitflags/CHANGELOG.md:516).
+- **Message :** server_rust/vendor/tinyvec/changelog.md:97 titre dupliqué (déjà présent dans server_rust/vendor/bitflags/CHANGELOG.md:524).
 
 ## Warning
 
