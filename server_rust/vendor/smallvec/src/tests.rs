@@ -500,6 +500,42 @@ mod insert_many_panic {
     }
 
     #[test]
+    fn panic_early_at_start_inline() {
+        let mut vec: SmallVec<[PanicOnDoubleDrop; 4]> =
+            smallvec![PanicOnDoubleDrop::new(), PanicOnDoubleDrop::new(),];
+        let result = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| {
+            vec.insert_many(
+                0,
+                BadIter {
+                    hint: 2,
+                    count: 1
+                }
+            );
+        }));
+        assert!(result.is_err());
+        assert_eq!(vec.len(), 0);
+        assert!(!vec.spilled());
+    }
+
+    #[test]
+    fn panic_early_in_middle_inline() {
+        let mut vec: SmallVec<[PanicOnDoubleDrop; 6]> =
+            smallvec![PanicOnDoubleDrop::new(), PanicOnDoubleDrop::new(),];
+        let result = ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| {
+            vec.insert_many(
+                1,
+                BadIter {
+                    hint: 4,
+                    count: 2
+                }
+            );
+        }));
+        assert!(result.is_err());
+        assert_eq!(vec.len(), 0);
+        assert!(!vec.spilled());
+    }
+
+    #[test]
     fn panic_early_in_middle() {
         let mut vec: SmallVec<[PanicOnDoubleDrop; 0]> =
             smallvec![PanicOnDoubleDrop::new(), PanicOnDoubleDrop::new(),];
@@ -1321,6 +1357,23 @@ fn drain_keep_rest_zero_inline_capacity() {
 
     let values: Vec<u8> = a.iter().map(|b| **b).collect();
     assert_eq!(values, alloc::vec![1, 3, 5, 6, 7, 8]);
+}
+
+#[cfg(feature = "drain_keep_rest")]
+#[test]
+fn drain_keep_rest_closure_drop() {
+    let token = Rc::new(());
+    let captured = token.clone();
+
+    let mut v: SmallVec<[i32; 4]> = smallvec![1, 2, 3];
+    let mut drain = v.drain_filter(move |_| {
+        let _ = &captured;
+        true
+    });
+    drain.next();
+    drain.keep_rest();
+
+    assert_eq!(Rc::strong_count(&token), 1);
 }
 
 /// This assortment of tests, in combination with miri, verifies we handle UB on

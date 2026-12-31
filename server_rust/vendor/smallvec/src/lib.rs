@@ -409,8 +409,8 @@ where T::Item: fmt::Debug
     }
 }
 
-unsafe impl<'a, T: Sync + Array> Sync for Drain<'a, T> {}
-unsafe impl<'a, T: Send + Array> Send for Drain<'a, T> {}
+unsafe impl<'a, A: Array> Sync for Drain<'a, A> where A::Item: Sync {}
+unsafe impl<'a, A: Array> Send for Drain<'a, A> where A::Item: Send {}
 
 impl<'a, T: 'a + Array> Iterator for Drain<'a, T> {
     type Item = T::Item;
@@ -696,6 +696,7 @@ where
 
             let new_len = this.old_len - this.del;
             this.vec.set_len(new_len);
+            (&mut this.pred as *mut F).drop_in_place();
         }
     }
 }
@@ -1615,16 +1616,17 @@ impl<A: Array> SmallVec<A> {
             // In case the iterator panics, don't double-drop the items we just
             // copied above.
             self.set_len(0);
+
+            // The set_len above invalidates the previous pointers, so we must
+            // re-create them before constructing the drop guard.
+            let start = self.as_mut_ptr();
+            let ptr = start.add(index);
+
             let mut guard = DropOnPanic {
                 start,
                 skip: index..(index + lower_size_bound),
                 len: old_len + lower_size_bound
             };
-
-            // The set_len above invalidates the previous pointers, so we must
-            // re-create them.
-            let start = self.as_mut_ptr();
-            let ptr = start.add(index);
 
             while num_added < lower_size_bound {
                 let element = match iter.next() {
@@ -1648,8 +1650,8 @@ impl<A: Array> SmallVec<A> {
             }
             // There are no more duplicate or uninitialized slots, so the guard
             // is not needed.
-            self.set_len(old_len + num_added);
             mem::forget(guard);
+            self.set_len(old_len + num_added);
         }
 
         // Insert any remaining elements one-by-one.
@@ -2238,7 +2240,10 @@ where A::Item: Deserialize<'de>
     fn visit_seq<B>(self, mut seq: B) -> Result<Self::Value, B::Error>
     where B: SeqAccess<'de> {
         use serde::de::Error;
-        let len = seq.size_hint().unwrap_or(0);
+        let len = match size_of::<A::Item>() {
+            0 => 0,
+            size => seq.size_hint().unwrap_or(0).min(1024 * 1024 / size)
+        };
         let mut values = SmallVec::new();
         values.try_reserve(len).map_err(B::Error::custom)?;
 

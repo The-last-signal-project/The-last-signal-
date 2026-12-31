@@ -4,7 +4,7 @@
 use core::arch::aarch64::*;
 
 use super::scalar::{self, chunk};
-use super::{Adler32Fn, MAX_CHUNK_LEN};
+use super::{Adler32Fn, DIVISOR, MAX_CHUNK_LEN};
 
 /// Implementations usable on this CPU, best first.
 #[inline]
@@ -38,8 +38,14 @@ const MULTS: [u8; 64] = {
     m
 };
 
+/// Aligns a table, so that loads from it do not cross a page: that costs
+/// Apple CPUs some 60 cycles, and without this the linker might place the
+/// table so that they do.
+#[repr(align(64))]
+struct Aligned<T>(T);
+
 /// Loaded at offset `n`, keeps the last `n` bytes of a 16-byte vector.
-static TAIL_MASK: [u8; 32] = {
+static TAIL_MASK: Aligned<[u8; 32]> = Aligned({
     let mut m = [0u8; 32];
     let mut i = 16;
     while i < 32 {
@@ -47,7 +53,7 @@ static TAIL_MASK: [u8; 32] = {
         i += 1;
     }
     m
-};
+});
 
 /// If the input is large and misaligned, sums bytes up to a 16-byte boundary
 /// first; smaller inputs just take the misaligned-load penalty.
@@ -109,7 +115,7 @@ fn tail(
         let n = c.len();
         let last = load1(&whole[whole.len() - 16..]);
         *v_s2 = vaddq_u32(*v_s2, vmulq_n_u32(*v_s1, n as u32));
-        add(v_s1, v_s2, vandq_u8(last, load1(&TAIL_MASK[n..])));
+        add(v_s1, v_s2, vandq_u8(last, load1(&TAIL_MASK.0[n..])));
     }
 }
 
@@ -211,55 +217,136 @@ fn udot(acc: uint32x4_t, a: uint8x16_t, b: uint8x16_t) -> uint32x4_t {
     acc
 }
 
+/// The bytes per iteration of `dot_blocks`: as many as can have
+/// different weights that fit in a byte.
+const BLOCK_LEN: usize = 256;
+
+/// The most blocks `dot_blocks` sums before reducing. Its sums are 64 bits
+/// wide outside the vectors, so what limits this is the 32-bit lanes of
+/// `v_s1_sums`: with all bytes `0xFF`, each block adds 64 * 255 to a lane of
+/// `v_s1`, so n blocks add up to 64 * 255 * n(n - 1)/2 in `v_s1_sums`, which
+/// for 512 is just under 2^31.
+const MAX_BLOCKS: usize = 512;
+
+/// The weights of a block's bytes, less one so that they fit: 255 down to 0.
+static BLOCK_MULTS: Aligned<[[u8; 16]; BLOCK_LEN / 16]> = Aligned({
+    let mut m = [[0u8; 16]; BLOCK_LEN / 16];
+    let mut i = 0;
+    while i < BLOCK_LEN {
+        m[i / 16][i % 16] = (BLOCK_LEN - 1 - i) as u8;
+        i += 1;
+    }
+    m
+});
+
+/// Sums the bytes of `vectors` and, separately, those bytes times `mults`.
+///
+/// Alternates between two pairs of accumulators, as `udot` takes several
+/// cycles but several can start in each.
+#[inline]
+#[target_feature(enable = "neon,dotprod")]
+fn dot_sums(vectors: &[[u8; 16]], mults: &[[u8; 16]]) -> (uint32x4_t, uint32x4_t) {
+    let ones = vdupq_n_u8(1);
+    let zero = vdupq_n_u32(0);
+    let (mut sums_a, mut sums_b) = (zero, zero);
+    let (mut weighted_a, mut weighted_b) = (zero, zero);
+    let (pairs, last) = vectors.as_chunks::<2>();
+    let (mult_pairs, last_mults) = mults.as_chunks::<2>();
+    for ([a, b], [mults_a, mults_b]) in pairs.iter().zip(mult_pairs) {
+        let (a, b) = (load1(a), load1(b));
+        sums_a = udot(sums_a, a, ones);
+        sums_b = udot(sums_b, b, ones);
+        weighted_a = udot(weighted_a, a, load1(mults_a));
+        weighted_b = udot(weighted_b, b, load1(mults_b));
+    }
+    if let ([v], [m]) = (last, last_mults) {
+        let v = load1(v);
+        sums_a = udot(sums_a, v, ones);
+        weighted_a = udot(weighted_a, v, load1(m));
+    }
+    (vaddq_u32(sums_a, sums_b), vaddq_u32(weighted_a, weighted_b))
+}
+
+/// Adds as many whole blocks of `p` as it can to `s1` and `s2`, and returns
+/// the rest of `p`. Both sums must be, and are left, below `DIVISOR`.
+///
+/// Giving every byte of a large block its own weight leaves little to do per
+/// vector but one `udot` for each sum. Each block is summed from zero, so
+/// that the only dependencies between blocks are single additions, and the
+/// CPU can work on several blocks at once.
+///
+/// Not inlined, so that short inputs do not pay for saving the registers this
+/// needs.
+#[inline(never)]
+#[target_feature(enable = "neon,dotprod")]
+fn dot_blocks<'a>(s1: &mut u32, s2: &mut u32, p: &'a [u8]) -> &'a [u8] {
+    let (blocks, rest) = p.as_chunks::<BLOCK_LEN>();
+    for blocks in blocks.chunks(MAX_BLOCKS) {
+        let mut v_s1 = vdupq_n_u32(0);
+        let mut v_s2 = vdupq_n_u32(0);
+        // v_s1 before each block, summed.
+        let mut v_s1_sums = vdupq_n_u32(0);
+        for block in blocks {
+            let (sums, weighted) = dot_sums(block.as_chunks().0, &BLOCK_MULTS.0);
+            v_s1_sums = vaddq_u32(v_s1_sums, v_s1);
+            v_s1 = vaddq_u32(v_s1, sums);
+            v_s2 = vaddq_u32(v_s2, weighted);
+        }
+
+        let sum = vaddlvq_u32(v_s1);
+        // `sum` is for the weights, which are one too low.
+        let s2_wide = u64::from(*s2)
+            + u64::from(*s1) * blocks.as_flattened().len() as u64
+            + BLOCK_LEN as u64 * vaddlvq_u32(v_s1_sums)
+            + vaddlvq_u32(v_s2)
+            + sum;
+        *s1 = ((u64::from(*s1) + sum) % u64::from(DIVISOR)) as u32;
+        *s2 = (s2_wide % u64::from(DIVISOR)) as u32;
+    }
+    rest
+}
+
 /// NEON with `udot`, which sums groups of 4 byte products into 32-bit lanes.
 #[target_feature(enable = "neon,dotprod")]
 fn neon_dotprod(adler: u32, data: &[u8]) -> u32 {
     if data.len() < 16 {
         return scalar::adler32_generic(adler, data);
     }
-    let mults = load4(&MULTS);
-    let ones = vdupq_n_u8(1);
     let mut s1 = adler & 0xFFFF;
     let mut s2 = adler >> 16;
-
     let mut p = align(&mut s1, &mut s2, data);
-    while !p.is_empty() {
-        let (mut c, rest) = p.split_at(p.len().min(MAX_CHUNK_LEN & !63));
-        p = rest;
 
-        if c.len() >= 16 {
-            let whole = c;
-            let zero = vdupq_n_u32(0);
-            let mut v_s1 = [zero; 4];
-            let mut v_s2 = [zero; 4];
-            let mut v_s1_sums = [zero; 4];
-
-            s2 += s1 * c.len() as u32;
-
-            while c.len() >= 64 {
-                let data = load4(c);
-                for i in 0..4 {
-                    v_s1_sums[i] = vaddq_u32(v_s1_sums[i], v_s1[i]);
-                    v_s1[i] = udot(v_s1[i], data[i], ones);
-                    v_s2[i] = udot(v_s2[i], data[i], mults[i]);
-                }
-                c = &c[64..];
-            }
-
-            let sum4 = |v: [uint32x4_t; 4]| vaddq_u32(vaddq_u32(v[0], v[1]), vaddq_u32(v[2], v[3]));
-            let mut v_s1 = sum4(v_s1);
-            let mut v_s2 = vaddq_u32(sum4(v_s2), vqshlq_n_u32::<6>(sum4(v_s1_sums)));
-
-            tail(whole, c, &mut v_s1, &mut v_s2, |v_s1, v_s2, data| {
-                *v_s1 = udot(*v_s1, data, ones);
-                *v_s2 = udot(*v_s2, data, mults[3]);
-            });
-            c = &[];
-
-            s1 += vaddvq_u32(v_s1);
-            s2 += vaddvq_u32(v_s2);
+    // A single block is faster without leaving the vector registers.
+    if p.len() >= 2 * BLOCK_LEN {
+        p = dot_blocks(&mut s1, &mut s2, p);
+    }
+    // The last 0 <= n < 2 * BLOCK_LEN bytes: too few to overflow 32 bits.
+    debug_assert!(p.len() < 2 * BLOCK_LEN);
+    if !p.is_empty() {
+        let (vectors, rest) = p.as_chunks::<16>();
+        let (first, second) = vectors.split_at(vectors.len().min(BLOCK_LEN / 16));
+        // The end of BLOCK_MULTS has the weights of the last n vectors.
+        let mults = |n: usize| &BLOCK_MULTS.0[BLOCK_LEN / 16 - n..];
+        let (mut v_s1, mut v_s2) = dot_sums(first, mults(first.len()));
+        if !second.is_empty() {
+            let (sums, weighted) = dot_sums(second, mults(second.len()));
+            v_s2 = vmlaq_n_u32(v_s2, v_s1, second.as_flattened().len() as u32);
+            v_s2 = vaddq_u32(v_s2, weighted);
+            v_s1 = vaddq_u32(v_s1, sums);
         }
-        chunk(&mut s1, &mut s2, c);
+        if !rest.is_empty() {
+            // The last vector is the input's last 16 bytes, with those
+            // before `rest` zeroed.
+            let n = rest.len();
+            let last = load1(&data[data.len() - 16..]);
+            let last = vandq_u8(last, load1(&TAIL_MASK.0[n..]));
+            v_s2 = vmlaq_n_u32(v_s2, v_s1, n as u32);
+            v_s1 = udot(v_s1, last, vdupq_n_u8(1));
+            v_s2 = udot(v_s2, last, load1(&BLOCK_MULTS.0[BLOCK_LEN / 16 - 1]));
+        }
+        let sum = vaddvq_u32(v_s1);
+        s2 = (s2 + s1 * p.len() as u32 + vaddvq_u32(v_s2) + sum) % DIVISOR;
+        s1 = (s1 + sum) % DIVISOR;
     }
     (s2 << 16) | s1
 }

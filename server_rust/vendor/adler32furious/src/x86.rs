@@ -126,6 +126,11 @@ fn detect_512bit_vectors() -> bool {
     !matches!(model, 85 | 106 | 108 | 126 | 140 | 141)
 }
 
+/// Aligns a table, so that loads of whole vectors from it do not cross a
+/// cache line, let alone a page.
+#[repr(align(64))]
+struct Aligned<T>(T);
+
 /// Sums the 32-bit lanes of `v_s1` into `s1` and of `v_s2` into `s2`.
 ///
 /// When `v_s1` came from `psadbw`, its odd lanes are zero and are skipped.
@@ -176,7 +181,7 @@ fn load128(p: &[u8]) -> __m128i {
 /// with the `n` bytes wanted.
 #[inline(always)]
 fn tail_mask<const N: usize>(n: usize) -> &'static [u8; N] {
-    static MASKS: [u8; 64] = {
+    static MASKS: Aligned<[u8; 64]> = Aligned({
         let mut m = [0u8; 64];
         let mut i = 32;
         while i < 64 {
@@ -184,17 +189,18 @@ fn tail_mask<const N: usize>(n: usize) -> &'static [u8; N] {
             i += 1;
         }
         m
-    };
-    MASKS[32 - N + n..][..N].try_into().unwrap()
+    });
+    MASKS.0[32 - N + n..][..N].try_into().unwrap()
 }
 
 /// The bytes of `data`, weighted 16 down to 1, summed into 32-bit lanes.
 #[inline]
 #[target_feature(enable = "sse2")]
 fn weighted128(data: __m128i) -> __m128i {
-    static MULTS: [[u16; 8]; 2] = [[16, 15, 14, 13, 12, 11, 10, 9], [8, 7, 6, 5, 4, 3, 2, 1]];
+    static MULTS: Aligned<[[u16; 8]; 2]> =
+        Aligned([[16, 15, 14, 13, 12, 11, 10, 9], [8, 7, 6, 5, 4, 3, 2, 1]]);
     let zeroes = _mm_setzero_si128();
-    let [lo, hi] = MULTS.each_ref().map(|m| {
+    let [lo, hi] = MULTS.0.each_ref().map(|m| {
         // SAFETY: m is 8 u16s.
         unsafe { _mm_loadu_si128(m.as_ptr().cast()) }
     });
@@ -244,6 +250,38 @@ fn reduce512(v_s1: __m512i, v_s2: __m512i, s1: &mut u32, s2: &mut u32) {
         _mm512_extracti64x4_epi64::<1>(v_s2),
     );
     reduce256(v_s1, v_s2, true, s1, s2);
+}
+
+/// The sum of the 64-bit lanes of `v`.
+#[inline]
+#[target_feature(enable = "avx2")]
+fn sum64_256(v: __m256i) -> u64 {
+    let v = _mm_add_epi64(_mm256_castsi256_si128(v), _mm256_extracti128_si256::<1>(v));
+    let v = _mm_add_epi64(v, _mm_unpackhi_epi64(v, v));
+    let mut sum = 0u64;
+    // SAFETY: this stores 8 bytes. (`_mm_cvtsi128_si64` is x86_64 only.)
+    unsafe { _mm_storel_epi64((&raw mut sum).cast(), v) };
+    sum
+}
+
+/// The sum of the 32-bit lanes of `v`, which may exceed 32 bits.
+#[inline]
+#[target_feature(enable = "avx2")]
+fn sum32_256(v: __m256i) -> u64 {
+    let even = _mm256_and_si256(v, _mm256_set1_epi64x(0xFFFF_FFFF));
+    sum64_256(_mm256_add_epi64(even, _mm256_srli_epi64::<32>(v)))
+}
+
+/// As `sum32_256`.
+#[inline]
+#[target_feature(enable = "avx512f,avx2")]
+fn sum32_512(v: __m512i) -> u64 {
+    let even = _mm512_and_si512(v, _mm512_set1_epi64(0xFFFF_FFFF));
+    let v = _mm512_add_epi64(even, _mm512_srli_epi64::<32>(v));
+    sum64_256(_mm256_add_epi64(
+        _mm512_castsi512_si256(v),
+        _mm512_extracti64x4_epi64::<1>(v),
+    ))
 }
 
 /// If the input is large and misaligned, sums bytes up to a `vl`-byte
@@ -354,19 +392,101 @@ macro_rules! adler32_legacy {
     };
 }
 
-/// VNNI: `vpdpbusd` multiplies data bytes by `[VL, ..., 1]` for s2 and by
-/// all-ones for s1, accumulating in 32-bit lanes. Processes `4 * VL` bytes
-/// per iteration.
+/// The bytes per iteration of `dot_blocks`: as many as can have different
+/// weights that fit in a byte.
+const BLOCK_LEN: usize = 256;
+
+/// The most blocks `dot_blocks` sums before reducing. Its sums are 64 bits
+/// wide outside the vectors, so what limits this is the 32-bit lanes of
+/// `v_s1_sums`: with all bytes `0xFF`, each block adds at most 32 * 255 to a
+/// lane of `v_s1`, so n blocks add up to 32 * 255 * n(n - 1)/2 in
+/// `v_s1_sums`, which for 512 is just under 2^30.
+const MAX_BLOCKS: usize = 512;
+
+/// The shortest input to use `dot_blocks` for: the sums it ends with are
+/// slower than those of the loop for short inputs.
+const MIN_BLOCKS_LEN: usize = 4096;
+
+/// `vpdpbusd` multiplies unsigned bytes by signed ones, so `BLOCK_MULTS` has
+/// the weights 256 down to 1 less this, as 127 down to -128.
+const MULTS_BIAS: i32 = 129;
+
+/// The weights of a block's bytes, less `MULTS_BIAS`.
+static BLOCK_MULTS: Aligned<[i8; BLOCK_LEN]> = Aligned({
+    let mut m = [0i8; BLOCK_LEN];
+    let mut i = 0;
+    while i < BLOCK_LEN {
+        m[i] = (BLOCK_LEN as i32 - i as i32 - MULTS_BIAS) as i8;
+        i += 1;
+    }
+    m
+});
+
+/// VNNI: `vpdpbusd` multiplies data bytes by their weights for s2 and by
+/// all-ones for s1, accumulating in 32-bit lanes. Long inputs go through
+/// `dot_blocks`, the rest is processed `4 * VL` bytes per iteration with
+/// weights `[VL, ..., 1]`.
 macro_rules! adler32_vnni {
     (
         $name:ident, $feat:literal, $vl:literal, $vec:ty,
         $loadu:ident, $setzero:ident, $add8:ident, $add32:ident,
         $dpbusd:ident, $set1_8:ident, $set1_32:ident, $mullo32:ident, $slli32:ident,
-        [$log2_vl:literal, $log2_2vl:literal, $log2_4vl:literal],
+        [$log2_vl:literal, $log2_2vl:literal, $log2_4vl:literal], $sum32:ident,
         $(below $min_len:literal: $fallback:path,)?
         |$tail:ident, $n:ident, $upto:ident, $mults:ident, $base:ident| $tail_load:expr,
         |$v1:ident, $v2:ident, $r1:ident, $r2:ident| $reduce:expr
     ) => {
+        /// Adds as many whole blocks of `p` as it can to `s1` and `s2`, and
+        /// returns the rest of `p`. Both sums must be, and are left, below
+        /// `DIVISOR`.
+        ///
+        /// Giving every byte of a large block its own weight leaves little to
+        /// do per vector but one `vpdpbusd` for each sum. Those for s1 start
+        /// from zero in each block, so that all that depends on the previous
+        /// block is one addition. Those for s2 instead add to one accumulator
+        /// per vector of the block, which needs no additions at all.
+        #[inline(never)]
+        #[target_feature(enable = $feat)]
+        fn dot_blocks<'a>(s1: &mut u32, s2: &mut u32, p: &'a [u8]) -> &'a [u8] {
+            let ones = $set1_8(1);
+            let zeroes = $setzero();
+            let mults = BLOCK_MULTS.0.as_chunks::<$vl>().0;
+            let (blocks, rest) = p.as_chunks::<BLOCK_LEN>();
+            for blocks in blocks.chunks(MAX_BLOCKS) {
+                let mut v_s1 = zeroes;
+                // v_s1 before each block, summed.
+                let mut v_s1_sums = zeroes;
+                let mut v_s2 = [zeroes; BLOCK_LEN / $vl];
+                for block in blocks {
+                    let mut sums = zeroes;
+                    let vectors = block.as_chunks::<$vl>().0;
+                    for ((v, m), v_s2) in vectors.iter().zip(mults).zip(&mut v_s2) {
+                        // SAFETY: both are VL bytes.
+                        let (v, m): ($vec, $vec) = unsafe {
+                            ($loadu(v.as_ptr().cast()), $loadu(m.as_ptr().cast()))
+                        };
+                        sums = $dpbusd(sums, v, ones);
+                        *v_s2 = $dpbusd(*v_s2, v, m);
+                    }
+                    v_s1_sums = $add32(v_s1_sums, v_s1);
+                    v_s1 = $add32(v_s1, sums);
+                }
+
+                // Add what the weights lack. This leaves no lane negative,
+                // which `$sum32` could not take.
+                let bias = $mullo32(v_s1, $set1_32(MULTS_BIAS));
+                let v_s2 = v_s2.into_iter().fold(bias, |a, b| $add32(a, b));
+
+                let s2_wide = u64::from(*s2)
+                    + u64::from(*s1) * blocks.as_flattened().len() as u64
+                    + BLOCK_LEN as u64 * $sum32(v_s1_sums)
+                    + $sum32(v_s2);
+                *s1 = ((u64::from(*s1) + $sum32(v_s1)) % u64::from(DIVISOR)) as u32;
+                *s2 = (s2_wide % u64::from(DIVISOR)) as u32;
+            }
+            rest
+        }
+
         #[target_feature(enable = $feat)]
         pub(super) fn $name(adler: u32, data: &[u8]) -> u32 {
             #[repr(align(64))]
@@ -397,9 +517,13 @@ macro_rules! adler32_vnni {
                 unsafe { $loadu(c.as_ptr().add(i * $vl).cast()) }
             };
 
-            while !p.is_empty() {
-                let (mut c, rest) = p.split_at(p.len().min(MAX_CHUNK_LEN & !(4 * $vl - 1)));
-                p = rest;
+            if p.len() >= MIN_BLOCKS_LEN {
+                p = dot_blocks(&mut s1, &mut s2, p);
+            }
+            // What is left is short enough to reduce only once.
+            const { assert!(MIN_BLOCKS_LEN <= MAX_CHUNK_LEN) };
+            if !p.is_empty() {
+                let mut c = p;
                 // SAFETY: MULTS is VL bytes.
                 let mut mults: $vec = unsafe { $loadu(MULTS.0.as_ptr().cast()) };
                 let mut v_s1 = zeroes;
@@ -492,8 +616,7 @@ macro_rules! adler32_vnni {
                     let (data, mults) = {
                         let $tail = c;
                         let $n = c.len();
-                        // The input up to the end of this chunk.
-                        let $upto = &data[..data.len() - p.len()];
+                        let $upto = data;
                         let $mults = mults;
                         // SAFETY: MULTS is VL bytes.
                         let $base: $vec = unsafe { $loadu(MULTS.0.as_ptr().cast()) };
@@ -589,8 +712,9 @@ mod avx2_vnni_impl {
         _mm256_mullo_epi32,
         _mm256_slli_epi32,
         [5, 6, 7],
+        sum32_256,
         // Short inputs are faster without VNNI. This also leaves 32 bytes
-        // before the end of every chunk for the last vector.
+        // before the end of every input for the last vector.
         below 32: avx2,
         // There is no masked load: load the 32 bytes that end with the last
         // n, and zero the others. Their weights are then the unshifted ones.
@@ -629,6 +753,7 @@ mod avx512_vl256_vnni_impl {
         _mm256_mullo_epi32,
         _mm256_slli_epi32,
         [5, 6, 7],
+        sum32_256,
         |c, n, _upto, mults, _base| {
             // SAFETY: the masked load reads only the first n bytes.
             let data = unsafe { _mm256_maskz_loadu_epi8(u32::MAX >> (32 - n), c.as_ptr().cast()) };
@@ -656,6 +781,7 @@ mod avx512_vl512_vnni_impl {
         _mm512_mullo_epi32,
         _mm512_slli_epi32,
         [6, 7, 8],
+        sum32_512,
         |c, n, _upto, mults, _base| {
             // SAFETY: the masked load reads only the first n bytes.
             let data = unsafe { _mm512_maskz_loadu_epi8(u64::MAX >> (64 - n), c.as_ptr().cast()) };

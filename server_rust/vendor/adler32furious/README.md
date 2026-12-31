@@ -32,22 +32,22 @@ Throughput in GiB/s on 1 MiB of data:
 
 | CPU | Implementation used | adler32furious | [simd-adler32] | [adler2] |
 | --- | --- | ---: | ---: | ---: |
-| Intel Sapphire Rapids | AVX-512 VNNI, 512-bit | **100.9** | 41.0 | 9.6 |
-| AMD Zen 4 | AVX-512 VNNI, 512-bit | **83.8** | 50.0 | 10.8 |
-| Intel Ice Lake | AVX-512 VNNI, 256-bit | **64.9** | 29.6 | 8.7 |
-| Apple M4 | NEON with dot product | **66.7** | 42.0 | 7.2 |
-| AMD Zen 3 | AVX2 | **51.0** | 45.7 | 10.0 |
+| Intel Sapphire Rapids | AVX-512 VNNI, 512-bit | **143.5** | 42.5 | 9.5 |
+| AMD Zen 4 | AVX-512 VNNI, 512-bit | **88.8** | 49.8 | 10.8 |
+| Intel Ice Lake | AVX-512 VNNI, 256-bit | **63.2** | 29.0 | 8.7 |
+| Apple M4 | NEON with dot product | **93.5** | 41.5 | 7.5 |
+| AMD Zen 3 | AVX2 | **49.1** | 45.8 | 10.1 |
 
-On these CPUs that is 1.1× (Zen 3, where both crates use AVX2) to 2.5×
-(Sapphire Rapids) the speed of simd-adler32, and 5–10× the speed of adler2.
+On these CPUs that is 1.1× (Zen 3, where both crates use AVX2) to 3.4×
+(Sapphire Rapids) the speed of simd-adler32, and 5–15× the speed of adler2.
 
 By input size, on an Apple M4:
 
 | Crate | 16 B | 64 B | 1 KiB | 16 KiB | 1 MiB |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **adler32furious** | **6.2** | 18.6 | **60.5** | **66.4** | **66.7** |
-| [simd-adler32] | 2.4 | **19.8** | 42.1 | 42.1 | 42.0 |
-| [adler2] | 3.3 | 6.5 | 7.5 | 7.2 | 7.2 |
+| **adler32furious** | **6.0** | **22.5** | **76.4** | **93.8** | **93.5** |
+| [simd-adler32] | 2.4 | 20.0 | 41.6 | 41.6 | 41.5 |
+| [adler2] | 2.3 | 4.8 | 7.6 | 8.0 | 7.5 |
 
 Inputs that are not a multiple of the vector size are fast too. From 16
 bytes on, the last partial vector is loaded so that it ends where the input

@@ -345,7 +345,7 @@ mod tests {
     #[cfg_attr(miri, ignore = "slow, and Miri only runs the generic version")]
     fn all_lengths_and_offsets() {
         let buf = pattern(70_000, 7);
-        let lens = (0..=300).chain([
+        let lens = (0..=600).chain([
             1000, 4095, 4096, 4097, 5503, 5504, 5552, 5553, 11_000, 65_537, 69_000,
         ]);
         for len in lens {
@@ -370,7 +370,7 @@ mod tests {
     #[cfg_attr(miri, ignore = "slow, and the generic version has no unsafe code")]
     fn reads_stay_in_bounds() {
         let buf = pattern(70_000, 5);
-        for len in (0..=300).chain([1000, 5553, 65_537]) {
+        for len in (0..=600).chain([1000, 5553, 65_537]) {
             // Misalign the start too.
             for offset in [0, 1, 31] {
                 let alloc = buf[..offset + len].to_vec();
@@ -390,6 +390,21 @@ mod tests {
         let want = reference(start, &data);
         for imp in implementations() {
             assert_eq!(run(imp, start, &data), want, "{}", imp.name());
+        }
+    }
+
+    /// As above, but long enough for the versions that reduce less often than
+    /// every `MAX_CHUNK_LEN` bytes.
+    #[test]
+    #[cfg_attr(miri, ignore = "slow, and Miri only runs the generic version")]
+    fn long_worst_case_does_not_overflow() {
+        let data = std::vec![0xFFu8; (2 << 17) + 511];
+        let start = ((DIVISOR - 1) << 16) | (DIVISOR - 1);
+        for len in [(1 << 17) - 1, 1 << 17, (1 << 17) + 255, data.len()] {
+            let want = reference(start, &data[..len]);
+            for imp in implementations() {
+                assert_eq!(run(imp, start, &data[..len]), want, "{}", imp.name());
+            }
         }
     }
 
