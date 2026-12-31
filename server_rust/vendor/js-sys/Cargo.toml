@@ -13,7 +13,7 @@
 edition = "2021"
 rust-version = "1.81"
 name = "js-sys"
-version = "0.3.108"
+version = "0.3.109"
 authors = ["The wasm-bindgen Developers"]
 build = false
 include = [
@@ -75,7 +75,7 @@ optional = true
 default-features = false
 
 [dependencies.wasm-bindgen]
-version = "=0.2.131"
+version = "=0.2.132"
 default-features = false
 
 [target.'cfg(all(target_os = "emscripten", wasm_bindgen_unstable_tokio))'.dependencies.tokio]
