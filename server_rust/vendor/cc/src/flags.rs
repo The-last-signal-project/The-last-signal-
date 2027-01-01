@@ -168,8 +168,14 @@ impl RustcCodegenFlags {
         } else {
             (flag, None)
         };
-        let flag = if prefix.is_empty() {
+        // rustc treats '-' and '_' alike in option names, but not in their values.
+        let flag = if flag.contains('_') {
+            Cow::Owned(flag.replace('_', "-"))
+        } else {
             Cow::Borrowed(flag)
+        };
+        let flag = if prefix.is_empty() {
+            flag
         } else {
             Cow::Owned(format!("{prefix}{flag}"))
         };
@@ -420,14 +426,24 @@ impl RustcCodegenFlags {
                 push_if_supported(format!("-mcmodel={value}").into());
             }
             // https://clang.llvm.org/docs/ClangCommandLineReference.html#cmdoption-clang-fno-vectorize
-            // https://gcc.gnu.org/onlinedocs/gnat_ugn/Vectorization-of-loops.html
+            // https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html#index-ftree-loop-vectorize
             if self.no_vectorize_loops {
-                push_if_supported("-fno-vectorize".into());
+                let cc_flag = if family == ToolFamily::Gnu {
+                    "-fno-tree-loop-vectorize"
+                } else {
+                    "-fno-vectorize"
+                };
+                push_if_supported(cc_flag.into());
             }
             // https://clang.llvm.org/docs/ClangCommandLineReference.html#cmdoption-clang-fno-slp-vectorize
-            // https://gcc.gnu.org/onlinedocs/gnat_ugn/Vectorization-of-loops.html
+            // https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html#index-ftree-slp-vectorize
             if self.no_vectorize_slp {
-                push_if_supported("-fno-slp-vectorize".into());
+                let cc_flag = if family == ToolFamily::Gnu {
+                    "-fno-tree-slp-vectorize"
+                } else {
+                    "-fno-slp-vectorize"
+                };
+                push_if_supported(cc_flag.into());
             }
             if let Some(value) = self.relocation_model.as_deref() {
                 let cc_flag = match value {
@@ -640,6 +656,33 @@ mod tests {
         check("-C\u{1f}code-model=tiny", &expected);
         check("--codegen\u{1f}code-model=tiny", &expected);
         check("--codegen=code-model=tiny", &expected);
+    }
+
+    #[test]
+    fn underscores_in_option_names() {
+        let expected = RustcCodegenFlags {
+            target_cpu: Some("custom_cpu".into()),
+            ..RustcCodegenFlags::default()
+        };
+        check("-Ctarget_cpu=custom_cpu", &expected);
+        check("-C\u{1f}target_cpu=custom_cpu", &expected);
+        check("--codegen\u{1f}target_cpu=custom_cpu", &expected);
+        check("--codegen=target_cpu=custom_cpu", &expected);
+        check(
+            "-Zstack_protector=strong\u{1f}-Cforce_frame-pointers=no",
+            &RustcCodegenFlags {
+                stack_protector: Some("strong".into()),
+                force_frame_pointers: Some(false),
+                ..RustcCodegenFlags::default()
+            },
+        );
+    }
+
+    #[test]
+    fn target_feature_underscore_override() {
+        let flags =
+            RustcCodegenFlags::parse("-Ctarget-feature=+avx2\u{1f}-Ctarget_feature=-avx2").unwrap();
+        assert_eq!(flags.msvc_arch("x86_64"), Some("/arch:AVX"));
     }
 
     #[test]
