@@ -33,7 +33,7 @@ dependencies = [
 
 [[package]]
 name = "thiserror-impl"
-version = "2.0.31"
+version = "2.0.32"
 dependencies = [
  "proc-macro2",
  "quote",
